@@ -43,7 +43,40 @@ li { margin-bottom: .3em; padding-left: 1.4em; }
 #publications strong, #publications em { white-space: nowrap; }
 html[lang="zh"] body { line-height: 1.64; }
 html[lang="zh"] .identity p { line-height: 1.65; }
+/* Project titles and awards share anchors across languages. */
+#projects article {
+  margin: 1em 0 0;
+  padding: 0 0 0 1.25em;
+  scroll-margin-top: 1em;
+}
+#projects article + article {
+  border-top: 1px solid #d9dfe8;
+  padding-top: 1.05em;
+}
+.project-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .15em 1em;
+}
+.project-heading h3 { margin: 0; color: #224b8d; line-height: 1.3; }
+.term { color: #4b5565; font-size: .95em; white-space: nowrap; }
+#projects p { margin: .4em 0 0; line-height: 1.46; max-width: 100ch; }
+html[lang="zh"] #projects p { line-height: 1.68; max-width: 60em; }
+#projects .byline { margin: .14em 0 .48em; color: #414f63; max-width: none; }
+.byline strong { color: #80480e; white-space: nowrap; }
+#projects .sources { font-size: .96em; margin-top: .5em; }
+.sources a { white-space: nowrap; }
+#projects code { font-size: .92em; }
+#projects article:target { box-shadow: inset 3px 0 #4b73b4; }
 @media (max-width: 720px) {
+  #projects article { padding-left: 0; }
+  #projects article:target { box-shadow: none; }
+  #projects article:target h3 { text-decoration: underline; text-underline-offset: 3px; }
+  .project-heading h3 { font-size: 1.06em; }
+  .term, #projects .byline { font-size: .94em; }
+  #projects .sources { line-height: 1.8; }
   body { margin: 0; padding: 0 17px 20px; line-height: 1.48; }
   header { margin-bottom: 18px; }
   h2 { font-size: 1.13em; }

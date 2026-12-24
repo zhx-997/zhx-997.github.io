@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Haoxuan Zeng (曾浩轩) | Tongji University</title>
   <meta name="description" content="Haoxuan Zeng, undergraduate at Tongji University. Artificial intelligence and digital integrated circuit design. 同济大学微电子科学与工程专业本科生曾浩轩。">
-  <link rel="stylesheet" href="/profile.css">
+  <link rel="stylesheet" href="/profile.css?v=projects2">
   <script>
     try {
       if (localStorage.getItem('academicLang') === 'zh') document.documentElement.lang = 'zh';
@@ -38,9 +38,7 @@
           <a href="https://www.tongji.edu.cn/">同济大学</a>，中国上海
         </p>
         <p>
-          <a href="https://github.com/zhx-997">GitHub</a> &nbsp;·&nbsp;
-          <a href="/Haoxuan-Zeng-CV-EN.pdf?v=p7lbist">English CV</a> &nbsp;·&nbsp;
-          <a href="/Haoxuan-Zeng-CV.pdf?v=p7lbist">中文简历</a>
+          <a href="https://github.com/zhx-997">GitHub</a>
         </p>
       </div>
     </div>
@@ -62,22 +60,91 @@
     <section id="projects">
       <h2 lang="en">SELECTED PROJECTS</h2>
       <h2 lang="zh">代表项目</h2>
-      <ul lang="en">
-        <li><strong><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU">RISC-V processor with logic built-in self-test</a></strong><br>
-          I led the six-stage competition design and worked on Verilog RTL, synthesis in Design Compiler and physical design in Innovus. We later split instruction fetch into two stages. On the seven-stage core, reordering four test seeds raised detection from 125 to 128 of 128 injected multiplier partial-product faults in the same 48 cycles.
-          <a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/tree/codex/rv32i-seven-stage-lbist">Seven-stage RTL</a> · <a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/actions/runs/51568675272">Verification</a></li>
-        <li><strong><a href="https://github.com/zhx-997/server5-10user">KWT-1 Dense1 accelerator for Hummingbird E203</a></strong> · Fall 2026<br>
-          I led a team in the ASIC track of the National Undergraduate Embedded Chip and System Design Contest. We used GPT to explore architectures and built an 8 × 16 MAC array. I ran logic synthesis and analyzed setup and hold timing across process corners. On the 12-layer <em>worst</em> test set, the P7 loader reduced 32-bit writes by 69.32%.
-          <a href="https://github.com/zhx-997/server5-10user/tree/codex/kwt-soc-eda/soc/p7">P7 design</a> · <a href="https://github.com/zhx-997/server5-10user/actions/runs/51489162084">Verification</a></li>
-      </ul>
-      <ul lang="zh">
-        <li><strong><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU">RISC-V 处理器与逻辑内建自测试</a></strong><br>
-          我带队设计了支持动态分支预测的六级流水线处理器，参与 Verilog RTL 编写、Design Compiler 逻辑综合和 Innovus 物理设计。赛后团队将取指拆为两级。在七级版的乘法器自测中，调整四个种子的顺序后，同样用 48 拍，部分积固定故障检出数从 125/128 提升到 128/128。
-          <a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/tree/codex/rv32i-seven-stage-lbist">七级源码</a> · <a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/actions/runs/51568675272">验证记录</a></li>
-        <li><strong><a href="https://github.com/zhx-997/server5-10user">蜂鸟 E203 上的 KWT-1 前馈层加速器</a></strong> · 2026 年秋<br>
-          我带队参加全国大学生嵌入式芯片与系统设计竞赛 ASIC 赛道，借助 GPT 探索架构方案，采用 8 × 16 乘加阵列。我负责逻辑综合和多工艺角静态时序分析，检查建立时间与保持时间。在 12 层 <em>worst</em> 测试向量上，后续 P7 版的装载器写入量减少了 69.32%。
-          <a href="https://github.com/zhx-997/server5-10user/tree/codex/kwt-soc-eda/soc/p7">P7 设计</a> · <a href="https://github.com/zhx-997/server5-10user/actions/runs/51489162084">验证记录</a></li>
-      </ul>
+      <article id="riscv">
+        <div lang="en">
+          <div class="project-heading">
+            <h3><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU">Six-stage RISC-V processor with dynamic branch prediction</a></h3>
+            <span class="term">Summer 2026</span>
+          </div>
+          <p class="byline">China College IC Innovation Competition (集创赛) · SoC track (叩持电子) · Team lead · <strong>Provincial Second Prize</strong></p>
+          <p>I led the design of an RV32I core in a 65 nm process. I wrote Verilog RTL, synthesized the design in Synopsys Design Compiler and worked on physical implementation in Cadence Innovus.</p>
+          <p><strong>Pipeline design.</strong> We split memory access into two stages and used forwarding to handle data dependencies. An eight-entry branch target buffer supplies the predicted target, while a one-bit history table predicts the branch direction. The execute stage checks the prediction and redirects instruction fetch on a miss.</p>
+          <p class="sources"><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU">Project repository</a> · <a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/blob/main/docs/design_report.pdf">Competition report</a> · <a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/blob/main/assets/pipeline_arch.png">Pipeline diagram</a></p>
+        </div>
+        <div lang="zh">
+          <div class="project-heading">
+            <h3><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU">支持动态分支预测的六级流水线 RISC-V 处理器</a></h3>
+            <span class="term">2026 年夏</span>
+          </div>
+          <p class="byline">全国大学生集成电路创新创业大赛（集创赛） · 叩持电子 SoC 赛道 · 队长 · <strong>省级二等奖</strong></p>
+          <p>我带队完成了 RV32I 处理器从 RTL 到 65 nm 物理实现的设计流程。我参与编写 Verilog 代码，使用 Synopsys Design Compiler 进行逻辑综合，并用 Cadence Innovus 进行物理设计。</p>
+          <p><strong>流水线设计。</strong>我们将访存拆成两级，通过数据前递处理指令间的数据依赖。取指时，处理器从 8 项分支目标缓存中读取目标地址，用单比特历史表预测是否跳转。执行级核对预测结果，预测错误时冲刷后续指令并修正取指地址。</p>
+          <p class="sources"><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU">项目仓库</a> · <a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/blob/main/docs/design_report.pdf">集创赛设计报告</a> · <a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/blob/main/assets/pipeline_arch.png">流水线架构图</a></p>
+        </div>
+      </article>
+
+      <article id="kwt">
+        <div lang="en">
+          <div class="project-heading">
+            <h3><a href="https://github.com/zhx-997/server5-10user">KWT-1 neural network accelerator for Hummingbird E203</a></h3>
+            <span class="term">Fall 2026</span>
+          </div>
+          <p class="byline">National Undergraduate Embedded Chip and System Design Contest · ASIC track · Team lead</p>
+          <p>I led a team building an accelerator for the first linear layer in KWT-1’s feed-forward network for keyword spotting. We used GPT to explore architectures. I helped design the multiply–accumulate unit, ran logic synthesis in Design Compiler and analyzed setup and hold timing across process corners to locate critical paths.</p>
+          <p><strong>Hardware design.</strong> The E203 issues a custom NICE instruction to start the computation. An 8 × 16 array processes eight input rows and sixteen output channels at a time. Double buffering lets the array compute with one block of weights while the next block loads.</p>
+          <p><strong>Follow-up work.</strong> The P7 loader skips padding in compressed inputs and weights. Across 12 layers of the <code>worst</code> test set, 32-bit loader writes fell from 248,904 to 76,361 (−69.32%). All 58,547 output words matched the reference in RTL simulation.</p>
+          <p class="sources"><a href="https://github.com/zhx-997/server5-10user/blob/main/v4.3/ARCHITECTURE.md">Architecture</a> · <a href="https://github.com/zhx-997/server5-10user/blob/main/v4.3/RESULTS.md">Core benchmarks</a> · <a href="https://github.com/zhx-997/server5-10user/tree/codex/kwt-soc-eda/soc/p7">P7 integration</a> · <a href="https://github.com/zhx-997/server5-10user/actions/runs/51489162084">Test results</a></p>
+        </div>
+        <div lang="zh">
+          <div class="project-heading">
+            <h3><a href="https://github.com/zhx-997/server5-10user">基于蜂鸟 E203 的 KWT-1 神经网络加速器</a></h3>
+            <span class="term">2026 年秋</span>
+          </div>
+          <p class="byline">全国大学生嵌入式芯片与系统设计竞赛 · ASIC 赛道 · 队长</p>
+          <p>我带队为关键词识别模型 KWT-1 前馈网络的第一个线性层设计加速器。团队借助 GPT 探索架构方案。我参与乘加单元设计，负责用 Design Compiler 进行逻辑综合，并在多个工艺角下检查建立时间与保持时间，定位关键路径。</p>
+          <p><strong>硬件设计。</strong>蜂鸟 E203 通过 NICE 自定义指令启动计算。8 × 16 乘加阵列每次处理 8 行输入和 16 个输出通道，双缓冲让阵列在计算当前权重组时装载下一组权重。</p>
+          <p><strong>后续优化。</strong>P7 版本按有效长度装载压缩后的输入和权重，跳过填充数据。在 <code>worst</code> 测试集的 12 层任务中，装载器的 32 位写入次数从 248,904 次降至 76,361 次，减少 69.32%。RTL 仿真的 58,547 个有效输出字与参考值逐位一致。</p>
+          <p class="sources"><a href="https://github.com/zhx-997/server5-10user/blob/main/v4.3/ARCHITECTURE.md">架构设计</a> · <a href="https://github.com/zhx-997/server5-10user/blob/main/v4.3/RESULTS.md">独立核性能</a> · <a href="https://github.com/zhx-997/server5-10user/tree/codex/kwt-soc-eda/soc/p7">P7 集成</a> · <a href="https://github.com/zhx-997/server5-10user/actions/runs/51489162084">验证记录</a></p>
+        </div>
+      </article>
+
+      <article id="distillation">
+        <div lang="en">
+          <div class="project-heading">
+            <h3>Knowledge distillation for melanoma image classification</h3>
+            <span class="term">Fall 2026</span>
+          </div>
+          <p class="byline">Global Campus AI Algorithm Competition · AI in Medicine track · Model architecture · <strong>Merit Award</strong></p>
+          <p>I designed a lightweight image classifier and worked with a senior student to test the knowledge distillation method from his IJCAI paper on melanoma images. We used predictions from a larger teacher model to guide the smaller model during training on a limited dataset.</p>
+        </div>
+        <div lang="zh">
+          <div class="project-heading">
+            <h3>基于知识蒸馏的黑色素瘤图像分类</h3>
+            <span class="term">2026 年秋</span>
+          </div>
+          <p class="byline">全球校园人工智能算法精英大赛 · AI + 医学赛道 · 模型架构设计 · <strong>优胜奖</strong></p>
+          <p>我负责轻量级图像分类模型的架构设计，与学长一起在黑色素瘤图像分类任务上验证了他在 IJCAI 论文中提出的知识蒸馏方法。针对训练样本有限的问题，我们用较大教师模型的预测结果指导小模型训练。</p>
+        </div>
+      </article>
+
+      <article id="modeling">
+        <div lang="en">
+          <div class="project-heading">
+            <h3>Mathematical modeling for path planning</h3>
+            <span class="term">Fall 2026</span>
+          </div>
+          <p class="byline">China Undergraduate Mathematical Contest in Modeling · <strong>Provincial Second Prize</strong></p>
+          <p>My teammates and I translated the route selection requirements into a mathematical model and used GPT to help solve the path planning problem numerically.</p>
+        </div>
+        <div lang="zh">
+          <div class="project-heading">
+            <h3>路径规划与数学建模</h3>
+            <span class="term">2026 年秋</span>
+          </div>
+          <p class="byline">全国大学生数学建模竞赛 · <strong>省级二等奖</strong></p>
+          <p>我和队友将赛题中的路线选择要求转化为数学模型，借助 GPT 完成路径规划问题的数值求解。</p>
+        </div>
+      </article>
     </section>
 
     <!-- 会议摘要，题目与作者署名按投稿记录保留 -->
@@ -104,20 +171,16 @@
       <ul lang="en">
         <li>CRRC Zhuzhou Locomotive Scholarship</li>
         <li>Second-Class Undergraduate Scholarship, Tongji University</li>
-        <li><strong>China College IC Innovation Competition, SoC track</strong> · Provincial Second Prize, 2026</li>
-        <li><strong>China Undergraduate Mathematical Contest in Modeling</strong> · Provincial Second Prize, 2026<br>
-          My teammates and I formulated a path planning problem as a mathematical model and used GPT to help solve it numerically.</li>
-        <li><strong>Global Campus AI Algorithm Competition, AI in Medicine track</strong> · Merit Award, 2026<br>
-          I designed a compact classifier for melanoma images and worked with a senior student to validate the knowledge distillation method described in his IJCAI paper.</li>
+        <li><a href="#riscv">China College IC Innovation Competition (集创赛)</a> · Provincial Second Prize, 2026</li>
+        <li><a href="#modeling">China Undergraduate Mathematical Contest in Modeling</a> · Provincial Second Prize, 2026</li>
+        <li><a href="#distillation">Global Campus AI Algorithm Competition</a> · Merit Award, 2026</li>
       </ul>
       <ul lang="zh">
         <li>中国中车株机奖学金</li>
         <li>同济大学本科生二等奖学金</li>
-        <li><strong>全国大学生集成电路创新创业大赛 · 叩持电子 SoC 赛道</strong>，2026 年省级二等奖</li>
-        <li><strong>全国大学生数学建模竞赛</strong>，2026 年省级二等奖<br>
-          我和队友把赛题中的路径选择要求转化为数学模型，借助 GPT 完成路径规划问题的数值求解。</li>
-        <li><strong>全球校园人工智能算法精英大赛 · AI + 医学赛道</strong>，2026 年优胜奖<br>
-          我负责轻量级黑色素瘤图像分类模型的架构设计，并与学长一起验证了他在 IJCAI 论文中提出的知识蒸馏方法。</li>
+        <li><a href="#riscv">全国大学生集成电路创新创业大赛（集创赛）</a> · 省级二等奖，2026 年</li>
+        <li><a href="#modeling">全国大学生数学建模竞赛</a> · 省级二等奖，2026 年</li>
+        <li><a href="#distillation">全球校园人工智能算法精英大赛</a> · 优胜奖，2026 年</li>
       </ul>
     </section>
 
