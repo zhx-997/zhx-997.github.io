@@ -1,0 +1,55 @@
+* { box-sizing: border-box; }
+html { background: #eee; color: #111; }
+html[lang="en"] [lang="zh"], html[lang="zh"] [lang="en"] { display: none; }
+body {
+  max-width: 1160px;
+  margin: 30px auto;
+  padding: 0 16px 22px;
+  background: #fff;
+  font: 16px/1.32 Georgia, "Times New Roman", "Songti SC", SimSun, serif;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px double #888;
+  padding: 12px 0 6px;
+  margin-bottom: 24px;
+}
+h1, h2, h3 { color: #4b73b4; line-height: 1.1; }
+h1 { margin: 0; font-size: 1.65em; }
+h2 {
+  font-size: 1.25em;
+  margin: .7em 0 .33em;
+  padding: .8em 0 .19em;
+  border-bottom: 1px solid #aaa;
+}
+h3 { font-size: 1.1em; margin: .85em 0 .5em; }
+p { margin: 0; }
+a, button { color: #224b8d; text-decoration: none; }
+a:hover, button:hover { text-decoration: underline; text-underline-offset: 3px; }
+button {
+  cursor: pointer;
+  font: 15px Georgia, "Microsoft YaHei", serif;
+  background: transparent;
+  border: 0;
+  padding: 5px 2px 5px 12px;
+}
+.identity { display: flex; align-items: center; gap: 23px; padding-left: 8px; }
+.identity img { width: 150px; height: 190px; object-fit: cover; }
+.identity p { line-height: 1.45; }
+ul { list-style-type: square; margin: .3em 0 0; padding-left: 3.8em; }
+li { margin-bottom: .3em; padding-left: 1.4em; }
+#publications strong, #publications em { white-space: nowrap; }
+html[lang="zh"] body { line-height: 1.64; }
+html[lang="zh"] .identity p { line-height: 1.65; }
+@media (max-width: 720px) {
+  body { margin: 0; padding: 0 17px 20px; line-height: 1.48; }
+  header { margin-bottom: 18px; }
+  h2 { font-size: 1.13em; }
+  .identity { padding: 0; gap: 14px; }
+  .identity img { width: clamp(88px, 26vw, 135px); height: auto; aspect-ratio: 3/4; }
+  .identity p { font-size: 14px; }
+  ul { padding-left: 1.35em; }
+  li { padding-left: .2em; margin-bottom: .5em; }
+}
