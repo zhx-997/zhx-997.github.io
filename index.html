@@ -86,14 +86,15 @@
       <article id="kwt">
         <div lang="en">
           <div class="project-heading">
-            <h3><a href="https://github.com/zhx-997/server5-10user">KWT-1 neural network accelerator for Hummingbird E203</a></h3>
+            <h3><a href="https://github.com/zhx-997/server5-10user">KWT-1 accelerator for the Hummingbird E203 RISC-V core</a></h3>
             <span class="term">Fall 2026</span>
           </div>
           <p class="byline">National Undergraduate Embedded Chip and System Design Contest · ASIC track · Team lead</p>
-          <p>I led a team building an accelerator for the first linear layer in KWT-1’s feed-forward network for keyword spotting. We used GPT to explore architectures. I helped design the multiply–accumulate unit, ran logic synthesis in Design Compiler and analyzed setup and hold timing across process corners to locate critical paths.</p>
-          <p><strong>Hardware design.</strong> The E203 issues a custom NICE instruction to start the computation. An 8 × 16 array processes eight input rows and sixteen output channels at a time. Double buffering lets the array compute with one block of weights while the next block loads.</p>
-          <p><strong>Follow-up work.</strong> The P7 loader skips padding in compressed inputs and weights. Across 12 layers of the <code>worst</code> test set, 32-bit loader writes fell from 248,904 to 76,361 (−69.32%). All 58,547 output words matched the reference in RTL simulation.</p>
-          <p class="sources"><a href="https://github.com/zhx-997/server5-10user/blob/main/v4.3/ARCHITECTURE.md">Architecture</a> · <a href="https://github.com/zhx-997/server5-10user/blob/main/v4.3/RESULTS.md">Core benchmarks</a> · <a href="https://github.com/zhx-997/server5-10user/tree/codex/kwt-soc-eda/soc/p7">P7 integration</a> · <a href="https://github.com/zhx-997/server5-10user/actions/runs/51489162084">Test results</a></p>
+          <p>Our team accelerated the first linear layer of KWT-1’s feed-forward network for keyword spotting. We used GPT to explore design options. I helped design the 8 × 16 multiply–accumulate array, ran logic synthesis in Synopsys Design Compiler and checked setup and hold timing across process corners.</p>
+          <p><strong>Hardware design.</strong> Each cycle, eight input values and sixteen weights feed 128 parallel MAC units through row and column broadcasts. Double buffering lets the array process one block while the next set of weights loads and the previous results are written back.</p>
+          <p><strong>Verification.</strong> The competition design passed all 12 system-level RTL tests. All <strong>152,064 output words</strong> matched the fixed-point reference bit for bit. Static timing analysis at <strong>150 MHz</strong> showed positive setup and hold slack. The accelerator, local SRAM and added interfaces occupied <strong>0.904 mm²</strong> after synthesis.</p>
+          <p><strong>System bottleneck.</strong> We measured the time spent loading each task through GPIO. The E203 firmware transferred one 32-bit word per handshake, so loading accounted for 90.97% of total execution time.</p>
+          <p class="sources"><a href="https://github.com/zhx-997/server5-10user/blob/main/CONTEST.md">Competition design and results</a> · <a href="https://github.com/zhx-997/server5-10user/blob/main/v4.3/rtl/kwt43_compute.sv">MAC array RTL (v4.3)</a> · <a href="https://github.com/zhx-997/server5-10user/blob/main/VERIFICATION.md">Separate core and P7 experiments</a></p>
         </div>
         <div lang="zh">
           <div class="project-heading">
@@ -101,10 +102,11 @@
             <span class="term">2026 年秋</span>
           </div>
           <p class="byline">全国大学生嵌入式芯片与系统设计竞赛 · ASIC 赛道 · 队长</p>
-          <p>我带队为关键词识别模型 KWT-1 前馈网络的第一个线性层设计加速器。团队借助 GPT 探索架构方案。我参与乘加单元设计，负责用 Design Compiler 进行逻辑综合，并在多个工艺角下检查建立时间与保持时间，定位关键路径。</p>
-          <p><strong>硬件设计。</strong>蜂鸟 E203 通过 NICE 自定义指令启动计算。8 × 16 乘加阵列每次处理 8 行输入和 16 个输出通道，双缓冲让阵列在计算当前权重组时装载下一组权重。</p>
-          <p><strong>后续优化。</strong>P7 版本按有效长度装载压缩后的输入和权重，跳过填充数据。在 <code>worst</code> 测试集的 12 层任务中，装载器的 32 位写入次数从 248,904 次降至 76,361 次，减少 69.32%。RTL 仿真的 58,547 个有效输出字与参考值逐位一致。</p>
-          <p class="sources"><a href="https://github.com/zhx-997/server5-10user/blob/main/v4.3/ARCHITECTURE.md">架构设计</a> · <a href="https://github.com/zhx-997/server5-10user/blob/main/v4.3/RESULTS.md">独立核性能</a> · <a href="https://github.com/zhx-997/server5-10user/tree/codex/kwt-soc-eda/soc/p7">P7 集成</a> · <a href="https://github.com/zhx-997/server5-10user/actions/runs/51489162084">验证记录</a></p>
+          <p>我带队为关键词识别模型 KWT-1 前馈网络的首个线性层设计加速器。团队借助 GPT 探索架构方案。我参与 8 × 16 乘加阵列设计，负责用 Synopsys Design Compiler 进行逻辑综合，并在多个工艺角下分析建立和保持时序。</p>
+          <p><strong>硬件设计。</strong>每拍读取 8 个输入和 16 个权重，沿行列广播给 128 路乘加单元。权重与结果分别采用双缓冲，计算当前分块时可同步预取下一组权重、写回上一组结果。</p>
+          <p><strong>竞赛版验证。</strong>整机 RTL 仿真通过全部 12 项任务，<strong>152,064 个输出字</strong>与定点参考逐位一致。<strong>150 MHz</strong> 静态时序复核中，建立和保持余量均为正。加速器、局部 SRAM 和新增接口的综合面积合计 <strong>0.904 mm²</strong>。</p>
+          <p><strong>性能分析。</strong>我们将数据装载与后续执行分段计时。E203 固件经 GPIO 每次握手搬运一个 32 位字，装载占整机总周期的 90.97%，是这版设计的主要瓶颈。</p>
+          <p class="sources"><a href="https://github.com/zhx-997/server5-10user/blob/main/CONTEST.md">竞赛版设计与验证</a> · <a href="https://github.com/zhx-997/server5-10user/blob/main/v4.3/rtl/kwt43_compute.sv">乘加阵列源码（v4.3）</a> · <a href="https://github.com/zhx-997/server5-10user/blob/main/VERIFICATION.md">独立核与 P7 实验</a></p>
         </div>
       </article>
 
