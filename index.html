@@ -117,7 +117,8 @@
             <span class="term">Fall 2026</span>
           </div>
           <p class="byline">Global Campus AI Algorithm Competition · AI in Medicine track · Model architecture · <strong>Merit Award</strong></p>
-          <p>I designed a lightweight image classifier and worked with a senior student to test the knowledge distillation method from his IJCAI paper on melanoma images. We used predictions from a larger teacher model to guide the smaller model during training on a limited dataset.</p>
+          <p>I worked with one of the authors of OrthKD (IJCAI 2026) to adapt the method to melanoma classification. I designed the lightweight student network by adding two projection layers to MobileNetV3-Large. They match features from ConvNeXt-Small and PanDerm during training and can be removed for inference.</p>
+          <p><strong>Grouped multi-teacher distillation.</strong> I extended OrthKD to use a fixed set of three student branches, even as the number of teachers grows. In the prototype I built after the competition, three teachers compare each input with the same six reference images. One shared branch learns the mean similarity to each reference. The other two learn how much each group’s mean exceeds the overall mean.</p>
           <p class="sources"><a href="https://github.com/zhx-997/DermTriage">Code and results on GitHub</a></p>
         </div>
         <div lang="zh">
@@ -126,7 +127,8 @@
             <span class="term">2026 年秋</span>
           </div>
           <p class="byline">全球校园人工智能算法精英大赛 · AI + 医学赛道 · 模型架构设计 · <strong>优胜奖</strong></p>
-          <p>我负责轻量级图像分类模型的架构设计，与学长一起在黑色素瘤图像分类任务上验证了他在 IJCAI 论文中提出的知识蒸馏方法。针对训练样本有限的问题，我们用较大教师模型的预测结果指导小模型训练。</p>
+          <p>我和学长一起把他在 IJCAI 2026 论文中提出的 OrthKD 用于黑色素瘤图像分类。我负责轻量级学生网络的设计，在 MobileNetV3-Large 上加了两个投影层，分别拟合 ConvNeXt-Small 和 PanDerm 提取的特征。推理时可以去掉这两层。</p>
+          <p><strong>多教师分组蒸馏。</strong>我在 OrthKD 的基础上设计了一个共享分支和两个分组分支。这样，即使增加教师，学生网络也只需要这三个分支。赛后我用三个教师做了原型，让它们分别计算输入图像与同一组 6 张参照图的相似度。共享分支学习三个教师的平均相似度，另外两个分支分别学习各组均值高出总体均值的部分。</p>
           <p class="sources"><a href="https://github.com/zhx-997/DermTriage">GitHub 源码与实验结果</a></p>
         </div>
       </article>
