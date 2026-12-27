@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title data-zh="基于多教师分组蒸馏的黑色素瘤图像分类 · 曾浩轩">Melanoma classification with grouped multi-teacher distillation · Haoxuan Zeng</title>
-  <meta name="description" content="I extended OrthKD by grouping the teachers. With two groups, the student needs just three projection branches as more teachers join. All three branches drop out at inference. 我把 OrthKD 扩展到多教师场景。固定分成两组后，教师数量增加时，学生仍然只需三个投影分支。推理时可以去掉全部投影分支。">
+  <meta name="description" content="I worked on the small student network. In a follow-up experiment, three teachers compare each image with the same six reference images. The student learns from their scores and can run on its own at inference. 我在项目里负责轻量级学生网络。赛后的分组蒸馏实验中，三个教师模型分别比较输入图像与同一组六张参照图的相似度。学生模型学习这些分数，推理时可以独立完成分类。">
   <link rel="canonical" href="https://zhx-997.github.io/research/distillation/">
   <meta property="og:title" content="Melanoma classification with grouped multi-teacher distillation · Haoxuan Zeng">
-  <meta property="og:description" content="I extended OrthKD by grouping the teachers. With two groups, the student needs just three projection branches as more teachers join. All three branches drop out at inference. 我把 OrthKD 扩展到多教师场景。固定分成两组后，教师数量增加时，学生仍然只需三个投影分支。推理时可以去掉全部投影分支。">
+  <meta property="og:description" content="I worked on the small student network. In a follow-up experiment, three teachers compare each image with the same six reference images. The student learns from their scores and can run on its own at inference. 我在项目里负责轻量级学生网络。赛后的分组蒸馏实验中，三个教师模型分别比较输入图像与同一组六张参照图的相似度。学生模型学习这些分数，推理时可以独立完成分类。">
   <meta property="og:url" content="https://zhx-997.github.io/research/distillation/">
   <meta property="og:type" content="article">
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
-  <script src="/site.js?v=26d1"></script>
-  <link rel="stylesheet" href="/site.css?v=26d1">
+  <script src="/site.js?v=28e3"></script>
+  <link rel="stylesheet" href="/site.css?v=28e3">
 </head>
 <body id="top">
   <a class="skip" href="#main"><span data-lang="en" lang="en">Skip to content</span><span data-lang="zh" lang="zh">跳到正文</span></a>
@@ -20,7 +20,7 @@
     <a class="brand" href="/"><span data-lang="en" lang="en">Haoxuan Zeng</span><span data-lang="zh" lang="zh">曾浩轩</span></a>
     <nav aria-label="Main / 主导航">
       <a href="/"><span data-lang="en" lang="en">Home</span><span data-lang="zh" lang="zh">首页</span></a>
-      <a href="/research/" aria-current="location"><span data-lang="en" lang="en">Research</span><span data-lang="zh" lang="zh">研究项目</span></a>
+      <a href="/research/" aria-current="location"><span data-lang="en" lang="en">Projects</span><span data-lang="zh" lang="zh">项目记录</span></a>
       <a href="/publications/"><span data-lang="en" lang="en">Publications</span><span data-lang="zh" lang="zh">学术成果</span></a>
       <a href="/awards/"><span data-lang="en" lang="en">Awards</span><span data-lang="zh" lang="zh">荣誉奖项</span></a>
       <a href="/likes/"><span data-lang="en" lang="en">Likes</span><span data-lang="zh" lang="zh">Likes</span></a>
@@ -33,13 +33,13 @@
   <div class="article-shell">
     
     <main id="main">
-<div class="back"><a href="/research/#distillation"><svg class="icon left" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M21 12H4m7-7-7 7 7 7"/></svg><span data-lang="en" lang="en">Back to Research</span><span data-lang="zh" lang="zh">返回研究项目</span></a>
+<div class="back"><a href="/research/#distillation"><svg class="icon left" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M21 12H4m7-7-7 7 7 7"/></svg><span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目记录</span></a>
   <a href="https://github.com/zhx-997/DermTriage"><svg class="icon github" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 22v-4c0-1 .3-1.6.7-2-3.4-.4-6.7-1.7-6.7-7a5 5 0 0 1 1.4-3.6A5.2 5.2 0 0 1 4.6 2S6 1.6 9 3.4a12 12 0 0 1 6 0C18 1.6 19.4 2 19.4 2s.8 1.6.2 3.4A5 5 0 0 1 21 9c0 5.3-3.3 6.6-6.7 7 .5.4.7 1.2.7 2v4M9 19c-5 1-4-2-7-3"/></svg><span data-lang="en" lang="en">Project repository</span><span data-lang="zh" lang="zh">项目仓库</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 <article class="story">
   <h1><span data-lang="en" lang="en">Melanoma classification with grouped multi-teacher distillation</span><span data-lang="zh" lang="zh">基于多教师分组蒸馏的黑色素瘤图像分类</span></h1>
   <div class="meta"><span data-lang="en" lang="en">Global Campus AI Algorithm Competition · AI in Medicine · Student network design · Merit Award for the competition entry</span><span data-lang="zh" lang="zh">全球校园人工智能算法精英大赛 · AI + 医学赛道 · 学生网络设计 · 参赛作品获优胜奖</span><span><span data-lang="en" lang="en">Fall 2026</span><span data-lang="zh" lang="zh">2026 年秋</span></span></div>
   <p class="lead"><span data-lang="en" lang="en">I extended OrthKD to let a single student learn from several teachers through <strong>one shared branch and two group branches</strong>. As long as I keep the two groups, I can add teachers without adding projections to the student.</span><span data-lang="zh" lang="zh">我在 OrthKD 的基础上设计了多教师分组蒸馏。学生网络用<strong>一个共享分支和两个分组分支</strong>学习多位教师的共同点和差异。只要保留这两个组，增加教师时就可以沿用原来的三个投影分支。</span></p>
-  <section>
+  <section id="part-1">
     <h2><span data-lang="en" lang="en">Why group the teachers?</span><span data-lang="zh" lang="zh">为什么要给教师分组</span></h2>
     <p><span data-lang="en" lang="en">I worked with one of the authors of OrthKD (IJCAI 2026) on melanoma classification. I designed the MobileNetV3-Large student. In our two-teacher experiments, I added separate projections to match features from ConvNeXt-Small and PanDerm. Our competition entry used a single CNN.</span><span data-lang="zh" lang="zh">我和提出 OrthKD（IJCAI 2026）的学长合作，研究黑色素瘤图像分类。我负责设计轻量级学生网络。备赛做双教师实验时，我给 MobileNetV3-Large 加了两个投影层，分别拟合 ConvNeXt-Small 和 PanDerm 的特征。比赛最终提交的是单个卷积神经网络。</span></p>
     <p><span data-lang="en" lang="en">With a projection per teacher, ten teachers would require 45 pairwise orthogonality checks. My two-group design caps that count at three. In the three-teacher prototype I built after the competition, both designs have three pairs. Each teacher still runs a forward pass during training.</span><span data-lang="zh" lang="zh">如果每位教师配一个投影，给 10 位教师的投影两两施加正交约束，就要计算 45 对。分成两组后，学生端最多计算 3 对。我在赛后实现的原型用了 3 位教师，这时两种方案都算 3 对。训练时每位教师仍需各做一次前向计算。</span></p>
@@ -47,24 +47,22 @@
     
     
   </section>
-<section>
+<section id="part-2">
     <h2><span data-lang="en" lang="en">A common reference for different networks</span><span data-lang="zh" lang="zh">让不同网络的特征可以逐项比较</span></h2>
     <p><span data-lang="en" lang="en">Two networks can produce 768 features each and encode different things at the same index. I had all three teachers compare each input with the same six reference images. Now the first score always refers to the first image, and so on. I centered and normalized each teacher’s vector of cosine similarities.</span><span data-lang="zh" lang="zh">两个网络都能输出 768 维特征，同一维却可能描述不同的内容。我让三位教师分别计算输入图像与同一组 6 张参照图的余弦相似度。这样，三位教师给出的第一个分数都对应第一张参照图，其余各项依此类推。我再对每位教师的相似度向量做中心化和归一化。</span></p>
     <p><span data-lang="en" lang="en">I trained the shared branch to predict the mean across teachers. I gave ConvNeXt more weight in one group and PanDerm more in the other. Each group branch learns how far its weighted mean rises above the shared mean. Setting negative differences to zero makes the two group targets orthogonal.</span><span data-lang="zh" lang="zh">我让共享分支学习三位教师的平均相似度。第一组更看重两个 ConvNeXt 模型，第二组更看重 PanDerm。两个分组分支分别学习本组加权均值高出总体均值的部分。每一维上至多有一组高于总体均值，把负差值置零后，两个分组目标的内积就为零。</span></p>
-    <figure>
-  <a class="expand" href="/figures/distillation-en.svg" aria-label="Enlarge figure / 放大图示"><img width="1000" height="522" loading="lazy" src="/figures/distillation-en.svg" data-src-zh="/figures/distillation.svg" data-src-en="/figures/distillation-en.svg" alt="Three teachers use the same six reference images. The exported classifier keeps only the student backbone and its classification head." data-zh="三位教师使用同一组 6 张参照图。导出的分类器仅保留学生骨干网络和分类头。"><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a>
-  <figcaption><span data-lang="en" lang="en">Three teachers use the same six reference images. The exported classifier keeps only the student backbone and its classification head.</span><span data-lang="zh" lang="zh">三位教师使用同一组 6 张参照图。导出的分类器仅保留学生骨干网络和分类头。</span></figcaption></figure>
+    <figure><a class="expand plate paper" href="/figures/distillation-en.svg" data-src-zh="/figures/distillation.svg" data-src-en="/figures/distillation-en.svg" data-caption-en="Three teachers use the same six reference images. The exported classifier keeps only the student backbone and its classification head." data-caption-zh="三位教师使用同一组 6 张参照图。导出的分类器仅保留学生骨干网络和分类头。" aria-label="Enlarge figure / 放大图示"><img width="1000" height="522" loading="lazy" src="/figures/distillation-en.svg" alt="Three teachers use the same six reference images. The exported classifier keeps only the student backbone and its classification head." data-zh="三位教师使用同一组 6 张参照图。导出的分类器仅保留学生骨干网络和分类头。"><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a><figcaption><span data-lang="en" lang="en">Three teachers use the same six reference images. The exported classifier keeps only the student backbone and its classification head.</span><span data-lang="zh" lang="zh">三位教师使用同一组 6 张参照图。导出的分类器仅保留学生骨干网络和分类头。</span></figcaption></figure>
     
     <div class="resources"><a href="https://github.com/zhx-997/DermTriage/blob/main/docs/grouped.md"><span data-lang="en" lang="en">Grouping and loss functions</span><span data-lang="zh" lang="zh">分组与损失函数</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/zhx-997/DermTriage/blob/main/derm/grouped.py"><span data-lang="en" lang="en">Projection code</span><span data-lang="zh" lang="zh">投影层实现</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
   </section>
-<section>
+<section id="part-3">
     <h2><span data-lang="en" lang="en">What runs at inference</span><span data-lang="zh" lang="zh">推理时保留哪些部分</span></h2>
     <p><span data-lang="en" lang="en">I tested the grouped prototype on 12 training images, ran six updates and reloaded the exported model for inference. Only MobileNetV3-Large and the binary classifier remain, with 4.2 million parameters in total. I have yet to evaluate the grouped model on held-out images.</span><span data-lang="zh" lang="zh">我用 12 张训练图像对分组原型做了 6 次参数更新，导出学生模型，再单独加载它做推理。此时只保留 MobileNetV3-Large 和二分类头，共约 420 万个参数。分组原型在独立评估集上的分类效果还有待测试。</span></p>
     
     
     <div class="resources"><a href="https://github.com/zhx-997/DermTriage/blob/main/results/grouped_training.json"><span data-lang="en" lang="en">Prototype training log</span><span data-lang="zh" lang="zh">原型训练记录</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
   </section>
-<section>
+<section id="part-4">
     <h2><span data-lang="en" lang="en">The earlier two-teacher experiment</span><span data-lang="zh" lang="zh">备赛期间的双教师对照实验</span></h2>
     <p><span data-lang="en" lang="en">We isolated the effect of the orthogonality loss on 3,091 ISIC 2020 images. Both models detected the same 47 of 53 melanoma images. The AUROC difference was +0.0035, with a patient-level bootstrap 95% confidence interval of −0.0173 to +0.0243. The interval spans zero.</span><span data-lang="zh" lang="zh">我们用 ISIC 2020 的 3,091 张图像，单独考察正交约束的影响。两组都检出了 53 张黑色素瘤图像中的同一批 47 张。加入正交约束后，AUROC 上升 0.0035，按患者重采样得到的 95% 置信区间为 −0.0173 至 +0.0243，区间包含零。</span></p>
     
@@ -81,6 +79,14 @@
     </main>
   </div>
   <footer><div class="wrap bottom"><span>© 2026 <span data-lang="en" lang="en">Haoxuan Zeng</span><span data-lang="zh" lang="zh">曾浩轩</span></span><a href="#top"><span data-lang="en" lang="en">Back to top</span><span data-lang="zh" lang="zh">返回顶部</span><svg class="icon up" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></div></footer>
-  <dialog id="viewer"><button type="button" aria-label="Close / 关闭"><svg class="icon close" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m5 5 14 14M5 19 19 5"/></svg></button><img alt=""></dialog>
+  <dialog id="viewer" aria-labelledby="view-caption">
+    <div class="view-top">
+      <button type="button" id="view-scale" aria-pressed="false"><span data-lang="en" lang="en">Actual size</span><span data-lang="zh" lang="zh">原始尺寸</span></button>
+      <a id="view-file" target="_blank" rel="noopener"><span data-lang="en" lang="en">Open original</span><span data-lang="zh" lang="zh">打开原图</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button type="button" id="view-close" aria-label="Close / 关闭"><svg class="icon close" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </div>
+    <div class="view-frame"><img alt=""></div>
+    <p id="view-caption"></p>
+  </dialog>
 </body>
 </html>

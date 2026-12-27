@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title data-zh="光学超表面逆设计 · 曾浩轩">Inverse design of optical metasurfaces · Haoxuan Zeng</title>
+  <meta name="description" content="Can a few changes to an existing pattern steer light in the desired directions? I’m using electromagnetic simulations to check how the generated structure responds when I change the target power distribution. 从已有的超表面图案出发，经过几步去噪，能让光按指定比例分到不同方向吗？我在比较不同的初始图案，用电磁仿真检查分光效果。">
+  <link rel="canonical" href="https://zhx-997.github.io/research/metasurface/">
+  <meta property="og:title" content="Inverse design of optical metasurfaces · Haoxuan Zeng">
+  <meta property="og:description" content="Can a few changes to an existing pattern steer light in the desired directions? I’m using electromagnetic simulations to check how the generated structure responds when I change the target power distribution. 从已有的超表面图案出发，经过几步去噪，能让光按指定比例分到不同方向吗？我在比较不同的初始图案，用电磁仿真检查分光效果。">
+  <meta property="og:url" content="https://zhx-997.github.io/research/metasurface/">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <script src="/site.js?v=28e3"></script>
+  <link rel="stylesheet" href="/site.css?v=28e3">
+</head>
+<body id="top">
+  <a class="skip" href="#main"><span data-lang="en" lang="en">Skip to content</span><span data-lang="zh" lang="zh">跳到正文</span></a>
+  <header class="mast"><div class="wrap bar">
+    <a class="brand" href="/"><span data-lang="en" lang="en">Haoxuan Zeng</span><span data-lang="zh" lang="zh">曾浩轩</span></a>
+    <nav aria-label="Main / 主导航">
+      <a href="/"><span data-lang="en" lang="en">Home</span><span data-lang="zh" lang="zh">首页</span></a>
+      <a href="/research/" aria-current="location"><span data-lang="en" lang="en">Projects</span><span data-lang="zh" lang="zh">项目记录</span></a>
+      <a href="/publications/"><span data-lang="en" lang="en">Publications</span><span data-lang="zh" lang="zh">学术成果</span></a>
+      <a href="/awards/"><span data-lang="en" lang="en">Awards</span><span data-lang="zh" lang="zh">荣誉奖项</span></a>
+      <a href="/likes/"><span data-lang="en" lang="en">Likes</span><span data-lang="zh" lang="zh">Likes</span></a>
+    </nav>
+    <div class="tools" hidden>
+      <button id="theme" type="button" aria-label="Dark mode / 深色模式"><svg class="icon moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M21 13a9 9 0 0 1-10-10 9.2 9.2 0 1 0 10 10Z"/></svg><svg class="icon sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+      <button id="language" type="button"><svg class="icon language" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 5h12M8 2v3M4 9c1 3 4 6 7 7M12 5c-1 6-4 10-9 13m9 3 5-12 5 12m-8.5-4h7"/></svg><span data-lang="en" lang="zh">中文</span><span data-lang="zh" lang="en">English</span></button>
+    </div>
+  </div></header>
+  <div class="article-shell">
+    
+    <main id="main">
+<div class="back"><a href="/research/#metasurface"><svg class="icon left" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M21 12H4m7-7-7 7 7 7"/></svg><span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目记录</span></a>
+  </div>
+<article class="story">
+  <h1><span data-lang="en" lang="en">Inverse design of optical metasurfaces</span><span data-lang="zh" lang="zh">光学超表面逆设计</span></h1>
+  <div class="meta"><span data-lang="en" lang="en">MetaGen B2 · In progress</span><span data-lang="zh" lang="zh">MetaGen B2 · 探索中</span><span><span data-lang="en" lang="en">December 2026 – ongoing</span><span data-lang="zh" lang="zh">2026 年 12 月至今</span></span></div>
+  <p class="lead"><span data-lang="en" lang="en">How should a surface split incoming light among several directions? I’m exploring the inverse problem on MetaGen B2. Given a wavelength and a target power distribution, I look for a pattern and a height for one repeating cell.</span><span data-lang="zh" lang="zh">给定入射光的波长和希望分到各个方向的光功率，超表面上的周期单元该做成什么形状、多高？我在用 MetaGen B2 探索这个逆设计问题。</span></p>
+  <section id="part-1">
+    <h2><span data-lang="en" lang="en">Starting from an existing shape</span><span data-lang="zh" lang="zh">从已有的图案出发</span></h2>
+    <p><span data-lang="en" lang="en">Many different structures can produce similar diffraction patterns. I’m trying several representative shapes as starting points. For each one, a diffusion model makes a few changes guided by the desired distribution of light.</span><span data-lang="zh" lang="zh">不同的结构可能产生相近的衍射图样。我尝试从已有结构中选出几种有代表性的图案，把它们作为起点，再让扩散模型根据目标分光要求，用较少的去噪步骤调整图案和高度。</span></p>
+    <p><span data-lang="en" lang="en">The question is how much freedom the model needs. Starting close to an existing shape may save steps, but the model still needs room to respond to a different optical target.</span><span data-lang="zh" lang="zh">这里有个取舍。初始图案提供了现成的几何结构，可能省去一部分生成步骤。如果模型保留了太多初始图案的特征，换一个分光目标，它给出的设计也可能几乎一样。</span></p>
+    
+    
+    
+  </section>
+<section id="part-2">
+    <h2><span data-lang="en" lang="en">Checking the optical response</span><span data-lang="zh" lang="zh">用电磁仿真检查分光效果</span></h2>
+    <p><span data-lang="en" lang="en">I use rigorous coupled-wave analysis (RCWA) to calculate how much power each candidate sends into each diffraction order. I then compare these values with the requested distribution. This lets me compare designs that look very different.</span><span data-lang="zh" lang="zh">我用严格耦合波分析（RCWA）计算每个候选结构在各个衍射级次上的透射功率，再逐项对照目标值。这样，即使两个图案看上去差别很大，也可以直接比较它们的分光效果。</span></p>
+    
+    
+    
+  </section>
+<section id="part-3">
+    <h2><span data-lang="en" lang="en">What changes when the target changes?</span><span data-lang="zh" lang="zh">换一个目标，图案会跟着变吗？</span></h2>
+    <p><span data-lang="en" lang="en">One check is to hold the wavelength and the starting noise fixed, then switch the target power distribution. I compare the resulting structures and simulate both against the original target. I’m still working on making the generated designs more sensitive to the target.</span><span data-lang="zh" lang="zh">我把波长和初始噪声固定下来，只换一组目标功率。接着比较两次生成的结构，再用原来的分光要求给两组候选打分。我目前在尝试让生成的结构对目标变化更敏感。</span></p>
+    
+    
+    
+  </section>
+  
+</article>
+<div class="next"><a class="more" href="/research/pressure/"><span data-lang="en" lang="en">Next project · Passive pressure sensing</span><span data-lang="zh" lang="zh">下一个项目 · 无源差分压力传感</span><svg class="icon right" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </main>
+  </div>
+  <footer><div class="wrap bottom"><span>© 2026 <span data-lang="en" lang="en">Haoxuan Zeng</span><span data-lang="zh" lang="zh">曾浩轩</span></span><a href="#top"><span data-lang="en" lang="en">Back to top</span><span data-lang="zh" lang="zh">返回顶部</span><svg class="icon up" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></div></footer>
+  
+</body>
+</html>

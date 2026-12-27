@@ -1,11 +1,14 @@
 {
   "lead": [
-    "Loading data took <strong>90.97% of all cycles</strong> in our competition design. In Stream72, we let the array start work as soon as each group of weights was ready. On 24 fixed tasks, this raised throughput by <strong>48.19%</strong> over waiting for the entire layer to load on the same array.",
-    "竞赛版把 <strong>90.97% 的整机周期</strong>花在装载数据上。赛后，我们在 Stream72 中让阵列每收到一组就能开始计算。在相同的阵列和 24 项固定任务下，按组预取比等整层装完再取数的吞吐量<strong>提高了 48.19%</strong>。"
+    "In our contest entry, loading data accounted for <strong>90.97% of all cycles</strong>. I’m continuing the work in Stream72. The array can start on one group of weights while the next group is in transit. I’m comparing the effect of this change with the cost of adding more arithmetic units.",
+    "竞赛版有 <strong>90.97% 的整机周期</strong>用在装载数据上。赛后我还在改进 Stream72，让阵列算完一组权重时，下一组已经就位。现在我关心两个问题，换一种取数顺序能省下多少时间？再加一倍乘加单元又能省下多少？"
   ],
   "sections": [
     {
-      "title": ["The competition design", "竞赛版的计算与验证"],
+      "title": [
+        "The competition design",
+        "竞赛版的计算与验证"
+      ],
       "body": [
         [
           "I led the team building an accelerator for the first linear layer (FC1) in KWT-1’s feed-forward network for keyword spotting. We used GPT to explore architectures. I helped design the 8 × 16 multiply–accumulate array, ran synthesis in Synopsys Design Compiler and checked timing across process corners.",
@@ -17,12 +20,27 @@
         ]
       ],
       "links": [
-        {"label": ["Competition report", "参赛报告"], "path": "docs/archive/KWT-FC1-report.pdf"},
-        {"label": ["Cycle breakdown", "竞赛版周期拆分"], "path": "CONTEST.md"}
+        {
+          "label": [
+            "Competition report",
+            "参赛报告"
+          ],
+          "path": "docs/archive/KWT-FC1-report.pdf"
+        },
+        {
+          "label": [
+            "Cycle breakdown",
+            "竞赛版周期拆分"
+          ],
+          "path": "CONTEST.md"
+        }
       ]
     },
     {
-      "title": ["How Stream72 overlaps loading and computation", "Stream72 如何让装载与计算重叠"],
+      "title": [
+        "How Stream72 overlaps loading and computation",
+        "Stream72 如何让装载与计算重叠"
+      ],
       "body": [
         [
           "In the competition design, the E203 firmware moved one 32-bit word per GPIO handshake. Stream72 keeps the original 32-bit system bus and 72 SRAM macros. The E203 starts a DMA controller that transfers compressed inputs and weights through the same bus and writes back the full 99 × 256 output matrix.",
@@ -34,24 +52,123 @@
         ]
       ],
       "links": [
-        {"label": ["Stream72 architecture", "Stream72 架构"], "path": "soc/stream72/README.md"},
-        {"label": ["Competition constraints", "赛题约束"], "path": "docs/requirements.md"}
+        {
+          "label": [
+            "Stream72 architecture",
+            "Stream72 架构"
+          ],
+          "path": "soc/stream72/README.md"
+        },
+        {
+          "label": [
+            "Competition constraints",
+            "赛题约束"
+          ],
+          "path": "docs/requirements.md"
+        }
       ]
     },
     {
-      "title": ["Prefetching versus a larger array", "按组预取和扩大阵列，哪种改动收益更大"],
+      "title": [
+        "Prefetching versus a larger array",
+        "按组预取和扩大阵列，哪种改动收益更大"
+      ],
       "body": [
         [
-          "On the same 24 tasks, we changed the read schedule, then doubled the array’s row count. Doubling the rows added 39.84% more area for just 4.81% more throughput. We chose four rows for their lower energy per task.",
-          "我们在同一组任务上先改变取数顺序，再把阵列行数翻倍。行数翻倍后，新增电路面积增加 39.84%，吞吐量再提高 4.81%。四行阵列的单任务能耗更低，因此我们选用了四行方案。"
+          "Across 24 fixed tasks on the same 4 × 16 array, grouped prefetch improved simulated throughput by 48.19%. Doubling the row count then added 39.84% in area for another 4.81% in throughput. We kept four rows for their lower energy per task.",
+          "在同样的 24 项任务上，保持 4 × 16 阵列不变，按组预取让仿真吞吐量提高了 48.19%。在此基础上把阵列行数翻倍，新增电路面积增加 39.84%，吞吐量再提高 4.81%。四行阵列的单任务能耗更低，因此我们选用了四行方案。"
         ]
       ],
       "table": {
-        "headers": [["Array", "阵列"], ["Read policy", "取数方式"], ["FC1 tasks/s", "FC1 任务/秒"], ["µJ/task", "µJ/任务"], ["Added area (mm²)", "新增面积（mm²）"]],
+        "headers": [
+          [
+            "Array",
+            "阵列"
+          ],
+          [
+            "Read policy",
+            "取数方式"
+          ],
+          [
+            "FC1 tasks/s",
+            "FC1 任务/秒"
+          ],
+          [
+            "µJ/task",
+            "µJ/任务"
+          ],
+          [
+            "Added area (mm²)",
+            "新增面积（mm²）"
+          ]
+        ],
         "rows": [
-          [["4 × 16", "4 × 16"], ["Wait for all", "整层装完再读"], ["2,297.81", "2,297.81"], ["215.06", "215.06"], ["0.650608", "0.650608"]],
-          [["4 × 16", "4 × 16"], ["By group", "按组预取"], ["3,405.09", "3,405.09"], ["147.42", "147.42"], ["0.650608", "0.650608"]],
-          [["8 × 16", "8 × 16"], ["By group", "按组预取"], ["3,568.89", "3,568.89"], ["148.91", "148.91"], ["0.909787", "0.909787"]]
+          [
+            [
+              "4 × 16",
+              "4 × 16"
+            ],
+            [
+              "Wait for all",
+              "整层装完再读"
+            ],
+            [
+              "2,297.81",
+              "2,297.81"
+            ],
+            [
+              "215.06",
+              "215.06"
+            ],
+            [
+              "0.650608",
+              "0.650608"
+            ]
+          ],
+          [
+            [
+              "4 × 16",
+              "4 × 16"
+            ],
+            [
+              "By group",
+              "按组预取"
+            ],
+            [
+              "3,405.09",
+              "3,405.09"
+            ],
+            [
+              "147.42",
+              "147.42"
+            ],
+            [
+              "0.650608",
+              "0.650608"
+            ]
+          ],
+          [
+            [
+              "8 × 16",
+              "8 × 16"
+            ],
+            [
+              "By group",
+              "按组预取"
+            ],
+            [
+              "3,568.89",
+              "3,568.89"
+            ],
+            [
+              "148.91",
+              "148.91"
+            ],
+            [
+              "0.909787",
+              "0.909787"
+            ]
+          ]
         ]
       },
       "caption": [
@@ -59,11 +176,41 @@
         "Stream72 在 150 MHz 下的门级仿真，三组均在写入当拍应答。能耗按门级开关活动估算，面积取自 Nangate45 综合结果。"
       ],
       "links": [
-        {"label": ["Controlled comparisons", "对照实验记录"], "path": "analysis/stream72/README.md"}
+        {
+          "label": [
+            "Controlled comparisons",
+            "对照实验记录"
+          ],
+          "path": "analysis/stream72/README.md"
+        }
       ]
     },
     {
-      "title": ["Full-system tests on speech inputs", "语音输入的整机验证"],
+      "title": [
+        "Inside the routed design",
+        "从整机布线看到一根数据线"
+      ],
+      "body": [
+        [
+          "The two KLayout views below come from the same post-contest Stream72 GDS. The square block on the right contains the accelerator. Its sixteen multiply–accumulate columns form a four-by-four grid in the layout. The 4 × 16 array in the table processes four input rows and sixteen output channels at a time.",
+          "下面两张图都由 KLayout 从赛后 Stream72 的同一份 GDS 导出。右侧方形区域是加速器，16 个乘加列在版图上排成 4 行 4 列。上表里的 4 × 16 指计算阵列每次处理 4 行输入、16 个输出通道。"
+        ]
+      ],
+      "links": [
+        {
+          "path": "physical/stream72/README.md",
+          "label": [
+            "Physical design notes",
+            "物理设计记录"
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "Full-system tests on speech inputs",
+        "语音输入的整机验证"
+      ],
       "body": [
         [
           "We simulated 600 inputs across 12 layers, counting from the first transfer parameters through the final write acknowledgment. All 91,238,400 output words matched the fixed-point reference. At 150 MHz, the RTL cycle count corresponds to <strong>3,368.48 FC1 tasks per second</strong>.",
@@ -71,7 +218,13 @@
         ]
       ],
       "links": [
-        {"label": ["RTL results for 7,200 tasks", "7,200 项 RTL 仿真记录"], "path": "analysis/stream72/paired.json"}
+        {
+          "label": [
+            "RTL results for 7,200 tasks",
+            "7,200 项 RTL 仿真记录"
+          ],
+          "path": "analysis/stream72/paired.json"
+        }
       ]
     }
   ]

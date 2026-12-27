@@ -16,10 +16,13 @@
     for (const img of document.querySelectorAll('img[data-zh]')) {
       img.dataset.en ??= img.alt;
       img.alt = img.dataset[lang];
-      const desired = lang === 'zh' ? img.dataset.srcZh : img.dataset.srcEn;
-      if (desired && img.getAttribute('src') !== desired) {
-        img.src = desired;
-        img.closest('a').href = desired;
+    }
+    for (const link of document.querySelectorAll('a.expand')) {
+      const href = link.getAttribute('data-src-'+lang);
+      if (href && link.getAttribute('href')!==href) {
+        link.href=href;
+        const img=link.querySelector('img');
+        if (img) img.src=href;
       }
     }
     for (const a of document.querySelectorAll('a[href^="/"]')) {
@@ -53,18 +56,41 @@
       language(lang);
     };
     const viewer = document.querySelector('#viewer');
-    if (viewer && viewer.showModal) {
+    if (viewer?.showModal) {
+      const img = viewer.querySelector('img');
+      const frame = document.querySelector('.view-frame');
+      const scale = document.querySelector('#view-scale');
+      const setZoom = active => {
+        frame.classList.toggle('native',active);
+        scale.setAttribute('aria-pressed',String(active));
+        scale.textContent = root.lang==='zh'?(active?'适应窗口':'原始尺寸'):(active?'Fit to window':'Actual size');
+      };
+      function zoom(event) {
+        const previous = img.getBoundingClientRect();
+        const x = event.target === img ? (event.clientX-previous.left)/previous.width : .5;
+        const y = event.target === img ? (event.clientY-previous.top)/previous.height : .5;
+        setZoom(!frame.classList.contains('native'));
+        frame.scrollLeft = x*img.width-frame.clientWidth/2;
+        frame.scrollTop = y*img.height-frame.clientHeight/2;
+      }
       for (const link of document.querySelectorAll('a.expand')) {
         link.onclick = event => {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
-          const img = viewer.querySelector('img');
-          img.src = link.href;
-          img.alt = link.querySelector('img').alt;
+          viewer.classList.toggle('drawing',link.pathname.endsWith('.svg')||link.pathname.endsWith('/pipeline6.png'));
+          img.src=link.href;
+          img.alt=link.getAttribute('data-caption-'+root.lang);
+          document.querySelector('#view-caption').textContent=img.alt;
+          document.querySelector('#view-file').href=link.href;
+          setZoom(false);
           viewer.showModal();
+          frame.scrollTo(0,0);
         };
       }
-      viewer.addEventListener('click', () => viewer.close());
+      scale.onclick=img.onclick=zoom;
+      document.querySelector('#view-close').onclick=()=>viewer.close();
+      viewer.onclick=event=>{ if (event.target===viewer || event.target===frame) viewer.close(); };
+      viewer.onclose=()=>img.removeAttribute('src');
     }
     const feed = document.querySelector('#feed');
     if (feed) loadPosts(feed);

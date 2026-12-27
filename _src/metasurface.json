@@ -1,0 +1,48 @@
+{
+  "lead": [
+    "How should a surface split incoming light among several directions? I’m exploring the inverse problem on MetaGen B2. Given a wavelength and a target power distribution, I look for a pattern and a height for one repeating cell.",
+    "给定入射光的波长和希望分到各个方向的光功率，超表面上的周期单元该做成什么形状、多高？我在用 MetaGen B2 探索这个逆设计问题。"
+  ],
+  "sections": [
+    {
+      "title": [
+        "Starting from an existing shape",
+        "从已有的图案出发"
+      ],
+      "body": [
+        [
+          "Many different structures can produce similar diffraction patterns. I’m trying several representative shapes as starting points. For each one, a diffusion model makes a few changes guided by the desired distribution of light.",
+          "不同的结构可能产生相近的衍射图样。我尝试从已有结构中选出几种有代表性的图案，把它们作为起点，再让扩散模型根据目标分光要求，用较少的去噪步骤调整图案和高度。"
+        ],
+        [
+          "The question is how much freedom the model needs. Starting close to an existing shape may save steps, but the model still needs room to respond to a different optical target.",
+          "这里有个取舍。初始图案提供了现成的几何结构，可能省去一部分生成步骤。如果模型保留了太多初始图案的特征，换一个分光目标，它给出的设计也可能几乎一样。"
+        ]
+      ]
+    },
+    {
+      "title": [
+        "Checking the optical response",
+        "用电磁仿真检查分光效果"
+      ],
+      "body": [
+        [
+          "I use rigorous coupled-wave analysis (RCWA) to calculate how much power each candidate sends into each diffraction order. I then compare these values with the requested distribution. This lets me compare designs that look very different.",
+          "我用严格耦合波分析（RCWA）计算每个候选结构在各个衍射级次上的透射功率，再逐项对照目标值。这样，即使两个图案看上去差别很大，也可以直接比较它们的分光效果。"
+        ]
+      ]
+    },
+    {
+      "title": [
+        "What changes when the target changes?",
+        "换一个目标，图案会跟着变吗？"
+      ],
+      "body": [
+        [
+          "One check is to hold the wavelength and the starting noise fixed, then switch the target power distribution. I compare the resulting structures and simulate both against the original target. I’m still working on making the generated designs more sensitive to the target.",
+          "我把波长和初始噪声固定下来，只换一组目标功率。接着比较两次生成的结构，再用原来的分光要求给两组候选打分。我目前在尝试让生成的结构对目标变化更敏感。"
+        ]
+      ]
+    }
+  ]
+}
