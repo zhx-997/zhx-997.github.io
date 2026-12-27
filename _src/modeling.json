@@ -1,0 +1,58 @@
+{
+  "lead": [
+    "My teammates and I planned where a simulated quadruped should take radio bearings and where it should switch to optical search. In one test case, changing the destination brought every possible source location within the camera’s 20 m range, using the same three bearings.",
+    "我和队友为模拟器里的机器狗规划测向路线和光学搜索位置。在一组算例中，沿用同样的三次测向数据，只需改变停留位置，就能让干扰源的整个候选区域落在 20 米的光学探测范围内。"
+  ],
+  "sections": [
+    {
+      "title": ["Choosing a stop that covers the whole search region", "让光学探测范围覆盖整个候选区域"],
+      "body": [
+        [
+          "Each bearing carries up to ±1° of error. We intersected the resulting wedges to get a polygon of possible source locations. In case C, the first three bearings formed a triangle. Stopping at the midpoint of its longest side left the opposite vertex 1.52 m beyond optical range.",
+          "每次测向的误差在 ±1° 以内。我们把各次测量对应的扇形取交集，得到干扰源可能所在的多边形。案例 C 的前三次测向围出一个三角形。若机器狗停在最长边中点，对面的顶点就会超出探测范围 1.52 米。"
+        ],
+        [
+          "We chose the point that minimizes the distance to the farthest vertex, the <strong>center of the smallest enclosing circle</strong>. A disk containing all vertices also contains the entire polygon. We sent the robot to that center once the radius fell to 19.5 m or less, leaving a 0.5 m safety margin.",
+          "我们改选<strong>最小覆盖圆的圆心</strong>，使机器狗到最远顶点的距离最小。圆盘覆盖所有顶点，就能覆盖整个多边形。当半径降至 19.5 米以内时，机器狗前往圆心，给光学探测留出 0.5 米余量。"
+        ]
+      ],
+      "table": {
+        "headers": [["Robot destination", "机器狗的目标点"], ["Farthest vertex", "到最远顶点的距离"], ["Optical coverage", "光学覆盖情况"]],
+        "rows": [
+          [["Midpoint of the longest side", "最长边中点"], ["21.52 m", "21.52 米"], ["1.52 m short", "超出范围 1.52 米"]],
+          [["Center of the smallest enclosing circle", "最小覆盖圆圆心"], ["17.12 m", "17.12 米"], ["2.88 m to spare", "余量 2.88 米"]]
+        ]
+      },
+      "caption": ["Case C, first three bearings with a ±1° error bound. Both destinations use the same measurements.", "案例 C 前三次测向，误差界为 ±1°。两种选点方式使用同一组数据。"],
+      "links": [{"label": ["Geometry code", "几何算法"], "path": "q1_geometry.py"}, {"label": ["Test cases", "算例数据"], "path": "demo_q1.py"}]
+    },
+    {
+      "title": ["Why seven stops cover the disk", "七个测站如何覆盖整个圆域"],
+      "body": [
+        [
+          "We searched a disk with a radius of 1,800 m. For omnidirectional sources, we placed one stop at the center and six evenly spaced stops on a ring of radius 1,200 m. From the center, the angular separation between a source and its nearest ring stop peaks at 30°, along the bisector between two stops.",
+          "搜索全向源时，我们在半径 1,800 米的圆域中心设一站，另六站均布在半径 1,200 米的同心圆上。从圆心看，干扰源与最近外圈站的方位差最大为 30°，此时源位于相邻两站的角平分线上。"
+        ],
+        [
+          "Along that bisector, the nearest stop switches from the center to the ring at 692.82 m. Beyond that point, the squared distance to the ring stop is a convex quadratic. Comparing its two endpoints puts the worst case on the boundary at <strong>968.90 m</strong>. The minimum reception range is 1,000 m, so seven silent stops rule out an omnidirectional source on that channel.",
+          "沿角平分线向外走，最近站在 692.82 米处由中心站换成外圈站。此后，到外圈站的距离平方是开口向上的二次函数。比较两端，最大距离出现在圆域边界，为 <strong>968.90 米</strong>，小于 1,000 米的最小接收半径。因此，七站均无信号的频道可排除全向源。"
+        ]
+      ],
+      "links": [{"label": ["Coverage proof", "覆盖范围推导"], "path": "DEVELOPMENT.md"}]
+    },
+    {
+      "title": ["Checking blind spots for directional sources", "检查定向源的探测盲区"],
+      "body": [
+        [
+          "A directional source emits into a 180° sector. For our 21-stop layout, we checked the largest angular gap between stops within 1,000 m of each candidate source. A gap above 180° would let the entire beam pass between stops.",
+          "定向源只向前方 180° 发射。我们布置了 21 个扫描点。从每个候选源位置看，把 1,000 米内的测站按方位排序。若相邻测站的夹角超过 180°，发射扇区就可能避开所有测站。"
+        ],
+        [
+          "We used GPT to assist with numerical calculations. A post-contest check found a maximum gap of <strong>179.7709°</strong> across 101,765 grid points and 3,600 boundary samples. This result applies to those sampled positions.",
+          "我们借助 GPT 做数值计算。赛后按竞赛布点复核，101,765 个网格点和 3,600 个圆周样点上的最大方位空隙为 <strong>179.7709°</strong>。该结果限于这些样点。"
+        ]
+      ],
+      "links": [{"label": ["Layout checks", "布点核对程序"], "path": "check_layouts.py"}, {"label": ["Directional coverage", "定向源布点图"], "path": "figures/q4_21points.svg"}]
+    }
+  ]
+}

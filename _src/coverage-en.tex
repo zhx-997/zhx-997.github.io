@@ -1,0 +1,96 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[no-math]{fontspec}
+% Shared by the typeset report and by the stand-alone SVG figures.
+\usepackage{amsmath,booktabs,tikz,pgfplots}
+\setmainfont{TeXGyreTermesX-Regular.otf}[
+  BoldFont=TeXGyreTermesX-Bold.otf,
+  ItalicFont=TeXGyreTermesX-Italic.otf,
+  BoldItalicFont=TeXGyreTermesX-BoldItalic.otf]
+\usepackage[noOT1]{newtxmath}
+\AtBeginDvi{\special{pdf:mapfile newtx.map}}
+\usetikzlibrary{arrows.meta,calc,angles,quotes}
+\pgfplotsset{compat=1.17}
+\definecolor{signal}{HTML}{BA1C1C}
+\definecolor{guide}{gray}{0.49}
+\newcommand{\diagramfont}{\normalfont\fontsize{10.5}{13}\selectfont}
+\newcommand{\labelfont}{\normalfont\fontsize{9.4}{11.6}\selectfont}
+\newcommand{\units}[1]{\,\mathrm{#1}}
+\newcommand{\pointmark}[1]{\fill[black] (#1) circle[radius=1.7pt];}
+\newcommand{\openmark}[1]{\draw[black,fill=white,line width=.8pt] (#1) circle[radius=2.5pt];}
+\newcommand{\squaremark}[1]{\draw[black,fill=white,line width=.7pt]
+  ($(#1)+(-2.15pt,-2.15pt)$) rectangle ($(#1)+(2.15pt,2.15pt)$);}
+\tikzset{
+  drawing/.style={x=1pt,y=1pt,line width=.62pt,line join=round,>=Stealth,
+    every node/.style={font=\diagramfont,inner sep=1.7pt,outer sep=0pt}},
+  detail/.style={font=\labelfont},
+  thin guide/.style={draw=guide,line width=.43pt},
+  projection/.style={thin guide,dash pattern=on 2.2pt off 1.9pt},
+  measure/.style={draw=signal,line width=.88pt,dash pattern=on 3.35pt off 2.1pt},
+  wire/.style={-{Stealth[length=4.2pt,width=3.35pt]},line width=.62pt},
+  return wire/.style={measure,-{Stealth[length=4.6pt,width=3.8pt]}},
+  module/.style={draw,fill=white,align=center,minimum height=31pt,inner sep=1pt},
+  spec/.style={font=\labelfont,fill=white,inner sep=1.4pt},
+  subfig/.style={font=\diagramfont,anchor=base,inner sep=0pt}
+}
+\pgfplotsset{engineering/.style={
+  scale only axis, axis lines=box, axis line style={line width=.53pt,black},
+  tick align=outside, major tick length=2.6pt, minor tick length=1.6pt,
+  tick style={black,line width=.46pt}, tick label style={font=\labelfont},
+  label style={font=\diagramfont}, scaled ticks=false,
+  grid=none, clip=true,
+  every axis plot/.append style={draw=black,line width=.8pt}
+}}
+
+\begin{document}
+% A section through the angular bisector gives the exact radial envelope.
+\begin{tikzpicture}[drawing]
+  \path[use as bounding box] (0,0) rectangle (432,220);
+  \begin{scope}[shift={(102,118)}]
+    \coordinate (O) at (0,0);
+    \coordinate (G) at (30:84pt);
+    \coordinate (A) at (0:56pt);
+    \coordinate (B) at (60:56pt);
+    \draw (O) circle[radius=84pt];
+    \draw[projection] (O) circle[radius=56pt];
+    \draw[thin guide] (0:56pt) \foreach \a in {60,120,...,300} { -- (\a:56pt) } -- cycle;
+    \draw (O) -- (A) (O) -- (B);
+    \draw[thin guide] (O) -- (G);
+    \draw[measure] (A) -- (G) -- (B);
+    \draw (18,0) arc[start angle=0,end angle=30,radius=18pt];
+    \node[detail] at (15:33pt) {$30^\circ$};
+    \foreach \a in {0,60,...,300}{\fill (\a:56pt) circle[radius=2.05pt];}
+    \pointmark{O}\openmark{G}
+    \node[below right=2.2pt] at (O) {$O$};
+    \node[below right=1pt] at (A) {$S_1$};
+    \node[above=4pt] at (B) {$S_2$};
+    \node[above right=4pt,text=signal] at (G) {$G$};
+    \draw[wire] (O) -- (155:56pt);
+    \path (O) -- node[detail,above,sloped] {$1200$} (155:56pt);
+    \draw[wire] (O) -- (270:84pt);
+    \path (O) -- node[pos=.37,detail,below,sloped] {$1800$} (270:84pt);
+    \node[detail,anchor=west] at (-98,84) {Units in meters};
+  \end{scope}
+  \begin{axis}[
+    engineering,anchor=south west,at={(254pt,65pt)},width=162pt,height=118pt,
+    xmin=0,xmax=1900,ymin=0,ymax=1120,xtick={0,600,1200,1800},ytick pos=left,xtick pos=bottom,
+    ytick={0,400,800,1000},yticklabel style={/pgf/number format/1000 sep={}},
+    xticklabel style={/pgf/number format/1000 sep={}},
+    xlabel={Distance from center $r$ (m)},xlabel style={at={(.5,-.15)},anchor=north}]
+    \draw[projection] (axis cs:692.820,0) -- (axis cs:692.820,692.820);
+    \draw[thin guide,dash pattern=on 1pt off 1.6pt] (axis cs:0,1000) -- (axis cs:1900,1000);
+    \addplot[black,line width=.85pt,no marks] coordinates {(0,0) (692.820323,692.820323)};
+    \addplot[black,line width=.85pt,no marks,domain=692.820323:1800,samples=76]
+      {sqrt(x*x+1440000-2400*x*cos(30))};
+    \fill (axis cs:692.820323,692.820323) circle[radius=1.7pt];
+    \node[detail,anchor=south] at (axis cs:692.82,731) {$692.82$};
+    \fill[signal] (axis cs:1800,968.90157) circle[radius=2.1pt];
+    \draw[measure] (axis cs:1800,968.90) -- (axis cs:1800,0);
+    \node[detail,text=signal,anchor=east] at (axis cs:1540,907) {$968.90$};
+    \node[detail] at (axis cs:1060,317) {Ring site closer};
+  \end{axis}
+  \node[detail,anchor=west] at (251,196) {Nearest receiver, upper bound (m)};
+  \node[subfig] at (102,9) {(a)\quad Seven sites and worst case $G$};
+  \node[subfig] at (332,9) {(b)\quad Distance along the bisector};
+\end{tikzpicture}
+
+\end{document}

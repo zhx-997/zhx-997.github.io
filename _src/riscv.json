@@ -1,0 +1,155 @@
+{
+  "lead": [
+    "We split memory access into a request stage and a return stage. The key design choice was <strong>when to let the next instruction proceed</strong>. A dependent branch waits one cycle for a load, while an instruction that simply overwrites the same register can continue immediately.",
+    "我们把访存分成请求和返回两级。设计的关键在于<strong>判断下一条指令何时需要等待</strong>。分支指令要读刚加载的值，流水线就停一拍。若下一条指令只是覆盖同一个寄存器，就可以继续执行。"
+  ],
+  "sections": [
+    {
+      "title": [
+        "From five stages to six",
+        "从五级到六级，访存怎么拆"
+      ],
+      "body": [
+        [
+          "I led the SoC team in the China College IC Innovation Competition. I worked on the Verilog RTL, logic synthesis in Synopsys Design Compiler and physical design in Cadence Innovus for a 65 nm process. Our single-issue, in-order processor implements the 16 RV32I instructions required by the contest.",
+          "我在集创赛叩持电子 SoC 赛道担任队长，参与 Verilog RTL 编写、Synopsys Design Compiler 逻辑综合和 Cadence Innovus 物理设计。我们用 65 nm 工艺设计了一颗单发射、顺序执行的处理器，支持赛题要求的 16 条 RV32I 指令。"
+        ],
+        [
+          "Our five-stage design handled memory in a single stage and predicted that branches would fall through. In the six-stage design, M1 sends the address and control signals to data memory. M2 receives the data and carries the destination register number with it. This gives the forwarding logic a precise point at which a load result becomes available.",
+          "五级方案把访存放在一级内完成，分支默认预测为顺序执行。六级版由 M1 向数据存储器发出地址和控制信号，M2 接收读数，同时保留对应的目的寄存器号。这样，前递逻辑就能判断哪一拍可以把加载结果送给后续指令。"
+        ]
+      ],
+      "links": [
+        {
+          "label": [
+            "Six-stage RTL",
+            "六级版 RTL"
+          ],
+          "path": "rtl/riscv.v"
+        },
+        {
+          "label": [
+            "Competition report",
+            "集创赛设计报告"
+          ],
+          "path": "docs/design_report.pdf"
+        }
+      ]
+    },
+    {
+      "title": [
+        "Two back-to-back instructions, two different outcomes",
+        "同样紧跟在加载指令后，为什么只有一条要等"
+      ],
+      "body": [
+        [
+          "The control unit checks which source registers the next instruction actually reads. When more than one stage can supply a value, it gives priority to M1, then M2, then writeback. These two pairs from the contest program show why the distinction matters.",
+          "控制器检查后续指令实际读取的源寄存器。多个流水级都有可用结果时，优先取 M1，其次是 M2，最后是写回级。赛题程序中有两组相邻指令，恰好能看出区别。"
+        ]
+      ],
+      "table": {
+        "headers": [
+          [
+            "Load",
+            "加载指令"
+          ],
+          [
+            "Next instruction",
+            "下一条指令"
+          ],
+          [
+            "Pipeline action",
+            "流水线动作"
+          ]
+        ],
+        "rows": [
+          [
+            "<code>lw x5, -8(x1)</code>",
+            "<code>sll x5, x2, x4</code>",
+            [
+              "No stall. The shift reads x2 and x4.",
+              "移位只读 x2、x4，连续执行。"
+            ]
+          ],
+          [
+            "<code>lw x28, 4(x29)</code>",
+            "<code>beq x27, x28, +16</code>",
+            [
+              "One stall. M2 forwards 171 to EX.",
+              "停一拍，M2 把 171 前递到执行级。"
+            ]
+          ]
+        ]
+      },
+      "links": [
+        {
+          "label": [
+            "Hazard logic",
+            "控制逻辑"
+          ],
+          "path": "rtl/ControlUnit.v"
+        },
+        {
+          "label": [
+            "Stall waveform",
+            "停顿波形"
+          ],
+          "path": "assets/six/stall.png"
+        }
+      ]
+    },
+    {
+      "title": [
+        "Predicting a loop that branches 180 times",
+        "循环中的 180 次分支"
+      ],
+      "body": [
+        [
+          "An eight-entry branch target buffer provides the next address. A one-bit history entry records whether the branch was last taken. The execute stage checks the prediction. On a miss, it redirects fetch and discards the two younger instructions.",
+          "取指级用 8 项分支目标缓存查找跳转地址，单比特历史表记录该分支上次是否跳转。执行级核对实际走向。预测出错时，处理器修正取指地址，冲刷取指级与译码级的两条指令。"
+        ],
+        [
+          "The loop’s <code>bne</code> ran 180 times. It was taken 179 times, then fell through once. Always predicting fall-through would miss 179 times. Our predictor missed twice, on the first and last iterations. The final <code>beq</code> outside the loop accounted for the third miss in <strong>181 conditional branches</strong>.",
+          "循环中的 <code>bne</code> 执行了 180 次，前 179 次跳转，最后一次退出。若始终预测顺序执行，这条分支会误判 179 次。单比特预测器只在首次进入和最后退出时各错一次。加上循环外最后一条 <code>beq</code>，赛题程序共执行 <strong>181 次条件分支，误判 3 次</strong>。"
+        ]
+      ],
+      "links": [
+        {
+          "label": [
+            "Recovery waveform",
+            "分支纠错波形"
+          ],
+          "path": "assets/six/flush.png"
+        }
+      ]
+    },
+    {
+      "title": [
+        "Checking every register write",
+        "逐条核对寄存器写回"
+      ],
+      "body": [
+        [
+          "We replayed the contest program on the submitted RTL and the modular version. All <strong>382 register writes</strong> matched the Unicorn reference in both destination and value. The last write occurred in cycle 577, with 171 in both x28 and memory word <code>0x50</code>.",
+          "我们分别用参赛原件和分模块 RTL 回放赛题程序，逐项核对寄存器编号和写入值。<strong>382 次有效写回</strong>均与 Unicorn 参考结果一致。最后一次有效写回发生在第 577 拍，寄存器 x28 和地址 <code>0x50</code> 处的内存字最终都为 171。"
+        ]
+      ],
+      "links": [
+        {
+          "label": [
+            "Replay instructions",
+            "复现步骤"
+          ],
+          "path": "docs/competition.md"
+        },
+        {
+          "label": [
+            "Testbench",
+            "测试平台"
+          ],
+          "path": "sim/tb_six.sv"
+        }
+      ]
+    }
+  ]
+}

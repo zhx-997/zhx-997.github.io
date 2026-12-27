@@ -1,0 +1,87 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[no-math]{fontspec}
+% Shared by the typeset report and by the stand-alone SVG figures.
+\usepackage{amsmath,booktabs,tikz,pgfplots}
+\setmainfont{TeXGyreTermesX-Regular.otf}[
+  BoldFont=TeXGyreTermesX-Bold.otf,
+  ItalicFont=TeXGyreTermesX-Italic.otf,
+  BoldItalicFont=TeXGyreTermesX-BoldItalic.otf]
+\usepackage[noOT1]{newtxmath}
+\AtBeginDvi{\special{pdf:mapfile newtx.map}}
+\usetikzlibrary{arrows.meta,calc,angles,quotes}
+\pgfplotsset{compat=1.17}
+\definecolor{signal}{HTML}{BA1C1C}
+\definecolor{guide}{gray}{0.49}
+\newcommand{\diagramfont}{\normalfont\fontsize{10.5}{13}\selectfont}
+\newcommand{\labelfont}{\normalfont\fontsize{9.4}{11.6}\selectfont}
+\newcommand{\units}[1]{\,\mathrm{#1}}
+\newcommand{\pointmark}[1]{\fill[black] (#1) circle[radius=1.7pt];}
+\newcommand{\openmark}[1]{\draw[black,fill=white,line width=.8pt] (#1) circle[radius=2.5pt];}
+\newcommand{\squaremark}[1]{\draw[black,fill=white,line width=.7pt]
+  ($(#1)+(-2.15pt,-2.15pt)$) rectangle ($(#1)+(2.15pt,2.15pt)$);}
+\tikzset{
+  drawing/.style={x=1pt,y=1pt,line width=.62pt,line join=round,>=Stealth,
+    every node/.style={font=\diagramfont,inner sep=1.7pt,outer sep=0pt}},
+  detail/.style={font=\labelfont},
+  thin guide/.style={draw=guide,line width=.43pt},
+  projection/.style={thin guide,dash pattern=on 2.2pt off 1.9pt},
+  measure/.style={draw=signal,line width=.88pt,dash pattern=on 3.35pt off 2.1pt},
+  wire/.style={-{Stealth[length=4.2pt,width=3.35pt]},line width=.62pt},
+  return wire/.style={measure,-{Stealth[length=4.6pt,width=3.8pt]}},
+  module/.style={draw,fill=white,align=center,minimum height=31pt,inner sep=1pt},
+  spec/.style={font=\labelfont,fill=white,inner sep=1.4pt},
+  subfig/.style={font=\diagramfont,anchor=base,inner sep=0pt}
+}
+\pgfplotsset{engineering/.style={
+  scale only axis, axis lines=box, axis line style={line width=.53pt,black},
+  tick align=outside, major tick length=2.6pt, minor tick length=1.6pt,
+  tick style={black,line width=.46pt}, tick label style={font=\labelfont},
+  label style={font=\diagramfont}, scaled ticks=false,
+  grid=none, clip=true,
+  every axis plot/.append style={draw=black,line width=.8pt}
+}}
+
+\begin{document}
+% Case C, first three observations, error bound 1 degree.
+% Both drawings use the same coordinates and scale (3.76 pt per metre).
+\begin{tikzpicture}[drawing]
+  \path[use as bounding box] (0,0) rectangle (432,210);
+  \foreach \i/\shift in {1/106,2/326}{
+    \begin{scope}[shift={(\shift,113)},x=3.76pt,y=3.76pt]
+      % Coordinates relative to (288, 198) m, with identical translation.
+      \coordinate (A) at (-15.08165528,8.47235608);
+      \coordinate (B) at (11.10963165,-11.05002754);
+      \coordinate (C) at (17.30498891,8.24625098);
+      \coordinate (M) at (-1.98601181,-1.28883573);
+      \coordinate (Q) at (1.07296028,2.81509017);
+      \ifnum\i=1
+        \coordinate (T) at (M);
+      \else
+        \coordinate (T) at (Q);
+      \fi
+      \draw[thin guide,fill=black!3] (T) circle[radius=75.2pt];
+      \draw[fill=white,line width=.75pt] (A) -- (B) -- (C) -- cycle;
+      \ifnum\i=2
+        \draw[black,dash pattern=on 1.1pt off 1.55pt,line width=.6pt] (Q)
+          circle[radius=64.3582255pt];
+      \fi
+      \draw[thin guide,wire] (T) -- node[sloped,detail,below,pos=.63] {$20\units{m}$} ++(260:75.2pt);
+      \draw[measure] (T) -- (C);
+      \pointmark{A}\pointmark{B}\pointmark{C}\openmark{T}
+      \node[above left=11pt] at (A) {$A$};
+      \node[below right=12pt] at (B) {$B$};
+      \node[above right=11pt] at (C) {$C$};
+      \ifnum\i=1
+        \node[below left=1.8pt] at (M) {$M$};
+        \path (M) -- node[pos=.47,sloped,above=1pt,signal,detail] {$21.52\units{m}$} (C);
+      \else
+        \node[above left=1pt] at (Q) {$Q$};
+        \path (Q) -- node[pos=.48,sloped,below=1pt,signal,detail] {$17.12\units{m}$} (C);
+      \fi
+    \end{scope}
+  }
+  \node[subfig] at (106,8) {(a)\quad Midpoint $M$ leaves $C$ out of range};
+  \node[subfig] at (326,8) {(b)\quad Center $Q$ covers all three vertices};
+\end{tikzpicture}
+
+\end{document}

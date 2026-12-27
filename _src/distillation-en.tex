@@ -1,0 +1,97 @@
+% xelatex -no-shell-escape grouped-distillation.tex
+% pdftocairo -svg grouped-distillation.pdf grouped-distillation.svg
+% The six anchors and two groups match results/grouped_training.json.
+\documentclass[border=0pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\usepackage[no-math]{fontspec}
+
+\setmainfont{TeXGyreTermesX-Regular.otf}[BoldFont=TeXGyreTermesX-Bold.otf]
+
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{1D252D}
+\definecolor{labelblue}{HTML}{123562}
+\definecolor{signal}{HTML}{B32626}
+\definecolor{divider}{HTML}{AAB4C1}
+\definecolor{wash}{HTML}{EFF3F8}
+\begin{document}
+\resizebox{1000bp}{!}{%
+\begin{tikzpicture}[
+  x=1pt,y=-1pt,text=ink,
+  every node/.style={inner sep=0pt,outer sep=0pt,font=\fontsize{12}{14}\selectfont},
+  wire/.style={line width=.76pt,draw=ink},
+  flow/.style={wire,-{Latex[length=5pt,width=4pt]}},
+  teach/.style={line width=.95pt,draw=signal,dash pattern=on 3pt off 2pt,
+                -{Latex[length=5pt,width=4pt]}},
+  block/.style={draw=ink,fill=white,line width=.75pt,minimum height=26pt,
+                minimum width=150pt,align=center},
+  net/.style={block,text=labelblue,font=\fontsize{12}{14}\selectfont\bfseries},
+  row/.style={text=labelblue,font=\fontsize{12}{14}\selectfont\bfseries},
+  small/.style={font=\fontsize{10.95}{12}\selectfont},
+  dot/.style={circle,fill=ink,minimum size=3pt}
+]
+\fill[white] (0,0) rectangle (644,336);
+\draw[divider,line width=.48pt] (84,10) -- (84,326);
+\draw[divider,line width=.48pt] (12,278) -- (349,278) (359,278) -- (632,278);
+
+% Shared inputs, one feature space per frozen teacher.
+\node[row] at (42,16) {Inputs};
+\node at (354,16) {Dermoscopy image $x$ and six fixed reference images $a_1,\ldots,a_6$};
+\draw[wire] (354,26) -- (354,34) (175,34) -- (533,34);
+\node[dot] at (354,34) {};
+\node[row] at (42,57) {Teachers};
+\node[net] (smallnet) at (175,57) {ConvNeXt-Small};
+\node[net] (tiny) at (354,57) {ConvNeXt-Tiny};
+\node[net] (base) at (533,57) {PanDerm Base};
+\foreach \x/\name in {175/smallnet,354/tiny,533/base}{
+  \draw[flow] (\x,34) -- (\name.north);
+}
+
+% z_i is the centered, normalized vector of cosine similarities.
+\node[row] at (42,86) {Similarity};
+\foreach \x/\i in {175/1,354/2,533/3}{
+  \draw[flow] (\x,70) -- (\x,101);
+  \node[anchor=west] at (\x+6,85) {$z_{\i}\in\mathbb{R}^{6}$};
+}
+\node[row] at (42,118) {Averages};
+\draw[wire,fill=white] (100,101) rectangle (608,135);
+\draw[divider,line width=.55pt] (328,106) -- (328,130);
+\node at (214,118) {Global mean\quad $c=(z_1+z_2+z_3)/3$};
+\node at (468,118) {Group mean\quad $m_k=(\sum_i q_{ik}z_i)/(\sum_i q_{ik})$};
+
+% Three targets. Red dashed arrows indicate supervision, not inference inputs.
+\node[row] at (42,161) {Targets};
+\node[block] (c) at (175,161) {$c$};
+\node[block] (p1) at (354,161) {$p_1=\max(m_1-c,0)$};
+\node[block] (p2) at (533,161) {$p_2=\max(m_2-c,0)$};
+\node[row] at (42,207) {Student};
+\node[net,fill=wash] (u0) at (175,207) {Shared\quad $u_0$};
+\node[net,fill=wash] (u1) at (354,207) {Group 1\quad $u_1$};
+\node[net,fill=wash] (u2) at (533,207) {Group 2\quad $u_2$};
+\foreach \x/\target/\branch in {175/c/u0,354/p1/u1,533/p2/u2}{
+  \draw[flow] (\x,135) -- (\target.north);
+  \draw[teach] (\target.south) -- (\branch.north);
+  \draw[flow] (\x,233) -- (\branch.south);
+}
+\draw[wire] (175,233) -- (533,233);
+\node[dot] at (354,233) {};
+\node[row] at (42,256) {Projection};
+\node[block,minimum width=288pt] (proj) at (354,256)
+  {Linear\quad $960\rightarrow18$\qquad Three 6-D vectors};
+\draw[wire] (proj.north) -- (354,233);
+
+% The classifier and the training projection share the same 960-D feature.
+\node[row] at (42,307) {Inference};
+\node[anchor=west] (x) at (100,307) {Image $x$};
+\node[net,minimum width=143pt] (student) at (238,307) {MobileNetV3-Large};
+\node[block,minimum width=82pt] (head) at (451,307) {Binary head};
+\node[anchor=east] (score) at (608,307) {MEL score};
+\draw[flow] (x.east) -- (student.west);
+\draw[flow] (student.east) -- (head.west);
+\draw[flow] (head.east) -- (score.west);
+\node[dot] at (354,307) {};
+\node[small] at (360,319) {960-D features};
+\draw[flow] (354,307) -- (proj.south);
+\end{tikzpicture}%
+}
+\end{document}

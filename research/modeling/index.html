@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title data-zh="无线电干扰源定位与机器狗路径规划 · 曾浩轩">Locating radio interference sources with a quadruped robot · Haoxuan Zeng</title>
+  <meta name="description" content="With the same three bearings, we moved the robot to the center of the smallest enclosing circle. In case C, the farthest possible source went from 21.52 m away to 17.12 m, inside optical range. 在案例 C 中，沿用同样的三次测向数据，把机器狗的目标点改为最小覆盖圆圆心，最远候选位置的距离从 21.52 米缩至 17.12 米，进入 20 米光学探测范围。">
+  <link rel="canonical" href="https://zhx-997.github.io/research/modeling/">
+  <meta property="og:title" content="Locating radio interference sources with a quadruped robot · Haoxuan Zeng">
+  <meta property="og:description" content="With the same three bearings, we moved the robot to the center of the smallest enclosing circle. In case C, the farthest possible source went from 21.52 m away to 17.12 m, inside optical range. 在案例 C 中，沿用同样的三次测向数据，把机器狗的目标点改为最小覆盖圆圆心，最远候选位置的距离从 21.52 米缩至 17.12 米，进入 20 米光学探测范围。">
+  <meta property="og:url" content="https://zhx-997.github.io/research/modeling/">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <script src="/site.js?v=26d1"></script>
+  <link rel="stylesheet" href="/site.css?v=26d1">
+</head>
+<body id="top">
+  <a class="skip" href="#main"><span data-lang="en" lang="en">Skip to content</span><span data-lang="zh" lang="zh">跳到正文</span></a>
+  <header class="mast"><div class="wrap bar">
+    <a class="brand" href="/"><span data-lang="en" lang="en">Haoxuan Zeng</span><span data-lang="zh" lang="zh">曾浩轩</span></a>
+    <nav aria-label="Main / 主导航">
+      <a href="/"><span data-lang="en" lang="en">Home</span><span data-lang="zh" lang="zh">首页</span></a>
+      <a href="/research/" aria-current="location"><span data-lang="en" lang="en">Research</span><span data-lang="zh" lang="zh">研究项目</span></a>
+      <a href="/publications/"><span data-lang="en" lang="en">Publications</span><span data-lang="zh" lang="zh">学术成果</span></a>
+      <a href="/awards/"><span data-lang="en" lang="en">Awards</span><span data-lang="zh" lang="zh">荣誉奖项</span></a>
+      <a href="/likes/"><span data-lang="en" lang="en">Likes</span><span data-lang="zh" lang="zh">Likes</span></a>
+    </nav>
+    <div class="tools" hidden>
+      <button id="theme" type="button" aria-label="Dark mode / 深色模式"><svg class="icon moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M21 13a9 9 0 0 1-10-10 9.2 9.2 0 1 0 10 10Z"/></svg><svg class="icon sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+      <button id="language" type="button"><svg class="icon language" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 5h12M8 2v3M4 9c1 3 4 6 7 7M12 5c-1 6-4 10-9 13m9 3 5-12 5 12m-8.5-4h7"/></svg><span data-lang="en" lang="zh">中文</span><span data-lang="zh" lang="en">English</span></button>
+    </div>
+  </div></header>
+  <div class="article-shell">
+    
+    <main id="main">
+<div class="back"><a href="/research/#modeling"><svg class="icon left" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M21 12H4m7-7-7 7 7 7"/></svg><span data-lang="en" lang="en">Back to Research</span><span data-lang="zh" lang="zh">返回研究项目</span></a>
+  <a href="https://github.com/zhx-997/CUMCM-2026-B"><svg class="icon github" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 22v-4c0-1 .3-1.6.7-2-3.4-.4-6.7-1.7-6.7-7a5 5 0 0 1 1.4-3.6A5.2 5.2 0 0 1 4.6 2S6 1.6 9 3.4a12 12 0 0 1 6 0C18 1.6 19.4 2 19.4 2s.8 1.6.2 3.4A5 5 0 0 1 21 9c0 5.3-3.3 6.6-6.7 7 .5.4.7 1.2.7 2v4M9 19c-5 1-4-2-7-3"/></svg><span data-lang="en" lang="en">Project repository</span><span data-lang="zh" lang="zh">项目仓库</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<article class="story">
+  <h1><span data-lang="en" lang="en">Locating radio interference sources with a quadruped robot</span><span data-lang="zh" lang="zh">无线电干扰源定位与机器狗路径规划</span></h1>
+  <div class="meta"><span data-lang="en" lang="en">China Undergraduate Mathematical Contest in Modeling · Problem B · Provincial Second Prize</span><span data-lang="zh" lang="zh">全国大学生数学建模竞赛 · B 题 · 省级二等奖</span><span><span data-lang="en" lang="en">Fall 2026</span><span data-lang="zh" lang="zh">2026 年秋</span></span></div>
+  <p class="lead"><span data-lang="en" lang="en">My teammates and I planned where a simulated quadruped should take radio bearings and where it should switch to optical search. In one test case, changing the destination brought every possible source location within the camera’s 20 m range, using the same three bearings.</span><span data-lang="zh" lang="zh">我和队友为模拟器里的机器狗规划测向路线和光学搜索位置。在一组算例中，沿用同样的三次测向数据，只需改变停留位置，就能让干扰源的整个候选区域落在 20 米的光学探测范围内。</span></p>
+  <section>
+    <h2><span data-lang="en" lang="en">Choosing a stop that covers the whole search region</span><span data-lang="zh" lang="zh">让光学探测范围覆盖整个候选区域</span></h2>
+    <p><span data-lang="en" lang="en">Each bearing carries up to ±1° of error. We intersected the resulting wedges to get a polygon of possible source locations. In case C, the first three bearings formed a triangle. Stopping at the midpoint of its longest side left the opposite vertex 1.52 m beyond optical range.</span><span data-lang="zh" lang="zh">每次测向的误差在 ±1° 以内。我们把各次测量对应的扇形取交集，得到干扰源可能所在的多边形。案例 C 的前三次测向围出一个三角形。若机器狗停在最长边中点，对面的顶点就会超出探测范围 1.52 米。</span></p>
+    <p><span data-lang="en" lang="en">We chose the point that minimizes the distance to the farthest vertex, the <strong>center of the smallest enclosing circle</strong>. A disk containing all vertices also contains the entire polygon. We sent the robot to that center once the radius fell to 19.5 m or less, leaving a 0.5 m safety margin.</span><span data-lang="zh" lang="zh">我们改选<strong>最小覆盖圆的圆心</strong>，使机器狗到最远顶点的距离最小。圆盘覆盖所有顶点，就能覆盖整个多边形。当半径降至 19.5 米以内时，机器狗前往圆心，给光学探测留出 0.5 米余量。</span></p>
+    <figure>
+  <a class="expand" href="/figures/geometry-en.svg" aria-label="Enlarge figure / 放大图示"><img width="1120" height="555" loading="lazy" src="/figures/geometry-en.svg" data-src-zh="/figures/geometry.svg" data-src-en="/figures/geometry-en.svg" alt="The feasible region in case C and the two candidate destinations." data-zh="案例 C 的候选区域与两种目标点。"><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a>
+  <figcaption><span data-lang="en" lang="en">The feasible region in case C and the two candidate destinations.</span><span data-lang="zh" lang="zh">案例 C 的候选区域与两种目标点。</span></figcaption></figure>
+    <div class="table-wrap"><table>
+  <caption><span data-lang="en" lang="en">Case C, first three bearings with a ±1° error bound. Both destinations use the same measurements.</span><span data-lang="zh" lang="zh">案例 C 前三次测向，误差界为 ±1°。两种选点方式使用同一组数据。</span></caption>
+  <thead><tr><th scope="col"><span data-lang="en" lang="en">Robot destination</span><span data-lang="zh" lang="zh">机器狗的目标点</span></th><th scope="col"><span data-lang="en" lang="en">Farthest vertex</span><span data-lang="zh" lang="zh">到最远顶点的距离</span></th><th scope="col"><span data-lang="en" lang="en">Optical coverage</span><span data-lang="zh" lang="zh">光学覆盖情况</span></th></tr></thead>
+  <tbody><tr><th scope="row"><span data-lang="en" lang="en">Midpoint of the longest side</span><span data-lang="zh" lang="zh">最长边中点</span></th><td><span data-lang="en" lang="en">21.52 m</span><span data-lang="zh" lang="zh">21.52 米</span></td><td><span data-lang="en" lang="en">1.52 m short</span><span data-lang="zh" lang="zh">超出范围 1.52 米</span></td></tr><tr><th scope="row"><span data-lang="en" lang="en">Center of the smallest enclosing circle</span><span data-lang="zh" lang="zh">最小覆盖圆圆心</span></th><td><span data-lang="en" lang="en">17.12 m</span><span data-lang="zh" lang="zh">17.12 米</span></td><td><span data-lang="en" lang="en">2.88 m to spare</span><span data-lang="zh" lang="zh">余量 2.88 米</span></td></tr></tbody>
+</table></div>
+    <div class="resources"><a href="https://github.com/zhx-997/CUMCM-2026-B/blob/main/q1_geometry.py"><span data-lang="en" lang="en">Geometry code</span><span data-lang="zh" lang="zh">几何算法</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/zhx-997/CUMCM-2026-B/blob/main/demo_q1.py"><span data-lang="en" lang="en">Test cases</span><span data-lang="zh" lang="zh">算例数据</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </section>
+<section>
+    <h2><span data-lang="en" lang="en">Why seven stops cover the disk</span><span data-lang="zh" lang="zh">七个测站如何覆盖整个圆域</span></h2>
+    <p><span data-lang="en" lang="en">We searched a disk with a radius of 1,800 m. For omnidirectional sources, we placed one stop at the center and six evenly spaced stops on a ring of radius 1,200 m. From the center, the angular separation between a source and its nearest ring stop peaks at 30°, along the bisector between two stops.</span><span data-lang="zh" lang="zh">搜索全向源时，我们在半径 1,800 米的圆域中心设一站，另六站均布在半径 1,200 米的同心圆上。从圆心看，干扰源与最近外圈站的方位差最大为 30°，此时源位于相邻两站的角平分线上。</span></p>
+    <p><span data-lang="en" lang="en">Along that bisector, the nearest stop switches from the center to the ring at 692.82 m. Beyond that point, the squared distance to the ring stop is a convex quadratic. Comparing its two endpoints puts the worst case on the boundary at <strong>968.90 m</strong>. The minimum reception range is 1,000 m, so seven silent stops rule out an omnidirectional source on that channel.</span><span data-lang="zh" lang="zh">沿角平分线向外走，最近站在 692.82 米处由中心站换成外圈站。此后，到外圈站的距离平方是开口向上的二次函数。比较两端，最大距离出现在圆域边界，为 <strong>968.90 米</strong>，小于 1,000 米的最小接收半径。因此，七站均无信号的频道可排除全向源。</span></p>
+    <figure>
+  <a class="expand" href="/figures/coverage-en.svg" aria-label="Enlarge figure / 放大图示"><img width="1120" height="580" loading="lazy" src="/figures/coverage-en.svg" data-src-zh="/figures/coverage.svg" data-src-en="/figures/coverage-en.svg" alt="Seven detection sites and the maximum distance to the nearest receiver." data-zh="七站布局与目标到最近测站的距离上界。"><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a>
+  <figcaption><span data-lang="en" lang="en">Seven detection sites and the maximum distance to the nearest receiver.</span><span data-lang="zh" lang="zh">七站布局与目标到最近测站的距离上界。</span></figcaption></figure>
+    
+    <div class="resources"><a href="https://github.com/zhx-997/CUMCM-2026-B/blob/main/DEVELOPMENT.md"><span data-lang="en" lang="en">Coverage proof</span><span data-lang="zh" lang="zh">覆盖范围推导</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </section>
+<section>
+    <h2><span data-lang="en" lang="en">Checking blind spots for directional sources</span><span data-lang="zh" lang="zh">检查定向源的探测盲区</span></h2>
+    <p><span data-lang="en" lang="en">A directional source emits into a 180° sector. For our 21-stop layout, we checked the largest angular gap between stops within 1,000 m of each candidate source. A gap above 180° would let the entire beam pass between stops.</span><span data-lang="zh" lang="zh">定向源只向前方 180° 发射。我们布置了 21 个扫描点。从每个候选源位置看，把 1,000 米内的测站按方位排序。若相邻测站的夹角超过 180°，发射扇区就可能避开所有测站。</span></p>
+    <p><span data-lang="en" lang="en">We used GPT to assist with numerical calculations. A post-contest check found a maximum gap of <strong>179.7709°</strong> across 101,765 grid points and 3,600 boundary samples. This result applies to those sampled positions.</span><span data-lang="zh" lang="zh">我们借助 GPT 做数值计算。赛后按竞赛布点复核，101,765 个网格点和 3,600 个圆周样点上的最大方位空隙为 <strong>179.7709°</strong>。该结果限于这些样点。</span></p>
+    
+    
+    <div class="resources"><a href="https://github.com/zhx-997/CUMCM-2026-B/blob/main/check_layouts.py"><span data-lang="en" lang="en">Layout checks</span><span data-lang="zh" lang="zh">布点核对程序</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/zhx-997/CUMCM-2026-B/blob/main/figures/q4_21points.svg"><span data-lang="en" lang="en">Directional coverage</span><span data-lang="zh" lang="zh">定向源布点图</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </section>
+  
+</article>
+<div class="next"><a class="more" href="/research/pressure/"><span data-lang="en" lang="en">Next project · Passive pressure sensing</span><span data-lang="zh" lang="zh">下一个项目 · 无源差分压力传感</span><svg class="icon right" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </main>
+  </div>
+  <footer><div class="wrap bottom"><span>© 2026 <span data-lang="en" lang="en">Haoxuan Zeng</span><span data-lang="zh" lang="zh">曾浩轩</span></span><a href="#top"><span data-lang="en" lang="en">Back to top</span><span data-lang="zh" lang="zh">返回顶部</span><svg class="icon up" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></div></footer>
+  <dialog id="viewer"><button type="button" aria-label="Close / 关闭"><svg class="icon close" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m5 5 14 14M5 19 19 5"/></svg></button><img alt=""></dialog>
+</body>
+</html>

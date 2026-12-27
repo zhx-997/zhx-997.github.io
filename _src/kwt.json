@@ -1,0 +1,78 @@
+{
+  "lead": [
+    "Loading data took <strong>90.97% of all cycles</strong> in our competition design. In Stream72, we let the array start work as soon as each group of weights was ready. On 24 fixed tasks, this raised throughput by <strong>48.19%</strong> over waiting for the entire layer to load on the same array.",
+    "竞赛版把 <strong>90.97% 的整机周期</strong>花在装载数据上。赛后，我们在 Stream72 中让阵列每收到一组就能开始计算。在相同的阵列和 24 项固定任务下，按组预取比等整层装完再取数的吞吐量<strong>提高了 48.19%</strong>。"
+  ],
+  "sections": [
+    {
+      "title": ["The competition design", "竞赛版的计算与验证"],
+      "body": [
+        [
+          "I led the team building an accelerator for the first linear layer (FC1) in KWT-1’s feed-forward network for keyword spotting. We used GPT to explore architectures. I helped design the 8 × 16 multiply–accumulate array, ran synthesis in Synopsys Design Compiler and checked timing across process corners.",
+          "我带队为关键词识别模型 KWT-1 前馈网络的首个线性层（FC1）设计加速器。团队借助 GPT 比较架构方案。我参与设计 8 × 16 乘加阵列，负责用 Synopsys Design Compiler 做逻辑综合，并在多个工艺角下检查时序。"
+        ],
+        [
+          "Each cycle, we broadcast eight inputs along rows and sixteen weights down columns to feed 128 units. Across all 12 system-level RTL tests, 152,064 output words matched the fixed-point reference bit for bit. Setup and hold slack were positive at 150 MHz. The accelerator, local SRAM and new interfaces occupied 0.904 mm² after synthesis.",
+          "每拍沿行广播 8 个输入，沿列广播 16 个权重，供 128 路乘加单元复用。整机 RTL 仿真通过全部 12 项任务，152,064 个输出字与定点参考逐位一致。150 MHz 下建立和保持余量均为正。加速器、局部 SRAM 和新增接口的综合面积合计 0.904 mm²。"
+        ]
+      ],
+      "links": [
+        {"label": ["Competition report", "参赛报告"], "path": "docs/archive/KWT-FC1-report.pdf"},
+        {"label": ["Cycle breakdown", "竞赛版周期拆分"], "path": "CONTEST.md"}
+      ]
+    },
+    {
+      "title": ["How Stream72 overlaps loading and computation", "Stream72 如何让装载与计算重叠"],
+      "body": [
+        [
+          "In the competition design, the E203 firmware moved one 32-bit word per GPIO handshake. Stream72 keeps the original 32-bit system bus and 72 SRAM macros. The E203 starts a DMA controller that transfers compressed inputs and weights through the same bus and writes back the full 99 × 256 output matrix.",
+          "竞赛版由蜂鸟 E203 固件经 GPIO 逐字搬运，每次握手传 32 位。Stream72 保留原有的 32 位系统总线和 72 块 SRAM 宏。E203 启动 DMA，经同一条总线搬运压缩后的输入和权重，并完整写回 99 × 256 的输出矩阵。"
+        ],
+        [
+          "We split the 256 output channels into 16 groups. The controller releases each group after its packet passes the checksum and SRAM acknowledges every write. While the 4 × 16 array computes one group, the DMA controller writes back the previous results and then prefetches the next weights into a second buffer.",
+          "我们把 256 个输出通道分成 16 组。每组数据包校验通过，且 SRAM 确认该组全部写入后，控制器就允许读取这一组。4 × 16 阵列计算当前组时，DMA 先写回上一组结果，再把下一组权重取到另一页缓冲区。"
+        ]
+      ],
+      "links": [
+        {"label": ["Stream72 architecture", "Stream72 架构"], "path": "soc/stream72/README.md"},
+        {"label": ["Competition constraints", "赛题约束"], "path": "docs/requirements.md"}
+      ]
+    },
+    {
+      "title": ["Prefetching versus a larger array", "按组预取和扩大阵列，哪种改动收益更大"],
+      "body": [
+        [
+          "On the same 24 tasks, we changed the read schedule, then doubled the array’s row count. Doubling the rows added 39.84% more area for just 4.81% more throughput. We chose four rows for their lower energy per task.",
+          "我们在同一组任务上先改变取数顺序，再把阵列行数翻倍。行数翻倍后，新增电路面积增加 39.84%，吞吐量再提高 4.81%。四行阵列的单任务能耗更低，因此我们选用了四行方案。"
+        ]
+      ],
+      "table": {
+        "headers": [["Array", "阵列"], ["Read policy", "取数方式"], ["FC1 tasks/s", "FC1 任务/秒"], ["µJ/task", "µJ/任务"], ["Added area (mm²)", "新增面积（mm²）"]],
+        "rows": [
+          [["4 × 16", "4 × 16"], ["Wait for all", "整层装完再读"], ["2,297.81", "2,297.81"], ["215.06", "215.06"], ["0.650608", "0.650608"]],
+          [["4 × 16", "4 × 16"], ["By group", "按组预取"], ["3,405.09", "3,405.09"], ["147.42", "147.42"], ["0.650608", "0.650608"]],
+          [["8 × 16", "8 × 16"], ["By group", "按组预取"], ["3,568.89", "3,568.89"], ["148.91", "148.91"], ["0.909787", "0.909787"]]
+        ]
+      },
+      "caption": [
+        "Stream72 gate-level simulations at 150 MHz with same-cycle write acknowledgments. Energy estimates use switching activity and area comes from Nangate45 synthesis.",
+        "Stream72 在 150 MHz 下的门级仿真，三组均在写入当拍应答。能耗按门级开关活动估算，面积取自 Nangate45 综合结果。"
+      ],
+      "links": [
+        {"label": ["Controlled comparisons", "对照实验记录"], "path": "analysis/stream72/README.md"}
+      ]
+    },
+    {
+      "title": ["Full-system tests on speech inputs", "语音输入的整机验证"],
+      "body": [
+        [
+          "We simulated 600 inputs across 12 layers, counting from the first transfer parameters through the final write acknowledgment. All 91,238,400 output words matched the fixed-point reference. At 150 MHz, the RTL cycle count corresponds to <strong>3,368.48 FC1 tasks per second</strong>.",
+          "我们用 600 条输入逐一测试 12 层，从发送层号和传输参数计时，直到最后一个输出字得到写回应答。7,200 项任务共写回 91,238,400 个字，全部与定点参考一致。按 150 MHz 折算，整机 RTL 仿真吞吐量为<strong>每秒 3,368.48 次 FC1 计算</strong>。"
+        ]
+      ],
+      "links": [
+        {"label": ["RTL results for 7,200 tasks", "7,200 项 RTL 仿真记录"], "path": "analysis/stream72/paired.json"}
+      ]
+    }
+  ]
+}
