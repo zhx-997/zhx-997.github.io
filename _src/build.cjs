@@ -163,7 +163,7 @@ const roles = {
   modeling: ['Mathematical Contest in Modeling · Provincial Second Prize','全国大学生数学建模竞赛 · 省级二等奖']
 };
 const home = `<h1>${text('Haoxuan Zeng <span class="other" lang="zh">曾浩轩</span>','曾浩轩 <span class="other" lang="en">Haoxuan Zeng</span>')}</h1>
-<p class="intro">${text('I’m an undergraduate in Microelectronics Science and Engineering at <a href="https://www.tongji.edu.cn/">Tongji University</a>’s School of Electronic and Information Engineering. I study how to make AI inference more efficient, from training smaller models to designing hardware that spends fewer cycles waiting for data.','我是<a href="https://www.tongji.edu.cn/">同济大学</a>电子与信息工程学院微电子科学与工程专业的 2024 级本科生。我关注如何提高 AI 推理效率，一方面用知识蒸馏训练轻量模型，另一方面从硬件入手，减少计算阵列等待数据的时间。')}</p>
+<p class="intro">${text('I’m an undergraduate in Microelectronics Science and Engineering at <a href="https://www.tongji.edu.cn/">Tongji University</a>’s School of Electronic and Information Engineering. I’m interested in digital IC design and artificial intelligence.','我是<a href="https://www.tongji.edu.cn/">同济大学</a>电子与信息工程学院微电子科学与工程专业的 2024 级本科生。我对数字集成电路设计和人工智能感兴趣。')}</p>
 <section id="interests">
   <h2>${text('Research Interests','研究兴趣')}</h2>
   <ul class="bullets">

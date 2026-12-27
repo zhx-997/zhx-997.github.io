@@ -1,6 +1,6 @@
 # [Haoxuan Zeng · 曾浩轩](https://zhx-997.github.io/)
 
-Undergraduate in Microelectronics Science and Engineering at Tongji University. I work on efficient AI inference and digital IC design.
+Undergraduate in Microelectronics Science and Engineering at Tongji University. I’m interested in digital IC design and artificial intelligence.
 
 [Home](https://zhx-997.github.io/) · [中文主页](https://zhx-997.github.io/?lang=zh) · [Research](https://zhx-997.github.io/research/) · [Publications](https://zhx-997.github.io/publications/) · [Awards](https://zhx-997.github.io/awards/) · [Likes](https://zhx-997.github.io/likes/)
 
