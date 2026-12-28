@@ -60,7 +60,7 @@ function fillPage(){
   ['电磁学','Electromagnetics','天线、微波传感与超表面','Antennas, microwave sensing and metasurfaces','我从高中起就喜欢物理。学完电磁场与电磁波后，我跟随童美松老师接触了天线设计和计算电磁学，也开始研究微波传感与光学超表面。','My interest in physics goes back to high school. After a course on electromagnetic fields and waves, I began studying antennas and computational electromagnetics with Mei Song Tong, and exploring microwave sensing and optical metasurfaces.']
  ];
  $('#history').innerHTML=history.map(a=>'<article class="pathrow"><div class="dates">'+tr(a[0],a[1])+'</div><div><h3>'+tr(a[2],a[3])+'</h3><p>'+tr(a[4],a[5])+'</p></div></article>').join('');
- $('#work').innerHTML=projectCatalog.map(({id,repo,report,title:titles,facts})=>{
+ $('#work').innerHTML=projectCatalog.map(({id,repo,demo,report,title:titles,facts})=>{
   const title=pair(titles);
   const heading=repo?'<a href="'+repo+'">'+title+'</a>':title;
   const specs=facts.map(f=>'<div><dt>'+tr(f[2],f[0])+'</dt><dd>'+tr(f[3],f[1])+'</dd></div>').join('');
@@ -71,6 +71,7 @@ function fillPage(){
   const links=[];
   if(repo)links.push('<a class="source" href="'+repo+'">GitHub ↗</a>');
   else links.push('<span class="meta">'+tr('代码未公开','Code not public')+'</span>');
+  if(demo)links.push('<a href="'+demo+'">'+tr('在线动画演示','Interactive demo')+' ↗</a>');
   if(report)links.push('<a href="'+repo+report+'">'+(id==='pet'?tr('动作实现','Motion code'):tr('技术文档','Documentation'))+'</a>');
   if(id==='cpu'||id==='kwt')links.push('<button data-stop="'+(id==='kwt'?5:3)+'">'+tr('版图动画','Layout')+'</button>');
   if(id==='cpu')links.push('<a href="figures/seven-load-branch.svg">'+tr('仿真波形','Waveform')+'</a>');

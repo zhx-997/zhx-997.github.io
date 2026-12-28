@@ -61,6 +61,7 @@ const projectCatalog = [
     slug: "modeling",
     id: "model",
     repo: "https://github.com/zhx-997/CUMCM-2026-B",
+    demo: "https://zhx-997.github.io/CUMCM-2026-B/",
     report: "/blob/main/tex/report.tex",
     title: ["无线电干扰源的快速自动定位与清除","Radio Interference Localization and Search Planning for a Quadruped Robot","Geometric Optimization · Motion Planning · CUMCM 2026"],
     facts: [

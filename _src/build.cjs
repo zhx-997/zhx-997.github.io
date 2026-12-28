@@ -111,13 +111,14 @@ const dates = {
   modeling:['Fall 2026','2026 年秋'],
   metasurface:['December 2026','2026 年 12 月']
 };
-function record({slug,id,repo,title}) {
+function record({slug,id,repo,demo,title}) {
   const name = text(title[1],title[0]);
   const heading = repo ? `<a href="${repo}">${name}</a>` : name;
   const alias = slug === id ? '' : `<span id="${id}" class="alias"></span>`;
   const date = dates[slug] ? `<span class="when">${pair(dates[slug])}</span>` : '';
+  const demoLink = demo ? `<a href="${demo}">${text('Interactive demo','在线动画演示')}${icon('external')}</a>` : '';
   const links = repo
-    ? `<a href="${repo}">GitHub${icon('external')}</a>${preview(slug)}`
+    ? `<a href="${repo}">GitHub${icon('external')}</a>${demoLink}${preview(slug)}`
     : `<span class="when">${text('Code not public','代码未公开')}</span>`;
   return `<article id="${slug}" class="project">
   ${alias}
