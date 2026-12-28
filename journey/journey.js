@@ -1,4 +1,4 @@
-/* One playhead, in seconds, drives scrolling, the camera and the subtitles.
+/* One playhead, in seconds, drives scrolling, the camera and date labels.
    The static stops double as a reduced-motion reading mode. */
 (() => {
 'use strict';
@@ -6,34 +6,22 @@ const stage=$('#stage'),board=$('#macro'),watch=$('#watch'),cuts=$('#cuts'),voic
 const elapsed=$('#time'),bar=$('#scrub'),section=$('#journey');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const end=44;
-// Subtitle in point, landing frame for chapter links, legacy anchor, credit, narration.
+// In point, landing frame, legacy anchor, date, event.
 const script=[
- [0,0,'mechanical',['机械制图','Mechanical drawing'],
-  ['大一在机械学院，我用线条画出零件的形状。','In my first year in mechanical engineering, I drew parts in three views.']],
- [4.05,6.3,'transfer',['同济大学中德学院','Sino-German College'],
-  ['转到微电子后，我在中德学院研究机器人导航。','After switching to microelectronics, I studied robot navigation at Tongji’s Sino-German College.']],
- [8,9.2,'navigation',['路径规划','Path planning'],
-  ['这回，我要画一条能让小车绕开障碍的线。','This time, the line had to take the robot around the part.']],
- [11.75,13.45,'compute',['从算法到硬件','From algorithms to hardware'],
-  ['小车转个弯，要执行多少条指令？','How many instructions does it take to make one turn?']],
- [15.35,16.35,'cpu117',['CPU117  /  RISC-V','CPU117  /  RISC-V'],
-  ['我带队做了 CPU117。一条指令要走过六级流水线。','I led the CPU117 team and traced an instruction through all six pipeline stages.']],
- [18.78,19.55,'placement',['CPU117  /  赛后重构','CPU117  /  Redesign'],
-  ['赛后，我把取指拆成两步，六级就变成了七级。','After the contest, I split instruction fetch in two. That gave us a seventh stage.']],
- [22.4,24.4,'stream72',['蜂鸟 E203  /  KWT-1','Hummingbird E203  /  KWT-1'],
-  ['做语音加速器时，我开始关心乘加阵列会不会空等。','On our speech accelerator, I wondered how much time the MAC array spent waiting.']],
- [26.68,29,'metal',['Stream72  /  数据搬运','Stream72  /  Data movement'],
-  ['这批数据还没算完，下一批权重能送到吗？','Can the next weights arrive before the current computation finishes?']],
- [30.9,33,'inverter',['CMOS  /  反相器','CMOS  /  Inverter'],
-  ['沿着金属线往下看，信号最后要送到晶体管的栅极。','I followed the metal traces down to the gate of a transistor.']],
- [35.09,37.6,'waves',['电磁场与电磁波','Electromagnetics'],
-  ['学电磁场时，我又好奇，光的路径也能设计吗？','In electromagnetics, I wondered if I could design a path for light, too.']],
- [39.24,42.7,'optics',['光学超表面  /  逆设计','Optical metasurfaces  /  Inverse design'],
-  ['这次，我先画出光要去的方向，再反推超表面的形状。','This time, I start with the beam directions and work backwards to the shape of the surface.']]
+ [0,0,'mechanical',['2024 年 9 月','September 2024'],['入读同济大学机械大类','Mechanical engineering at Tongji University']],
+ [3.45,4.13,'transfer',['2025 年','2025'],['转入微电子科学与工程专业','Transfer to Microelectronics Science and Engineering']],
+ [6.26,8.9,'navigation',['2026 年春','Spring 2026'],['同济大学中德学院 · 机器人路径规划实习','Robot motion planning internship · Sino-German College']],
+ [13.35,16.5,'cpu117',['2026 年夏','Summer 2026'],['集创赛 · CPU117 六级流水线处理器','CPU117 · Six-stage RISC-V processor']],
+ [17.8,18.9,'award',['2026 年夏','Summer 2026'],['集创赛 SoC 赛道 · 省级二等奖','IC Design Competition · Provincial second prize in the SoC track']],
+ [21.8,24.1,'stream72',['2026 年秋','Fall 2026'],['嵌入式大赛 · 蜂鸟 E203 关键词识别加速器','Embedded Systems Contest · KWT-1 accelerator for Hummingbird E203']],
+ [26.6,28.7,'placement',['2026 年 12 月','December 2026'],['CPU117 · 七级流水线重构','CPU117 · Seven-stage pipeline redesign']],
+ [31.25,33.1,'metal',['2026 年 12 月','December 2026'],['Stream72 · 完成整芯片布局布线','Stream72 · Full-chip placement and routing']],
+ [36.75,42.7,'optics',['2026 年 12 月','December 2026'],['光学超表面逆设计','Optical metasurface inverse design']]
 ];
 const chapter=t=>script.reduce((k,c,j)=>t>=c[0]?j:k,0);
 const clamp=x=>Math.min(1,Math.max(0,x)),stamp=t=>'0:'+String(Math.floor(t)).padStart(2,'0');
-const hashIndex=key=>key==='transistor'?8:script.findIndex(c=>c[2]===key);
+const aliases={compute:'cpu117',inverter:'metal',transistor:'metal',waves:'optics'};
+const hashIndex=key=>script.findIndex(c=>c[2]===(aliases[key]??key));
 let pausedAt=null;
 let raf=0,last=0,pos=0,which=-1,auto=false,manual=false,off=true;
 let travel=1,top=0,W=0,H=0,lens=null,video=null,ready=false,slow=0,quality=1,waiting=false,failed=false;
@@ -54,7 +42,7 @@ function player(){
 }
 function controls(){
  player();which=-1;
- cuts.innerHTML=script.map((c,i)=>'<button type="button" data-stop="'+i+'" style="--at:'+(100*c[0]/end)+'%" title="'+pair(c[3])+'" aria-label="'+pair(c[3])+'"><span></span></button>').join('');
+ cuts.innerHTML=script.map((c,i)=>'<button type="button" data-stop="'+i+'" style="--at:'+(100*c[0]/end)+'%" title="'+pair(c[3])+' · '+pair(c[4])+'" aria-label="'+pair(c[3])+' · '+pair(c[4])+'"><span></span></button>').join('');
  bar.setAttribute('aria-label',tr('历程进度','Journey position'))
 }
 function caption(t,i){
@@ -120,7 +108,7 @@ function playMovie(){
   // A device may support WebGL but lack an H.264 decoder.
   failed=true;movie.remove();video=null;stage.classList.remove('recorded');if(!lens)stage.classList.add('stills');request()
  };
- movie.src='journey/workbench.mp4?v=film1';
+ movie.src='journey/workbench.mp4?v=dates1';
  board.after(movie);
 }
 function init(){
@@ -143,7 +131,7 @@ function present(t){
  }else if(lens){
   try{lens(t)}catch(err){console.warn('Switching to rendered film',err);lens=null;playMovie()}
  }else{
-  stage.style.backgroundImage='url(journey/poster-'+(t<5?0:t<14?1:t<35?2:3)+'.webp)'
+  stage.style.backgroundImage='url(journey/poster-'+(t<6?0:t<13.35?1:t<36.75?2:3)+'.webp?v=dates1)'
  }
 }
 function paint(ms){

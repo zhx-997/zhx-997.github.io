@@ -122,7 +122,7 @@ body.watching header{z-index:1}
 /* The animated section keeps its framing and an unobstructed optical centre.
    The chapter marks use the same in points as the subtitles. */
 #journey{position:relative;height:calc(100svh + clamp(4300px,810svh,9100px) - var(--nav));background:#181715;overflow-anchor:none}
-#stage{--margin:5.5%;position:sticky;top:var(--nav);height:calc(100svh - var(--nav));contain:paint;isolation:isolate;overflow:hidden;color:white;background:#191a1d url(poster-0.webp) center center/cover no-repeat}
+#stage{--margin:5.5%;position:sticky;top:var(--nav);height:calc(100svh - var(--nav));contain:paint;isolation:isolate;overflow:hidden;color:white;background:#191a1d url(poster-0.webp?v=dates1) center center/cover no-repeat}
 #macro,.journey-film{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;position:absolute;inset:0}
 .journey-film{opacity:0}.journey-film.loaded{opacity:1}
 #stage.stills #macro{visibility:hidden}
@@ -134,7 +134,7 @@ body.watching header{z-index:1}
 #tools a:hover{background:#17191de8;text-decoration:none}
 #voice{bottom:calc(8% + 42px);pointer-events:none;max-width:min(1120px,89%);text-shadow:0 2px 13px #0008}
 #voice h2{font:500 clamp(1.32rem,2.09vw,2.22rem)/1.45 var(--sans);letter-spacing:.008em;text-wrap:balance}
-#voice p{font:540 clamp(.77rem,.93vw,.93rem)/1.45 var(--sans);letter-spacing:.115em;margin:0 0 10px;color:#ffdeb0;text-transform:uppercase}
+#voice p{font:540 clamp(.94rem,1.16vw,1.19rem)/1.45 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.05em;margin:0 0 10px;color:#ffdeb0}
 #controls{bottom:3.8%;display:flex;align-items:center;gap:clamp(12px,2.1vw,36px);height:44px}
 #watch{display:flex;gap:.64em;align-items:center;font:530 .93rem/1.5 var(--sans);min-width:6.3em;min-height:44px;white-space:nowrap}
 #watch:before{content:"";display:block;width:0;height:0;border:solid transparent;border-width:7px 0 7px 11px;border-left-color:currentColor}
@@ -156,7 +156,7 @@ body.watching header{z-index:1}
  #stage:after{background:linear-gradient(0deg,#060a12eb 1%,#060a1291 20%,transparent 45%)}
  #voice{bottom:calc(6% + 43px);max-width:88%}
  #voice h2{font-size:clamp(1.08rem,4.7vw,1.48rem);line-height:1.57}
- #voice p{font-size:.77rem;margin-bottom:8px}
+ #voice p{font-size:.89rem;margin-bottom:8px}
  #controls{bottom:3%;gap:12px}#tools{top:3%}
  #watch{font-size:.84rem;min-width:4.7em}
  #time{font-size:.76rem}
@@ -174,3 +174,23 @@ body.watching header{z-index:1}
  .journey-film{object-fit:contain;background:#11151a}
  #stage.recorded:after{background:linear-gradient(0deg,#080c13de,transparent 30%)}
 }
+
+/* The animation is the figure, with no timeline, captions or playback deck. */
+.exhibit{position:relative;isolation:isolate;width:100%;aspect-ratio:5/4;overflow:hidden;background:#0b1018;--pad:13px}
+.exhibit>a,.exhibit>div[role=img],.exhibit :is(canvas,video){display:block;width:100%;height:100%;object-fit:contain}
+.exhibit>a:focus-visible{outline:2px solid white;outline-offset:-4px}
+.switches{position:absolute;right:var(--pad);bottom:var(--pad);display:flex;gap:7px;opacity:0;transition:opacity .23s ease}
+.exhibit:is(:hover,:focus-within,.frozen,.expanded) .switches{opacity:1}
+.switches button{width:36px;height:36px;display:grid;place-items:center;border:1px solid #fff5;border-radius:50%;color:#fff;background:#0a111aa6;backdrop-filter:blur(10px)}
+.switches [hidden]{display:none}
+.switches button:hover{background:#101720}
+.switches button:focus-visible{outline-color:white;outline-offset:1px}
+.exhibit.expanded{position:fixed;inset:0;z-index:60;width:100vw;height:100dvh;background:#05080df7;display:grid;place-items:center;cursor:zoom-out;--pad:20px}
+.exhibit.expanded>a,.exhibit.expanded>div[role=img]{width:min(98vw,117.5dvh);height:min(78.4vw,94dvh)}
+.exhibit.expanded>div[role=img]{cursor:default}
+#history .pathrow{align-items:baseline;padding:18px 0}
+#history .pathrow h3{font:440 clamp(1.04rem,1.56vw,1.29rem)/1.48 var(--sans);letter-spacing:.002em;text-wrap:pretty}
+#history .dates{font-variant-numeric:tabular-nums}
+@media(hover:none){.switches{opacity:.9}.switches button{width:40px;height:40px}}
+@media(max-width:820px){.feature>.showcase{padding:0}.exhibit{--pad:9px}.feature{scroll-margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.switches{transition:none}}

@@ -10,19 +10,19 @@ function ease(a,b,t){const f=clamp((t-a)/(b-a));return f*f*(3-2*f)}
 const path=x=>1+1.12*(ease(-.78,.89,x)-ease(1.28,3.38,x));
 const route=[[-3.5,0]];
 for(let j=1;j<=800;j++){
- const x=-3.5+j*.01;
+ const x=-3.5+j*.009;
  route.push([x,route[j-1][1]+Math.hypot(.01,path(x)-path(x-.01))])
 }
 function drive(t){
  const s=route.at(-1)[1]*ease(4.3,13.45,t);
  let i=route.findIndex(r=>r[1]>=s);if(i<1)i=1;
- const x=route[i-1][0]+.01*(s-route[i-1][1])/(route[i][1]-route[i-1][1]);
+ const x=route[i-1][0]+.009*(s-route[i-1][1])/(route[i][1]-route[i-1][1]);
  const angle=-Math.atan((path(x+.01)-path(x-.01))*50),base=[x,.018,path(x)];
  const wheel=z=>[plus(base,yaw([-.076,.178,z],angle)),angle,-(s+angle*z)/.178];
  const lift=ease(3.55,5.35,t),lead=-2.74+2.03*ease(0,3.62,t);
  return {rover:[base,angle,0],nearWheel:wheel(.34),farWheel:wheel(-.34),
  pencil:[[lead-.38*lift,.028+6.8*lift,1-.66*lift],-.26*lift,0],
- front:mix(lead,5.46,ease(3.66,9.3,t)),x,base,angle};
+ front:mix(lead,3.88,ease(3.66,9.3,t)),x,base,angle};
 }
 function bench(api){
  const {box,rod,line,ball,mat,plane,texture,group}=api;
@@ -76,10 +76,10 @@ function bench(api){
   for(let k=0;k<4;k++)disk(x,.26+k*.036,z,.346,.009,copper,48);
   let p=[-2.74,.022,1];
   for(let j=1;j<=115;j++){
-   const X=mix(-2.74,5.33,j/115),q=[X,.022,path(X)];
+   const X=mix(-2.74,3.84,j/115),q=[X,.022,path(X)];
    rod(p,q,.009,guide,.009,6);p=q
   }
-  for(let j=0;j<4;j++)disk(4.56,.018,1,.16-j*.042,.002+j*.001,[brass,dark,gold,guide][j],32);
+  for(let j=0;j<4;j++)disk(3.84,.018,1,.16-j*.042,.002+j*.001,[brass,dark,gold,guide][j],32);
  });
  const cpu=texture(1024,1024,(g,w)=>{
   g.fillStyle='#071223';g.fillRect(0,0,w,w);
@@ -123,11 +123,10 @@ function bench(api){
     box([x,.184,z],[.088,.048,.096],m?brass:rubber,.006)
    }
   }
-  line([[5,.023,1],[5.16,.02,1],[5.17,.15,1],[5.26,.158,1]],.009,guide);
   for(let k=0;k<21;k++){
    const z=k*.068+.32,off=z-1;
    const p=[[5.26,.158,z],[5.52,.158,z],[5.85,.158,1+off*1.22],[11.9,.158,1+off*1.22]];
-   line(p,.008,k===10?guide:brass,5)
+   line(p,.008,brass,5)
   }
   for(let j=0;j<4;j++){
    const x=8.25+(j%2)*.39,z=.22+Math.floor(j/2)*1.58;
@@ -233,21 +232,23 @@ const keys=[
  [4.45,-1.64,.12,1,5.47,32,-3,.82],
  [6.45,-2.29,.22,1.04,3.49,18,36,.96],
  [8.9,.65,.12,1.55,4.41,48,15,.56],
- [11.4,3.74,.21,1.29,4.23,29,-24,.89],
- [13.6,5.29,.25,1.02,4.05,21,-32,.92],
+ [11.4,3.14,.21,1.34,4.35,34,-16,.89],
+ [13.6,5.19,.25,1.02,5.23,34,-25,.71],
  [16.15,6.83,.34,1,3.52,42,-22,.91],
- [18.8,6.83,.41,1,2.22,63,11,.58],
- [20.6,7.34,.38,1,3.77,59,18,.49],
+ [18.8,6.83,.41,1,2.67,55,5,.58],
+ [20.6,7.34,.38,1,3.93,51,9,.49],
  [22.15,8.4,.30,1,5.21,53,3,.48],
  [24.2,9.94,.37,1.05,3.23,40,21,.71],
- [26.6,9.76,.39,1.84,2.83,54,6,.73],
- [28.85,9.18,.315,2.72,1.34,31,-21,.82],
- [30.25,9.32,.31,2.67,1.04,24,-24,.71],
- [31.48,9.95,.31,2.73,1.64,37,-17,.48],
- [32.95,10.462,.33,2.87,1.18,53,-9,.62],
- [34.35,10.595,.31,2.82,1.64,43,9,.88],
- [36.28,12.14,.26,2.43,4.61,32,13,.78],
- [38.7,13.86,.41,2.05,3.04,23,19,.71],
+ [25.45,9.77,.37,1.08,3.84,52,16,.62],
+ [26.8,8.32,.37,1,4.62,70,4,.49],
+ [28.7,6.83,.407,1,2.07,73,-10,.52],
+ [29.75,6.89,.40,1.09,2.31,68,-14,.58],
+ [31.52,8.47,.33,2.2,3.48,49,-20,.57],
+ [33.12,9.17,.318,2.70,1.43,32,-21,.75],
+ [34.04,9.49,.315,2.72,1.47,27,-16,.72],
+ [35.25,10.51,.32,2.8,1.96,38,-3,.72],
+ [36.9,12.14,.26,2.43,4.61,32,13,.78],
+ [38.95,13.86,.41,2.05,3.04,23,19,.71],
  [41.1,13.86,.99,2.05,5.44,15,10,.46],
  [44,13.86,1.13,2.04,6.61,18,-7,.55]
 ];
@@ -265,7 +266,7 @@ function frame(t,aspect){
  const target=[1,2,3].map(k=>sample(t,k)),fov=.353;
  const vertical=clamp((1.23-aspect)/.77);
  const d=sample(t,4)*(1+vertical*.52),el=sample(t,5)*pi/180,az=sample(t,6)*pi/180;
- target[0]+=vertical*(-.72*(1-ease(1,3,t))+.27*(ease(5.9,8,t)-ease(9.2,11,t))-.32*(ease(10,11.4,t)-ease(12.4,14.5,t)));
+ target[0]+=vertical*(-.72*(1-ease(1,3,t))+.27*(ease(5.9,8,t)-ease(9.2,11,t))-.22*(ease(10,11.4,t)-ease(12.4,14.5,t)));
  const dir=unit(yaw([0,Math.sin(el),Math.cos(el)],az));
  const eye=plus(target,scale(dir,d));
  return {target,eye,d,fov,blur:sample(t,7),motion:drive(t),vertical}

@@ -93,7 +93,7 @@ void main(){
    // Thin film interference and directional scan on the two patterned dies.
    vec3 spectral=.5+.5*cos(6.283*(vec3(.22,.53,.82)+dot(n,v)*2.75+P.x*.21+P.z*.22));
    a*=.69+.5*spectral;
-   float s=P.x<8.?mix(6.04,7.78,smoothstep(14.2,20.8,t)):mix(9.16,10.87,smoothstep(22.,26.7,t));
+   float s=P.x<8.?mix(6.04,7.78,smoothstep(14.2,20.8,t)-smoothstep(27.1,30.4,t)):mix(9.16,10.87,smoothstep(22.,26.7,t));
    glow+=vec3(1.,.48,.11)*exp(-abs(P.x-s)*20.)*a*1.79;
   }else a*=.966+.058*fleck;
  }else if(tex< -4.5){
@@ -139,12 +139,9 @@ void main(){
   c*=1.-.3*exp(-sq(length((P.xz-vec2(1.04,1.04))/.52)));
   c*=1.-.23*exp(-sq(length(max(abs(P.xz-vec2(1.,-.75))-vec2(1.13,.68),0.)/.2)));
  }
- float travel=5.09+1.74*smoothstep(12.8,16.2,t)+3.13*smoothstep(19.6,24.4,t)
-  -.88*smoothstep(25.,28.8,t)+1.38*smoothstep(29.45,33.1,t)+3.40*smoothstep(34.4,38.6,t);
- float z=mix(1.,2.73,smoothstep(25.,28.3,t));
- z-=.68*smoothstep(34.4,38.6,t);
- float dist=length(P.xz-vec2(travel,z));
- c+=smoothstep(12.,13.5,t)*vec3(.95,.42,.071)*exp(-dist*7.4)*(.26+1.22*metal);
+ // Keep reflections on their own samples. The projects are independent.
+ float highlight=exp(-length(P.xz-vec2(9.17,2.69))*6.1);
+ c+=vec3(.54,.26,.064)*highlight*smoothstep(31.,33.,t)*(1.-smoothstep(33.,35.,t));
  c+=vec3(.27,.61,1.)*exp(-length(P-vec3(13.86,.394,2.05))*5.)*smoothstep(38.,40.,t);
  frag=vec4(c/(c+1.),1.);
 }`;
@@ -221,7 +218,7 @@ void main(){
  col=col*exp(-haze*.76)+mist*haze*(.49+glow*4.);
  if(t>36.8){
   vec3 o=vec3(13.86,.398,2.05);
-  float u=smoothstep(36.8,38.97,t),v=smoothstep(38.86,41.4,t);
+  float u=smoothstep(37.3,39.4,t),v=smoothstep(39.35,41.8,t);
   vec3 source=o+.727*vec3(-1.23,2.05,-2.48);
   col+=vec3(.56,.89,1.)*beam(d,source,mix(source,o,max(.001,u)),len,.018)*u;
   for(int j=-1;j<=1;j++){
@@ -320,10 +317,10 @@ function makeLens(canvas){
  let w,h;
  function draw(pass,trans,t){
   for(const {key,first,size} of scene.parts){
-   if((key==='pencil'&&t>5.4)||(key==='draft'&&t>28)||(key==='optic'&&t<9)||
-    (key==='rail'&&t<8)||(key==='core'&&t>28)||(key==='guide'&&t>28)||
+   if((key==='pencil'&&t>5.4)||(key==='draft'&&t>32)||(key==='optic'&&t<9)||
+    (key==='rail'&&t<8)||(key==='core'&&t>35)||(key==='guide'&&t>32)||
     (key==='accelerator'&&t<5)||(key==='board'&&t<2)||
-    (t>28&&(key==='nearWheel'||key==='farWheel'||key==='rover')))continue;
+    (t>32&&(key==='nearWheel'||key==='farWheel'||key==='rover')))continue;
    pass('object',trans[key]?rigid(trans[key]):identity);
    g.drawArrays(g.TRIANGLES,first,size)
   }

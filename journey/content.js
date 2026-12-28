@@ -34,7 +34,7 @@ const pictures={
 };
 function viewPic(pic){modal(pair(pictures[pic]),'<a href="figures/'+pic+'" target="_blank" rel="noopener"><img src="figures/'+pic+'" alt="'+pair(pictures[pic])+'"></a><a class="textlink" href="figures/'+pic+'" target="_blank" rel="noopener">'+tr('打开原图 ↗','Full resolution ↗')+'</a>'+(pic==='routing.png'||pic==='interconnect.png'?'<div class="refs"><button data-pic="routing.png">'+tr('整机布线','System layout')+'</button><button data-pic="interconnect.png">'+tr('引脚局部','Pin detail')+'</button><a href="'+kwt+'/blob/main/physical/stream72/README.md">'+tr('物理设计记录','Design notes')+'</a></div>':''))}
 const petNames=['desktop','hands','momotalk'];
-let petIndex=petNames.includes(query.get('view'))?petNames.indexOf(query.get('view')):2;
+let petIndex=petNames.includes(query.get('view'))?petNames.indexOf(query.get('view')):0;
 function showPet(){
  const media=$('.photo.pet'),img=media.querySelector('img');
  const chat=petIndex===2;
@@ -52,28 +52,32 @@ function fillPage(){
  document.title=tr('Haoxuan Zeng 曾浩轩 · 同济大学','Haoxuan Zeng · Tongji University');
  $$('[data-en]').forEach(n=>{n.dataset.zh??=n.textContent;n.textContent=en?n.dataset.en:n.dataset.zh});
  $('#lang').textContent=tr('EN','中文');$('#lang').setAttribute('aria-label',tr('Switch to English','切换至中文'));
- const history=[
-  ['同济大学','Tongji University','从机械转入微电子','From mechanical engineering to microelectronics','大一学机械制图时，我发现自己对电路更感兴趣，后来转入微电子科学与工程专业。','Studying mechanical drawing in my first year led me to reconsider my major. I transferred to microelectronics to study circuits.'],
-  ['2026 年春','Spring 2026','机器人路径规划','Robot motion planning','转专业后，我一度想专心做 AI。在同济大学中德学院实习期间，我跟随靳文瑞老师学习用扩散模型生成轨迹，用强化学习做机器人导航。','I initially wanted to focus on AI. During an internship with Wenrui Jin at Tongji’s Sino-German College, I studied trajectory generation with diffusion models and robot navigation with reinforcement learning.'],
-  ['数字设计','Digital IC design','从写指令到设计处理器','From instructions to processor design','我带队完成了 CPU117 的六级流水线设计，赛后又把它改成七级。后来在蜂鸟 E203 上做语音识别加速器时，我参与了乘加单元设计，并负责综合和时序分析。','I led the team that built the six-stage CPU117 and later reworked the core into seven stages. For our keyword-spotting accelerator on the E203, I worked on the MAC unit, synthesis and timing analysis.'],
-  ['机器学习','Machine learning','让小模型学习多个教师的特征','Learning from several teachers','我和学长一起验证了 OrthKD 的方法，随后在皮肤镜图像分类任务上尝试用三个教师网络训练一个轻量级学生网络。','I worked with a senior student to test OrthKD, then explored training a lightweight classifier from three teachers on dermoscopic images.'],
-  ['电磁学','Electromagnetics','天线、微波传感与超表面','Antennas, microwave sensing and metasurfaces','我从高中起就喜欢物理。学完电磁场与电磁波后，我跟随童美松老师接触了天线设计和计算电磁学，也开始研究微波传感与光学超表面。','My interest in physics goes back to high school. After a course on electromagnetic fields and waves, I began studying antennas and computational electromagnetics with Mei Song Tong, and exploring microwave sensing and optical metasurfaces.']
+ const timeline=[
+  ['2024 年 9 月','September 2024','同济大学机械与能源工程学院 · 机械大类入学','Mechanical engineering · School of Mechanical Engineering, Tongji University'],
+  ['2025 年','2025','转入微电子科学与工程专业','Transfer to Microelectronics Science and Engineering'],
+  ['2026 年春','Spring 2026','中德学院机器人路径规划实习 · 指导教师靳文瑞','Robot motion planning internship · Sino-German College, with Wenrui Jin'],
+  ['2026 年夏','Summer 2026','集创赛 SoC 赛道 · 六级流水线 CPU117，省级二等奖','Six-stage CPU117 · Provincial second prize in the SoC track'],
+  ['2026 年秋','Fall 2026','嵌入式大赛 ASIC 赛道 · 蜂鸟 E203 上的 KWT-1 加速器','KWT-1 accelerator for Hummingbird E203 · ASIC track, Embedded Systems Contest'],
+  ['2026 年秋','Fall 2026','皮肤镜图像分类 · 多教师知识蒸馏','Multi-teacher knowledge distillation for dermoscopic image classification'],
+  ['2026 年','2026','天线设计与计算电磁学 · 指导教师童美松','Antenna design and computational electromagnetics with Mei Song Tong'],
+  ['2026 年 12 月','December 2026','CPU117 七级流水线重构 · Stream72 整芯片布局布线','CPU117 seven-stage redesign and Stream72 full-chip placement and routing'],
+  ['2026 年 12 月','December 2026','光学超表面逆设计','Inverse design of optical metasurfaces']
  ];
- $('#history').innerHTML=history.map(a=>'<article class="pathrow"><div class="dates">'+tr(a[0],a[1])+'</div><div><h3>'+tr(a[2],a[3])+'</h3><p>'+tr(a[4],a[5])+'</p></div></article>').join('');
+ $('#history').innerHTML=timeline.map(a=>'<article class="pathrow"><div class="dates">'+tr(a[0],a[1])+'</div><h3>'+tr(a[2],a[3])+'</h3></article>').join('');
  $('#work').innerHTML=projectCatalog.map(({id,repo,demo,report,title:titles,facts})=>{
   const title=pair(titles);
   const heading=repo?'<a href="'+repo+'">'+title+'</a>':title;
   const specs=facts.map(f=>'<div><dt>'+tr(f[2],f[0])+'</dt><dd>'+tr(f[3],f[1])+'</dd></div>').join('');
-  const film=window.filmPlayer.markup(id,title,repo);
-  const petViews=[tr('桌面与桃信','MomoTalk'),tr('桌宠动作','Gestures'),tr('键鼠联动','Keyboard')];
+  const film=id==='pet'?window.filmPlayer.markup(id,title,repo):window.portfolioLoops.markup(id,title,repo);
+  const petViews=[tr('桌宠动作','Gestures'),tr('键鼠联动','Keyboard'),tr('桌面与桃信','MomoTalk')];
   const visual='<div class="showcase">'+film+(id==='pet'?
-   '<a class="photo pet" href="'+repo+'" hidden><img alt=""></a><div class="views">'+[2,0,1].map((n,i)=>'<button data-view="'+n+'" aria-pressed="'+(n===petIndex)+'">'+petViews[i]+'</button>').join('')+'</div>':'')+'</div>';
+   '<a class="photo pet" href="'+repo+'" hidden><img alt=""></a><div class="views">'+[0,1,2].map((n,i)=>'<button data-view="'+n+'" aria-pressed="'+(n===petIndex)+'">'+petViews[i]+'</button>').join('')+'</div>':'')+'</div>';
   const links=[];
   if(repo)links.push('<a class="source" href="'+repo+'">GitHub ↗</a>');
   else links.push('<span class="meta">'+tr('代码未公开','Code not public')+'</span>');
   if(demo)links.push('<a href="'+demo+'">'+tr('在线动画演示','Interactive demo')+' ↗</a>');
   if(report)links.push('<a href="'+repo+report+'">'+(id==='pet'?tr('动作实现','Motion code'):tr('技术文档','Documentation'))+'</a>');
-  if(id==='cpu'||id==='kwt')links.push('<button data-stop="'+(id==='kwt'?5:3)+'">'+tr('版图动画','Layout')+'</button>');
+  if(id==='cpu'||id==='kwt')links.push('<button data-stop="'+(id==='kwt'?5:6)+'">'+tr('开场特写','Workbench view')+'</button>');
   if(id==='cpu')links.push('<a href="figures/seven-load-branch.svg">'+tr('仿真波形','Waveform')+'</a>');
   if(id==='kwt')links.push('<button data-pic="routing.png">'+tr('布线原图','Routing')+'</button>');
   if(id==='distill')links.push('<a href="figures/distillation'+tr('','-en')+'.svg">'+tr('训练流程图','Training diagram')+'</a>');
@@ -85,7 +89,7 @@ function fillPage(){
   );
   return '<article id="'+id+'" class="feature">'+visual+'<div><h3>'+heading+'</h3><div class="kicker">'+titles[2]+'</div><dl class="spec">'+specs+'</dl><div class="refs">'+links.join('')+'</div></div></article>';
  }).join('');
- window.filmPlayer.mount();showPet();
+ window.filmPlayer.mount();showPet();window.portfolioLoops.mount();
  const honors=[['2026',tr('全国大学生集成电路创新创业大赛 · 叩持电子 SoC 赛道','China College IC Innovation Competition · SoC'),tr('省级二等奖','Provincial second prize')],['2026',tr('全球校园人工智能算法精英大赛 · AI + 医学','Global Campus AI Algorithm Competition · AI in Medicine'),tr('优胜奖','Merit award')],['2026',tr('全国大学生数学建模竞赛','China Undergraduate Mathematical Contest in Modeling'),tr('省级二等奖','Provincial second prize')],[tr('奖学金','Scholarships'),tr('中国中车株机奖学金','CRRC Zhuzhou Locomotive Scholarship'),''],['',tr('同济大学本科生二等奖学金','Tongji University Second-Class Undergraduate Scholarship'),'']];
  $('#awards').innerHTML=honors.map(a=>'<div class="brief"><span class="dates">'+a[0]+'</span><strong>'+a[1]+'</strong><span>'+a[2]+'</span></div>').join('');
 }
@@ -100,7 +104,7 @@ document.addEventListener('click',e=>{
   showPet();
   if(location.hash==='#pet'||query.has('view')){
    const url=new URL(location.href);
-   if(petIndex!==2)url.searchParams.set('view',petNames[petIndex]);else url.searchParams.delete('view');
+   if(petIndex!==0)url.searchParams.set('view',petNames[petIndex]);else url.searchParams.delete('view');
    history.replaceState(history.state,'',url);
   }
  }
