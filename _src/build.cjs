@@ -116,7 +116,11 @@ function record({slug,id,repo,demo,title}) {
   const heading = repo ? `<a href="${repo}">${name}</a>` : name;
   const alias = slug === id ? '' : `<span id="${id}" class="alias"></span>`;
   const date = dates[slug] ? `<span class="when">${pair(dates[slug])}</span>` : '';
-  const demoLink = demo ? `<a href="${demo}">${text('Interactive demo','在线动画演示')}${icon('external')}</a>` : '';
+  const demoLink = demo ? [['en','Interactive demo'],['zh','在线动画演示']].map(([lang,label])=>{
+    const url = new URL(demo);
+    url.searchParams.set('lang',lang);
+    return `<a data-lang="${lang}" lang="${lang}" href="${url.href}">${label}${icon('external')}</a>`;
+  }).join('') : '';
   const links = repo
     ? `<a href="${repo}">GitHub${icon('external')}</a>${demoLink}${preview(slug)}`
     : `<span class="when">${text('Code not public','代码未公开')}</span>`;

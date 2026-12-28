@@ -75,7 +75,11 @@ function fillPage(){
   const links=[];
   if(repo)links.push('<a class="source" href="'+repo+'">GitHub ↗</a>');
   else links.push('<span class="meta">'+tr('代码未公开','Code not public')+'</span>');
-  if(demo)links.push('<a href="'+demo+'">'+tr('在线动画演示','Interactive demo')+' ↗</a>');
+  if(demo){
+   const url=new URL(demo,location.href);
+   url.searchParams.set('lang',en?'en':'zh');
+   links.push('<a href="'+url.href+'">'+tr('在线动画演示','Interactive demo')+' ↗</a>');
+  }
   if(report)links.push('<a href="'+repo+report+'">'+(id==='pet'?tr('动作实现','Motion code'):tr('技术文档','Documentation'))+'</a>');
   if(id==='cpu'||id==='kwt')links.push('<button data-stop="'+(id==='kwt'?5:6)+'">'+tr('开场特写','Workbench view')+'</button>');
   if(id==='cpu')links.push('<a href="figures/seven-load-branch.svg">'+tr('仿真波形','Waveform')+'</a>');
