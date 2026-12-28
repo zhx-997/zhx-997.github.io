@@ -1,63 +1,32 @@
-/* Scroll is the camera. The browser keeps its own native scroll and back navigation. */
-const board=$('#macro'),stage=$('#stage'),ctx=board.getContext('2d',{alpha:false}),voice=$('#voice'),ruler=$('#ruler'),overlay=$('#gloss');
+/* Use native scroll for the timeline. Filter wheel steps in elapsed time
+   and use the same camera coordinate for geometry, captions and scale. */
+const board=$('#macro'),stage=$('#stage'),ctx=board.getContext('2d',{alpha:false}),voice=$('#voice'),ruler=$('#ruler');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const shots=[0,1.04,2.07,3.12,4,5.04,6.17,7.05,8.08],end=8.53;
-const titles=()=>[
- ['2024.09 · 同济大学','September 2024 · Tongji University','机械工程','Mechanical engineering'],
- ['光刻机的投影物镜','The projection lens','电磁场与电磁波','Electromagnetic Fields and Waves',0],
- ['一片晶圆','A silicon wafer','半导体物理','Semiconductor Physics',2],
- ['CPU117','CPU117','这颗 RISC-V 处理器是我做数字设计的起点。','My first digital design was this RISC-V processor.'],
- ['10,911 个单元','10,911 instances','七级流水线 · SKY130 HD 单元布局','CPU117 · SKY130 HD placement',1],
- ['Stream72','Stream72','语音关键词识别 · E203 与 AI 加速器','Keyword spotting · E203 and an AI accelerator'],
- ['四层金属互连','Four metal layers','Stream72 数据引脚 · 据布线图重建','Stream72 data pin · Reconstructed from routing'],
- ['一个反相器','One inverter','SKY130 HD 标准单元 · 层厚示意','SKY130 HD library cell · Illustrative thickness'],
- ['一只晶体管','One transistor','模拟集成电路分析与设计','Analog IC Analysis and Design',3]
+const captions=[
+ ['同济大学，2024 年秋','Tongji University, fall 2024','入学时我读的是机械，后来转到了微电子。','I started in mechanical engineering and later transferred to microelectronics.'],
+ ['投影光刻','Projection lithography','镜组把掩模上的电路图形缩小，投到晶圆表面的光刻胶上。','The projection lens images the mask pattern onto the photoresist as the wafer stage moves.',0],
+ ['一片硅晶圆','A silicon wafer','晶圆示意图中的每一格都取自 CPU117 的布局。','Each square in this wafer illustration shows the layout of CPU117.',2],
+ ['CPU117','CPU117','这颗七级流水线 RISC-V 处理器是我做数字设计的起点。','My first digital design project was this seven-stage RISC-V processor.'],
+ ['10,911 个单元','10,911 instances','CPU117 的标准单元布局，采用 SKY130 HD 单元库。','CPU117 placement using the SKY130 HD standard-cell library.',1],
+ ['Stream72','Stream72','在蜂鸟 E203 上，我和队友为语音关键词识别做了一颗加速器。','My team built a keyword-spotting accelerator for the Hummingbird E203.'],
+ ['四层金属互连','Four metal layers','Stream72 的数据引脚，按布线图重建。','A data pin on Stream72, reconstructed from the routed layout.'],
+ ['一个反相器','A CMOS inverter','SKY130 HD 标准单元，层厚为示意。','An inverter from the SKY130 HD library. Layer heights are illustrative.'],
+ ['一只晶体管','A single transistor','橙色的栅极横跨沟道。','The orange gate crosses the channel.',3]
 ];
 const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>(x=clamp(x),x*x*(3-2*x));
-let W,H,density,topPos,travel,frame=0,now=-1,pos=0,clock=0,prev=0,mapMode=false,need=true,dirty=true;
-function gotoStop(i,map=false){
- if(!map)mapMode=false;
- if(i<0||i>=shots.length)return;
- const y=topPos+travel*shots[i]/end;
- window.scrollTo({top:y,behavior:motion.matches?'instant':'smooth'});
- if(map){mapMode=true;pendingMap=true}invalidate()
+let W,H,density,topPos,travel,frame=0,now=-1,pos=0,clock=0,prev=0,speed=0,off=true;
+function gotoStop(i){
+ if(!Number.isInteger(i)||i<0||i>=shots.length)return;
+ window.scrollTo({top:topPos+travel*shots[i]/end,behavior:motion.matches?'instant':'smooth'});
+ invalidate();
 }
-let pendingMap=false;
-function showMap(){gotoStop(2,true)}
-const mapPlaces=[1,4,2,8];
 function cards(i){
- let row=titles()[i],label=tr(row[2],row[3]),j=row[4],head=tr(row[0],row[1]);
- if(j!==undefined){
-   label='<button data-field="'+j+'">'+(i===4?tr('数字电路','Digital circuits'):label)+'</button> · '+paths[j].pct+'%';
-   if(i===4)label+=' · SKY130 HD'
- }
- if(i===2)label+=' &nbsp; <button id="openMap">'+tr('四个方向','My fields')+'</button>';
- if(i===8)label+=' &nbsp; <a href="#projects">'+tr('查看项目 →','Projects →')+'</a>';
- if(mapMode&&i===2){
-   head=tr('我眼中的微电子','My view of microelectronics');
-   label='<button data-plan>'+tr('同济大学 · 培养方案','Tongji · Degree structure')+'</button>';
- }
- voice.innerHTML='<h2>'+head+'</h2><p>'+label+'</p>';
- if($('#openMap'))$('#openMap').onclick=()=>{mapMode=true;now=-1;invalidate()};
+ const [zh,english,cn,eng,field]=captions[i];
+ const course=field==null?'':' <button data-field="'+field+'">'+tr('相关课程','Courses')+'</button>';
+ const more=i===8?' <a href="#projects">'+tr('项目 →','Projects →')+'</a>':'';
+ voice.innerHTML='<h2>'+tr(zh,english)+'</h2><p>'+tr(cn,eng)+course+more+'</p>';
 }
-function updateMap(v){
- const yes=Math.abs(v-shots[2])<(mapMode ? .4 : .29);
- if(mapMode&&pendingMap&&Math.abs(v-shots[2])<.05)pendingMap=false;
- if(mapMode&&!pendingMap&&!yes){mapMode=false;now=-1}
- if(!yes){if(overlay.childElementCount)overlay.innerHTML='';return}
- if(!overlay.childElementCount){
-  const positions=[[29,29],[71,29],[29,60],[71,60]];
-  overlay.innerHTML=paths.map((a,i)=>'<button data-focus="'+i+'" style="left:'+positions[i][0]+'%;top:'+positions[i][1]+'%"><em>'+a.pct+'%</em>'+pair(a.name)+'</button>').join('');
- }
- const alpha=1-smooth((Math.abs(v-shots[2])-.10)/.195);
- overlay.style.opacity=mapMode?1:alpha;
- overlay.inert=!mapMode&&alpha<.6
-}
-overlay.onclick=e=>{
- let b=e.target.closest('button');if(!b)return;
- let j=+b.dataset.focus;mapMode=false;now=-1;
- if(j===2){openCourse(2);invalidate()}else gotoStop(mapPlaces[j])
-};
 function scaleBar(bar){
  if(!bar||!Number.isFinite(bar[0])){ruler.hidden=true;return}
  const [s,u]=bar,target=Math.min(101,W*.19)/s,order=Math.pow(10,Math.floor(Math.log10(target)));
@@ -67,43 +36,56 @@ function scaleBar(bar){
  if(ruler.dataset.caption!==label){ruler.innerHTML=label+'<i></i>';ruler.dataset.caption=label}
  ruler.lastElementChild.style.width=Math.max(1,units*s)+'px'
 }
-function invalidate(){dirty=true;if(!frame)frame=requestAnimationFrame(paint)}
+function invalidate(){if(!frame)frame=requestAnimationFrame(paint)}
 window.redrawScene=invalidate;
 function measure(){
- W=stage.clientWidth;H=stage.clientHeight;density=Math.min(devicePixelRatio||1,2,2380/Math.max(W,H));
+ W=stage.clientWidth;H=stage.clientHeight;density=Math.min(devicePixelRatio||1,2,Math.sqrt(2200000/Math.max(1,W*H)));
  topPos=$('#journey').getBoundingClientRect().top+scrollY-$('header').offsetHeight;
- travel=$('#journey').offsetHeight-H;
+ travel=Math.max(1,$('#journey').offsetHeight-H);
  if(board.width!==Math.round(W*density)||board.height!==Math.round(H*density)){
   board.width=Math.round(W*density);board.height=Math.round(H*density)
  }
  invalidate()
 }
+
 function paint(ms){
  frame=0;
- if(document.hidden||scrollY+innerHeight<topPos-80||scrollY>topPos+travel+H+80){prev=0;return}
- pos=clamp((scrollY-topPos)/travel)*end;
- let current=shots.reduce((j,x,i)=>Math.abs(pos-x)<Math.abs(pos-shots[j])?i:j,0);
- if(!dirty&&ms-prev<32){frame=requestAnimationFrame(paint);return}
- dirty=false;
- if(prev&&!motion.matches)clock+=Math.min(48,ms-prev)/1000;
+ const y=scrollY-topPos;
+ if(document.hidden||y+innerHeight< -40||y>travel+H+40){
+  prev=0;speed=0;off=true;return;
+ }
+ const dt=prev?Math.min(.06,Math.max(.001,(ms-prev)/1000)):1/60;
  prev=ms;
- let p=motion.matches?shots[current]:pos;
- updateMap(p);
- if(current!==now){now=current;cards(now)}
- const dist=Math.abs(p-shots[current]),fade=(now===8&&p>=shots[8]||mapMode&&now===2)?1:1-smooth((dist-.155)/.275);
- voice.style.opacity=fade;voice.inert=fade<.3;
- voice.style.transform='translateY('+(1-fade)*9+'px)';
+ const goal=clamp(y/travel)*end;
+ // Closed-form critically damped response. Large jumps (anchors / scrollbar)
+ // settle directly, and reversing the wheel immediately changes direction.
+ if(off||motion.matches||Math.abs(pos-goal)>1.28){
+  pos=goal;speed=0;off=false;
+ }else{
+  const delta=pos-goal,beta=24,d= Math.exp(-beta*dt);
+  if(speed*delta>0)speed=0;
+  const slope=speed+beta*delta;
+  speed=(speed-beta*slope*dt)*d;
+  pos=goal+(delta+slope*dt)*d;
+  if(Math.abs(pos-goal)<.00014){pos=goal;speed=0}
+ }
+ const i=shots.reduce((j,v,n)=>Math.abs(v-pos)<Math.abs(shots[j]-pos)?n:j,0);
+ const p=motion.matches?shots[i]:pos;
+ if(!motion.matches&&p<1.36)clock+=dt;
+ if(i!==now){cards(i);now=i}
+ const gap=Math.abs(p-shots[i]),alpha=(i===8&&p>=shots[8])?1:1-smooth((gap-.17)/.24);
+ voice.style.opacity=alpha;voice.inert=alpha<.32;
+ voice.style.transform='translate3d(0,'+((1-alpha)*7)+'px,0)';
  ctx.setTransform(density,0,0,density,0,0);
  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
- const bar=window.silicon.scene(ctx,W,H,p,clock);
- scaleBar(bar);
- if(pos<.77&&!motion.matches&&!$('#viewer').open)frame=requestAnimationFrame(paint);
+ scaleBar(window.silicon.scene(ctx,W,H,p,clock));
+ if(!motion.matches&&!$('#viewer').open&&(p!==goal||(p<1.36&&y+innerHeight>90)))invalidate();
 }
 $('#lang').onclick=()=>{
  const at=pos,inScene=scrollY>=topPos-4&&scrollY<topPos+travel+5;
  const anchor=[$('.hero'),...document.querySelectorAll('.chapter,.feature')].filter(n=>n.getBoundingClientRect().top<92).pop(),dy=anchor?.getBoundingClientRect().top;
  en=!en;try{localStorage.setItem('academicLang',en?'en':'zh');let u=new URL(location.href);u.searchParams.set('lang',en?'en':'zh');if(u.hash==='#en')u.hash='';history.replaceState(null,'',u)}catch{}
- fillPage();window.silicon.projectImages();overlay.innerHTML='';now=-1;measure();
+ fillPage();window.silicon.projectImages();now=-1;measure();
  if(inScene)scrollTo(0,topPos+travel*at/end);else if(anchor){
   // fillPage replaces project cards, so resolve the new node before measuring it.
   const current=anchor.isConnected?anchor:document.getElementById(anchor.id);
@@ -113,12 +95,20 @@ $('#lang').onclick=()=>{
 $('#viewer').addEventListener('close',invalidate);
 addEventListener('scroll',invalidate,{passive:true});addEventListener('resize',measure);document.addEventListener('visibilitychange',invalidate);
 motion.addEventListener?.('change',invalidate);
-window.silicon.projectImages();measure();document.fonts.ready.then(measure);
+measure();document.fonts.ready.then(measure);
+const warm=[window.prepareMechanism,window.silicon.projectImages,window.scanner.prepare,window.silicon.prepareWafer,window.silicon.prepareDies].filter(Boolean);
+function prewarm(){
+ if(!warm.length)return;
+ const next=()=>{warm.shift()();prewarm()};
+ if(window.requestIdleCallback)window.requestIdleCallback(next,{timeout:800});
+ else requestAnimationFrame(next);
+}
+prewarm();
 function jump(){
  const key=location.hash.slice(1);
- if(key==='courses')return showMap();
+ if(key==='courses')return courseList();
  const idx=['mechanical','lithography','wafer','cpu117','placement','stream72','metal','inverter','transistor'].indexOf(key);
- if(idx>=0){scrollTo(0,topPos+travel*shots[idx]/end);invalidate()}
+ if(idx>=0){off=true;scrollTo(0,topPos+travel*shots[idx]/end);invalidate()}
  else if(key&&key!=='en')document.getElementById(key)?.scrollIntoView()
 }
 if(location.hash)requestAnimationFrame(jump);
