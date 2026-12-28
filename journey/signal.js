@@ -4,7 +4,7 @@
 window.attachJourney=function(video,position,ready,unavailable){
  'use strict';
  const files=['0.mp4','11.m4s','32.m4s','47.m4s','57.m4s'];
- const starts=[0,11,32,47,57.05],sizes=[2639567,4815687,6257058,5475644,2465498];
+ const starts=[0,11,32,47,57],sizes=[2639567,4815687,6257058,5475644,2465498];
  const codec='video/mp4; codecs="avc1.64001f"';
  const parts=[],done=new Set();
  let url,source,usingBlob=false;

@@ -1,6 +1,6 @@
 /* The cover, dates and technical close-up share a single sticky viewport. */
 #journey{height:calc(100svh - var(--nav) + clamp(3100px,605svh,6700px));background:#0b1016}
-#stage{background:#0b1016;container-type:size;--margin:5.4%;--gold:#ffda9f;--edge:clamp(18px,5cqh,56px)}
+#stage{overflow:clip;background:#0b1016;container-type:size;--margin:5.4%;--gold:#ffda9f;--edge:clamp(18px,5cqh,56px)}
 #stage #about{display:flex;position:absolute;inset:0;width:100%;max-width:none;align-items:center;z-index:5;min-height:0;padding:0;background:#0a0e13;isolation:isolate;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .48s ease,visibility 0s .48s}
 #stage.at-home #about{opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
 #about .die-window,#about .die-window:after,#about #die-loop{position:absolute;inset:0;height:100%;width:100%}
@@ -62,22 +62,25 @@
  #about #die-loop{height:53%;top:0%;width:100%;left:0;mask-image:none}
  #about .die-window:after{background:linear-gradient(0deg,#090e14 47%,transparent 69%)}
  #stage #about{align-items:flex-end}
- #about .bio{margin:0 6% clamp(26px,7cqh,90px);width:88%;max-width:none}
+ #about .bio{margin:0 6% clamp(26px,9cqh,90px);width:88%;max-width:none}
  #about .portrait{float:right;margin:0 0 .75em 1em;width:clamp(70px,14cqw,116px)}
  #about h1{font-size:clamp(1.9rem,7.9vw,4.2rem);margin:0 0 .52em}
  #about h1 span{font-size:.49em;margin-top:.35em}
- #about .bio p{font-size:clamp(.93rem,3.72vw,1.18rem);line-height:1.5;max-width:100%}
+ #about .bio p{font-size:clamp(.93rem,3.72vw,1.18rem);line-height:1.55;max-width:100%;clear:both}
  #about .actions{margin-top:clamp(14px,3cqh,34px)}
  #open-die{top:2%;right:6%;bottom:auto;font-size:.78rem}
 }
 @container (aspect-ratio < .88){
- #voice{display:block;bottom:calc(7% + 45px);max-width:100%}
+ #voice{display:block;max-width:100%}
  #voice .year{font-size:clamp(2.24rem,10.2vw,3.1rem);display:flex;align-items:baseline;gap:16px;padding:0 0 12px}
  #voice .year span{font-size:.91rem}
  #voice .event{border:none;padding-left:0}
  #voice h2{font-size:clamp(1.08rem,4.94vw,1.48rem);line-height:1.35}
  #voice p{font-size:clamp(.89rem,3.84vw,1.07rem);margin-top:.52em}
- #frame{top:32%;transform:translate(-50%,-48%)}
+ #frame{top:39%;transform:translate(-50%,-50%);width:min(var(--crop,100%),100cqh);
+  mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
+ #voice{bottom:calc(10% + 45px)}
+ #stage:after{background:linear-gradient(0deg,#080c13,transparent 42%);pointer-events:none}
  #credit{font-size:.77rem;letter-spacing:0;top:calc(var(--edge) + 39px)}
  #tools{gap:6px}#tools a{font-size:.72rem;height:32px;padding:6px 10px;gap:5px}
  #acts{gap:14px;font-size:.8rem}

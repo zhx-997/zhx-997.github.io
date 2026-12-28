@@ -29,7 +29,7 @@ const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const aliases={compute:'cpu117',inverter:'transfer',transistor:'gate',waves:'optics',award:'cpu117'};
 const hashIndex=key=>script.findIndex(c=>c[2]===(aliases[key]??key));
 const date=c=>[c[3],pair(c[4])].filter(Boolean).join(' · ');
-let home=true,auto=false,manual=false,which=-1,pos=0,raf=0,last=0,pausedAt=null;
+let scrollIntent=false,home=true,auto=false,manual=false,which=-1,pos=0,raf=0,last=0,pausedAt=null;
 let top=0,H=1,travel=1,off=true,video=null,pending=null,failed=false,playPending=false;
 const request=()=>{if(!raf)raf=requestAnimationFrame(paint)};
 function measure(){
@@ -63,7 +63,16 @@ function controls(){
  }).join('');
  bar.setAttribute('aria-label',tr('历程进度','Journey position'))
 }
+// Keep diagrams uncropped on phones. A close-up can fill more of the
+// portrait viewport as the camera moves into the interconnect stack.
+function crop(t){
+ const fade=(a,b)=>{const x=clamp((t-a)/(b-a));return x*x*(3-2*x)};
+ return 100+26*(fade(28.25,29.4)-fade(32,33))
+  +36*(fade(33,34.2)-fade(41.4,42.5))
+  +46*fade(46.65,48)+78*fade(49.6,52.35)
+}
 function caption(t){
+ if(stage.clientWidth<H*.88)frame.style.setProperty('--crop',crop(t).toFixed(2)+'%');
  const i=chapter(t),c=script[i],since=t-c[0],left=(script[i+1]?.[0]??end+1)-t;
  if(which!==i){
   voice.innerHTML='<div class="year">'+c[3]+'<span>'+pair(c[4])+'</span></div><div class="event"><h2>'+pair(c[5])+'</h2><p>'+pair(c[6])+'</p></div>';
@@ -155,7 +164,7 @@ function gotoStop(i,play=false){
  if(play&&!motion.matches)start()
 }
 function reset(){
- stop();pausedAt=null;pos=0;pending=null;cover(true);align(0);caption(0)
+ stop();scrollIntent=false;pausedAt=null;pos=0;pending=null;cover(true);align(0);caption(0)
 }
 window.gotoStop=(i,play=false)=>gotoStop(i===5?hashIndex('metal'):i===6?hashIndex('layout'):i,play);
 cuts.addEventListener('click',e=>{
@@ -172,7 +181,9 @@ bar.onkeydown=e=>{
  seek(pos+(['ArrowLeft','ArrowDown'].includes(e.key)?-dt:dt))
 };
 for(const ev of ['pointerup','pointercancel','blur'])addEventListener(ev,()=>{manual=false;request()});
-for(const ev of ['wheel','touchstart','pointerdown','keydown'])addEventListener(ev,e=>{
+for(const ev of ['wheel','touchstart','touchmove','pointerdown','keydown'])addEventListener(ev,e=>{
+ if(ev==='wheel'||ev==='touchmove'||ev==='pointerdown'&&e.target===document.documentElement||
+    ev==='keydown'&&['ArrowUp','ArrowDown','PageDown','PageUp','Home','End',' '].includes(e.key))scrollIntent=true;
  if(ev!=='wheel'&&(watch.contains(e.target)||e.target===$('#lang')||e.target===bar||
     ev==='keydown'&&['Tab','Shift'].includes(e.key)))return;
  if(auto)stop();
@@ -184,7 +195,10 @@ function paint(ms){
  if(document.hidden||$('#viewer').open||(!auto&&(y+innerHeight< -30||y>travel+H+30))){
   last=0;off=true;video?.pause();loop.pause();return
  }
- if(!auto&&y<3&&pausedAt===null&&!manual){
+ // Focus may scroll a cover link to the viewport centre before its click.
+ // Let explicit scrolling start the journey immediately, even for a small delta.
+ if(!auto&&!manual&&pausedAt===null&&(y<3||home&&!scrollIntent&&y<H*.48)){
+  if(!home)scrollIntent=false;
   pos=0;cover(true);return
  }
  if(home)cover(false);
@@ -197,7 +211,7 @@ function paint(ms){
   align(pos);
   if(pos>=end)stop()
  }else{
-  const exact=pausedAt!==null&&Math.abs(y-travel*pausedAt/end)<1.5;
+  const exact=pausedAt!==null&&y>=-2&&y<=travel+2;
   if(!exact)pausedAt=null;
   const goal=exact?pausedAt:clamp(y/travel)*end,delta=goal-pos;
   if(off||exact||manual||motion.matches||Math.abs(delta)>5||Math.abs(delta)<.01)pos=goal;
