@@ -7,9 +7,9 @@ const captions=[
  ['同济大学，2024 年秋','Tongji University, fall 2024','入学时我读的是机械，后来转到了微电子。','I started in mechanical engineering and later transferred to microelectronics.'],
  ['投影光刻','Projection lithography','镜组把掩模上的电路图形缩小，投到晶圆表面的光刻胶上。','The projection lens images the mask pattern onto the photoresist as the wafer stage moves.',0],
  ['一片硅晶圆','A silicon wafer','晶圆示意图中的每一格都取自 CPU117 的布局。','Each square in this wafer illustration shows the layout of CPU117.',2],
- ['CPU117','CPU117','这颗七级流水线 RISC-V 处理器是我做数字设计的起点。','My first digital design project was this seven-stage RISC-V processor.'],
- ['10,911 个单元','10,911 instances','CPU117 的标准单元布局，采用 SKY130 HD 单元库。','CPU117 placement using the SKY130 HD standard-cell library.',1],
- ['Stream72','Stream72','在蜂鸟 E203 上，我和队友为语音关键词识别做了一颗加速器。','My team built a keyword-spotting accelerator for the Hummingbird E203.'],
+ ['CPU117','CPU117','我带队做了六级 RISC-V 处理器，赛后又把取指拆成两级。','I led the team that designed a six-stage RISC-V core. After the contest, I split instruction fetch into two stages.'],
+ ['10,911 个单元','10,911 instances','图中是赛后七级版的布局，采用 SKY130 HD 单元库。','Placement of the seven-stage redesign using SKY130 HD cells.',1],
+ ['Stream72','Stream72','图中是蜂鸟 E203 语音加速器的赛后版本，采用 Nangate45。','This Nangate45 layout shows the post-contest redesign of our E203 keyword-spotting accelerator.'],
  ['四层金属互连','Four metal layers','Stream72 的数据引脚，按布线图重建。','A data pin on Stream72, reconstructed from the routed layout.'],
  ['一个反相器','A CMOS inverter','SKY130 HD 标准单元，层厚为示意。','An inverter from the SKY130 HD library. Layer heights are illustrative.'],
  ['一只晶体管','A single transistor','橙色的栅极横跨沟道。','The orange gate crosses the channel.',3]

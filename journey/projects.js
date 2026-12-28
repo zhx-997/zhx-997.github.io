@@ -7,12 +7,13 @@ const projectCatalog = [
     id: "cpu",
     repo: "https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU",
     report: "/blob/main/docs/CPU117-seven-stage.tex",
-    title: ["CPU117 · 七级流水线 RISC-V 处理器","CPU117, a Seven-Stage RISC-V Processor","RTL · Verification · Synthesis · Place and Route"],
+    title: ["CPU117 · RISC-V 流水线处理器","CPU117, a Pipelined RISC-V Processor","RTL · Verification · Synthesis · Place and Route"],
     facts: [
-      ["Architecture","32-bit, in-order, single-issue · RV32I subset","架构","32 位单发射、顺序执行 · RV32I 子集"],
-      ["Tools","Yosys, OpenROAD, OpenSTA, KLayout","工具","Yosys、OpenROAD、OpenSTA、KLayout"],
-      ["RTL verification","23 test programs · 5,057 instruction commits checked","RTL 验证","23 组程序全部通过，核对 5,057 次指令提交"],
-      ["Physical design","SKY130 HD · 80 MHz constraint · DRC and LVS clean","物理设计","SKY130 HD · 80 MHz 时钟约束 · DRC、LVS 通过"]
+      ["Competition","Six stages · RV32I subset · TSMC 65 nm LP","参赛版","六级流水线 · RV32I 子集 · TSMC 65 nm LP"],
+      ["EDA tools","VCS, Verdi, Design Compiler (DC) and Innovus","参赛工具","VCS 仿真、Verdi 调试、Design Compiler（DC）综合、Innovus 布局布线"],
+      ["Redesign","Seven stages · SKY130 HD · Yosys and OpenROAD","赛后重构","七级流水线 · SKY130 HD · Yosys 综合、OpenROAD 布局布线"],
+      ["Seven-stage RTL","23 programs · 5,057 instruction commits checked","七级验证","23 组程序全部通过，核对 5,057 次指令提交"],
+      ["Physical design","80 MHz constraint · DRC and LVS clean","七级版图","80 MHz 时钟约束 · DRC、LVS 通过"]
     ]
   },
   {
@@ -20,12 +21,14 @@ const projectCatalog = [
     id: "kwt",
     repo: "https://github.com/zhx-997/server5-10user",
     report: "/blob/main/analysis/stream72/README.md",
-    title: ["Stream72 · 蜂鸟 E203 上的 KWT-1 加速器","Stream72, a KWT-1 Accelerator for Hummingbird E203","ASIC · Hardware / Software Co-design · Timing Analysis"],
+    title: ["蜂鸟 E203 上的 KWT-1 加速器","KWT-1 Accelerator for Hummingbird E203","ASIC · Hardware / Software Co-design · Timing Analysis"],
     facts: [
       ["Role","ASIC team lead · MAC design, synthesis and timing analysis","职责","ASIC 赛道队长 · 乘加单元设计、逻辑综合与时序分析"],
-      ["Memory system","32-bit system bus · 72 SRAM macros","存储系统","32 位系统总线 · 72 块 SRAM 宏"],
-      ["Controlled comparison","24 tasks · 31.45% less energy per task, estimated from switching activity","24 项任务对照","按门级开关活动估算，单任务能耗降低 31.45%"],
-      ["RTL verification","7,200 tasks · 91,238,400 output words matched the reference","整机 RTL 验证","7,200 项任务，91,238,400 个输出字与参考值逐一相符"]
+      ["Competition","SMIC 40 nm HVT · VCS simulation and Design Compiler (DC) synthesis","参赛版","SMIC 40 nm HVT · VCS 整机仿真、Design Compiler（DC）综合"],
+      ["Redesign","Stream72 · Nangate45 · Yosys and OpenROAD","赛后重构","Stream72 · Nangate45 · Yosys 综合、OpenROAD 布局布线"],
+      ["Stream72","32-bit system bus · 72 accelerator SRAM macros","存储系统","32 位系统总线 · 加速器使用 72 块 SRAM 宏"],
+      ["Stream72 energy","24 tasks · 31.45% less energy per task, estimated from switching activity","24 项任务对照","按门级开关活动估算，单任务能耗降低 31.45%"],
+      ["Stream72 RTL","7,200 tasks · 91,238,400 output words matched the reference","整机 RTL 验证","7,200 项任务，91,238,400 个输出字与参考值逐一相符"]
     ]
   },
   {

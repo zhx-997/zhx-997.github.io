@@ -143,8 +143,8 @@ const citation = `<div class="citation">
     <p>${authors}</p><p class="venue">${piers}</p>
 </div>`;
 const roles = {
-  kwt: ['Stream72 · ASIC team lead · 4 × 16 MAC array','Stream72 · ASIC 设计队长 · 4 × 16 乘加阵列'],
-  riscv: ['CPU117 · SoC team lead · SKY130HD','CPU117 · SoC 设计队长 · SKY130HD'],
+  kwt: ['ASIC team lead · Competition design on SMIC 40 nm HVT with VCS and DC · Stream72 redesign on Nangate45','ASIC 设计队长 · 参赛版采用 SMIC 40 nm HVT、VCS 和 DC · 赛后重构的 Stream72 采用 Nangate45'],
+  riscv: ['SoC team lead · Six stages on TSMC 65 nm LP with VCS, Verdi, DC and Innovus · Seven-stage redesign on SKY130 HD','SoC 设计队长 · 六级参赛版采用 TSMC 65 nm LP、VCS、Verdi、DC 和 Innovus · 七级重构版采用 SKY130 HD'],
   metasurface: ['MetaGen B2 · Diffusion and RCWA','MetaGen B2 · 扩散模型与电磁仿真'],
   distillation: ['DermTriage · Student network design','DermTriage · 学生网络设计'],
   modeling:['Mathematical Contest in Modeling · Problem B · Provincial Second Prize','全国大学生数学建模竞赛 · B 题 · 省级二等奖']
