@@ -106,10 +106,10 @@ document.addEventListener('click',e=>{
  if(b.dataset.pic)viewPic(b.dataset.pic);
  if(b.hasAttribute('data-plan')){modal(tr('同济大学 · 2024 级微电子培养方案','Tongji · Microelectronics curriculum'),$('#degree').innerHTML);if(en)$$('#modalBody [data-en]').forEach(n=>n.textContent=n.dataset.en)}
  if(b.dataset.field)openCourse(+b.dataset.field);
- if(b.dataset.stop){e.preventDefault();gotoStop(+b.dataset.stop)}
+ if(b.dataset.stop){e.preventDefault();window.gotoStop(+b.dataset.stop)}
  const h=b.getAttribute('href');if(h?.startsWith('#')&&h.length>1){
  const anchor=$(h);if(anchor?.tagName==='DETAILS')anchor.open=true;
- if(h==='#courses'){e.preventDefault();courseList()}if(h==='#journey'){e.preventDefault();gotoStop(0)}
+ if(h==='#courses'){e.preventDefault();courseList()}if(h==='#journey'){e.preventDefault();window.gotoStop(0,true)}
  }
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('show'))$('#menu').click()});
