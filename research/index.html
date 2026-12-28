@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title data-zh="项目记录 · 曾浩轩">Projects · Haoxuan Zeng</title>
-  <meta name="description" content="Project notes by Haoxuan Zeng, Tongji University. Digital IC design, optical metasurfaces, microwave sensing, machine learning and mathematical modeling.">
+  <meta name="description" content="Digital IC design, machine learning, software, mathematical modeling and optical metasurfaces by Haoxuan Zeng, Tongji University.">
   <link rel="canonical" href="https://zhx-997.github.io/research/">
   <meta property="og:title" content="Projects · Haoxuan Zeng">
-  <meta property="og:description" content="Project notes by Haoxuan Zeng, Tongji University. Digital IC design, optical metasurfaces, microwave sensing, machine learning and mathematical modeling.">
+  <meta property="og:description" content="Digital IC design, machine learning, software, mathematical modeling and optical metasurfaces by Haoxuan Zeng, Tongji University.">
   <meta property="og:url" content="https://zhx-997.github.io/research/">
   <meta property="og:type" content="website">
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
@@ -44,90 +44,53 @@
 </aside>
     <main id="main">
 <h1><span data-lang="en" lang="en">Projects</span><span data-lang="zh" lang="zh">项目记录</span></h1>
-<p class="intro"><span data-lang="en" lang="en">Select a topic to see how I designed, tested and measured each system.</span><span data-lang="zh" lang="zh">点击项目下方的主题，可以直接查看相应的设计、实验和验证记录。</span></p>
-<section class="group"><h2><span data-lang="en" lang="en">Digital IC design</span><span data-lang="zh" lang="zh">数字集成电路设计</span></h2><article id="kwt" class="project">
-  
-  <div class="note">
-    <h3><a href="/research/kwt/"><span data-lang="en" lang="en">KWT-1 accelerator on the Hummingbird E203</span><span data-lang="zh" lang="zh">蜂鸟 E203 上的 KWT-1 加速器</span></a><span class="when"><span data-lang="en" lang="en">Fall 2026</span><span data-lang="zh" lang="zh">2026 年秋</span></span></h3>
-    <div class="role"><span data-lang="en" lang="en">Stream72 · ASIC team lead · 4 × 16 MAC array</span><span data-lang="zh" lang="zh">Stream72 · ASIC 设计队长 · 4 × 16 乘加阵列</span></div>
-    <div class="topics"><a href="/research/kwt/#part-1"><span data-lang="en" lang="en">FC1 datapath</span><span data-lang="zh" lang="zh">FC1 数据通路</span></a><a href="/research/kwt/#part-2"><span data-lang="en" lang="en">Grouped prefetch</span><span data-lang="zh" lang="zh">按组预取</span></a><a href="/research/kwt/#part-3"><span data-lang="en" lang="en">Array size and throughput</span><span data-lang="zh" lang="zh">阵列规模与吞吐量</span></a><a href="/research/kwt/#part-4"><span data-lang="en" lang="en">Physical layout</span><span data-lang="zh" lang="zh">整机与局部布线</span></a><a href="/research/kwt/#part-5"><span data-lang="en" lang="en">Speech tests</span><span data-lang="zh" lang="zh">语音验证</span></a></div>
-    <div class="project-links">
-  <a class="more" href="/research/kwt/"><span data-lang="en" lang="en">Read more</span><span data-lang="zh" lang="zh">项目详情</span></a>
-  <a class="expand plate-link" href="/figures/routing.png" data-src-zh="/figures/routing.png" data-src-en="/figures/routing.png" data-caption-en="E203 and Stream72 after routing. The 16 clusters on the right are the accelerator’s multiply–accumulate columns. Nangate45." data-caption-zh="蜂鸟 E203 与 Stream72 的整机布线。右侧排成方阵的 16 个密集区域对应加速器的 16 个乘加列。采用 Nangate45 工艺库。" ><span data-lang="en" lang="en">Chip layout</span><span data-lang="zh" lang="zh">整机布线图</span><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a>
-  <a href="https://github.com/zhx-997/server5-10user/tree/main/soc/stream72">GitHub<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-</div>
-  </div>
-  
-</article>
-<article id="riscv" class="project">
+<section class="group"><article id="riscv" class="project">
   <span id="cpu" class="alias"></span>
   <div class="note">
-    <h3><a href="/research/riscv/"><span data-lang="en" lang="en">CPU117, a seven-stage RISC-V processor</span><span data-lang="zh" lang="zh">CPU117 七级流水线 RISC-V 处理器</span></a><span class="when"><span data-lang="en" lang="en">2026</span><span data-lang="zh" lang="zh">2026</span></span></h3>
+    <h3><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU"><span data-lang="en" lang="en">CPU117, a Seven-Stage RISC-V Processor</span><span data-lang="zh" lang="zh">CPU117 · 七级流水线 RISC-V 处理器</span></a><span class="when"><span data-lang="en" lang="en">2026</span><span data-lang="zh" lang="zh">2026</span></span></h3>
     <div class="role"><span data-lang="en" lang="en">CPU117 · SoC team lead · SKY130HD</span><span data-lang="zh" lang="zh">CPU117 · SoC 设计队长 · SKY130HD</span></div>
-    <div class="topics"><a href="/research/riscv/#part-1"><span data-lang="en" lang="en">Seven stages</span><span data-lang="zh" lang="zh">七级流水线</span></a><a href="/research/riscv/#part-2"><span data-lang="en" lang="en">Load stalls</span><span data-lang="zh" lang="zh">加载停顿</span></a><a href="/research/riscv/#part-3"><span data-lang="en" lang="en">Branch recovery</span><span data-lang="zh" lang="zh">分支纠错</span></a><a href="/research/riscv/#part-4"><span data-lang="en" lang="en">Verification and layout</span><span data-lang="zh" lang="zh">验证与布局</span></a></div>
-    <div class="project-links">
-  <a class="more" href="/research/riscv/"><span data-lang="en" lang="en">Read more</span><span data-lang="zh" lang="zh">项目详情</span></a>
-  <a class="expand plate-link" href="/figures/seven-exit.svg" data-src-zh="/figures/seven-exit.svg" data-src-en="/figures/seven-exit.svg" data-caption-en="The branch at cycle 567 redirects fetch to 0x2064. Execution resumes at cycle 571." data-caption-zh="第 567 拍，分支指令将取指地址修正为 0x2064。第 571 拍，正确路径进入执行级。" ><span data-lang="en" lang="en">Branch waveform</span><span data-lang="zh" lang="zh">分支波形</span><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a>
-  <a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/tree/main/seven">GitHub<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-</div>
+    <div class="project-links"><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU">GitHub<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="expand plate-link" href="/figures/seven-exit.svg" data-src-zh="/figures/seven-exit.svg" data-src-en="/figures/seven-exit.svg" data-caption-en="CPU117 branch recovery" data-caption-zh="CPU117 分支纠错"><span data-lang="en" lang="en">Branch waveform</span><span data-lang="zh" lang="zh">分支波形</span><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a></div>
   </div>
-  
-</article></section>
-<section class="group"><h2><span data-lang="en" lang="en">Optics and microwave sensing</span><span data-lang="zh" lang="zh">光学与微波传感</span></h2><article id="metasurface" class="project">
-  
-  <div class="note">
-    <h3><a href="/research/metasurface/"><span data-lang="en" lang="en">Inverse design of optical metasurfaces</span><span data-lang="zh" lang="zh">光学超表面逆设计</span></a><span class="when"><span data-lang="en" lang="en">December 2026</span><span data-lang="zh" lang="zh">2026 年 12 月</span></span></h3>
-    <div class="role"><span data-lang="en" lang="en">MetaGen B2 · Diffusion and RCWA</span><span data-lang="zh" lang="zh">MetaGen B2 · 扩散模型与电磁仿真</span></div>
-    <div class="topics"><a href="/research/metasurface/#part-1"><span data-lang="en" lang="en">Initial patterns</span><span data-lang="zh" lang="zh">初始图案</span></a><a href="/research/metasurface/#part-2"><span data-lang="en" lang="en">Optical simulation</span><span data-lang="zh" lang="zh">电磁仿真</span></a><a href="/research/metasurface/#part-3"><span data-lang="en" lang="en">Changing the target</span><span data-lang="zh" lang="zh">分光目标对照</span></a></div>
-    <div class="project-links">
-  <a class="more" href="/research/metasurface/"><span data-lang="en" lang="en">Read more</span><span data-lang="zh" lang="zh">项目详情</span></a>
-  
-  
-</div>
-  </div>
-  
 </article>
-<article id="pressure" class="project">
-  <span id="sensor" class="alias"></span>
+<article id="kwt" class="project">
+  
   <div class="note">
-    <h3><a href="/research/pressure/"><span data-lang="en" lang="en">Passive dual-mode differential pressure sensing</span><span data-lang="zh" lang="zh">无源双模微波差分压力传感</span></a><span class="when"><span data-lang="en" lang="en">December 2026</span><span data-lang="zh" lang="zh">2026 年 12 月</span></span></h3>
-    <div class="role"><span data-lang="en" lang="en">PIERS 2027 · First author · Abstract accepted</span><span data-lang="zh" lang="zh">PIERS 2027 · 第一作者 · 摘要已接收</span></div>
-    <div class="topics"><a href="/research/pressure/#part-1"><span data-lang="en" lang="en">Resonant modes</span><span data-lang="zh" lang="zh">两种谐振模式</span></a><a href="/research/pressure/#part-2"><span data-lang="en" lang="en">Differential readout</span><span data-lang="zh" lang="zh">频率差读出</span></a></div>
-    <div class="project-links">
-  <a class="more" href="/research/pressure/"><span data-lang="en" lang="en">Read more</span><span data-lang="zh" lang="zh">项目详情</span></a>
-  
-  
-</div>
+    <h3><a href="https://github.com/zhx-997/server5-10user"><span data-lang="en" lang="en">Stream72, a KWT-1 Accelerator for Hummingbird E203</span><span data-lang="zh" lang="zh">Stream72 · 蜂鸟 E203 上的 KWT-1 加速器</span></a><span class="when"><span data-lang="en" lang="en">Fall 2026</span><span data-lang="zh" lang="zh">2026 年秋</span></span></h3>
+    <div class="role"><span data-lang="en" lang="en">Stream72 · ASIC team lead · 4 × 16 MAC array</span><span data-lang="zh" lang="zh">Stream72 · ASIC 设计队长 · 4 × 16 乘加阵列</span></div>
+    <div class="project-links"><a href="https://github.com/zhx-997/server5-10user">GitHub<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="expand plate-link" href="/figures/routing.png" data-src-zh="/figures/routing.png" data-src-en="/figures/routing.png" data-caption-en="E203 and Stream72 after routing" data-caption-zh="蜂鸟 E203 与 Stream72 整机布线"><span data-lang="en" lang="en">Chip layout</span><span data-lang="zh" lang="zh">整机布线图</span><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a></div>
   </div>
-  
-</article></section>
-<section class="group"><h2><span data-lang="en" lang="en">Machine learning and mathematical modeling</span><span data-lang="zh" lang="zh">机器学习与数学建模</span></h2><article id="distillation" class="project">
+</article>
+<article id="distillation" class="project">
   <span id="distill" class="alias"></span>
   <div class="note">
-    <h3><a href="/research/distillation/"><span data-lang="en" lang="en">Multi-teacher distillation for melanoma classification</span><span data-lang="zh" lang="zh">黑色素瘤图像分类中的多教师蒸馏</span></a><span class="when"><span data-lang="en" lang="en">Fall 2026</span><span data-lang="zh" lang="zh">2026 年秋</span></span></h3>
+    <h3><a href="https://github.com/zhx-997/DermTriage"><span data-lang="en" lang="en">Grouped Multi-Teacher Distillation for Melanoma Classification</span><span data-lang="zh" lang="zh">基于多教师分组蒸馏的黑色素瘤图像分类</span></a><span class="when"><span data-lang="en" lang="en">Fall 2026</span><span data-lang="zh" lang="zh">2026 年秋</span></span></h3>
     <div class="role"><span data-lang="en" lang="en">DermTriage · Student network design</span><span data-lang="zh" lang="zh">DermTriage · 学生网络设计</span></div>
-    <div class="topics"><a href="/research/distillation/#part-1"><span data-lang="en" lang="en">Grouping teachers</span><span data-lang="zh" lang="zh">教师分组</span></a><a href="/research/distillation/#part-2"><span data-lang="en" lang="en">Reference images</span><span data-lang="zh" lang="zh">参照图对齐</span></a><a href="/research/distillation/#part-3"><span data-lang="en" lang="en">Student inference</span><span data-lang="zh" lang="zh">学生网络推理</span></a></div>
-    <div class="project-links">
-  <a class="more" href="/research/distillation/"><span data-lang="en" lang="en">Read more</span><span data-lang="zh" lang="zh">项目详情</span></a>
-  <a class="expand plate-link" href="/figures/distillation-en.svg" data-src-zh="/figures/distillation.svg" data-src-en="/figures/distillation-en.svg" data-caption-en="Three teachers use the same six reference images. The exported classifier keeps only the student backbone and its classification head." data-caption-zh="三位教师使用同一组 6 张参照图。导出的分类器仅保留学生骨干网络和分类头。" ><span data-lang="en" lang="en">Training diagram</span><span data-lang="zh" lang="zh">训练流程图</span><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a>
-  <a href="https://github.com/zhx-997/DermTriage/blob/main/docs/grouped.md">GitHub<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-</div>
+    <div class="project-links"><a href="https://github.com/zhx-997/DermTriage">GitHub<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="expand plate-link" href="/figures/distillation-en.svg" data-src-zh="/figures/distillation.svg" data-src-en="/figures/distillation-en.svg" data-caption-en="Grouped multi-teacher distillation" data-caption-zh="多教师分组蒸馏"><span data-lang="en" lang="en">Training diagram</span><span data-lang="zh" lang="zh">训练流程图</span><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a></div>
   </div>
-  
 </article>
-<article id="modeling" class="project">
+<article id="pet" class="project">
   
   <div class="note">
-    <h3><a href="/research/modeling/"><span data-lang="en" lang="en">Locating radio interference with a quadruped robot</span><span data-lang="zh" lang="zh">无线电干扰源定位与机器狗路径规划</span></a><span class="when"><span data-lang="en" lang="en">Fall 2026</span><span data-lang="zh" lang="zh">2026 年秋</span></span></h3>
-    <div class="role"><span data-lang="en" lang="en">Mathematical Contest in Modeling · Problem B · Provincial Second Prize</span><span data-lang="zh" lang="zh">全国大学生数学建模竞赛 · B 题 · 省级二等奖</span></div>
-    <div class="topics"><a href="/research/modeling/#part-1"><span data-lang="en" lang="en">Search point</span><span data-lang="zh" lang="zh">光学搜索点</span></a><a href="/research/modeling/#part-2"><span data-lang="en" lang="en">Seven receivers</span><span data-lang="zh" lang="zh">七站覆盖</span></a><a href="/research/modeling/#part-3"><span data-lang="en" lang="en">Blind spots</span><span data-lang="zh" lang="zh">定向源盲区</span></a></div>
-    <div class="project-links">
-  <a class="more" href="/research/modeling/"><span data-lang="en" lang="en">Read more</span><span data-lang="zh" lang="zh">项目详情</span></a>
-  <a class="expand plate-link" href="/figures/geometry-en.svg" data-src-zh="/figures/geometry.svg" data-src-en="/figures/geometry-en.svg" data-caption-en="The feasible region in case C and the two candidate destinations." data-caption-zh="案例 C 的候选区域与两种目标点。" ><span data-lang="en" lang="en">Search geometry</span><span data-lang="zh" lang="zh">定位几何图</span><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a>
-  <a href="https://github.com/zhx-997/CUMCM-2026-B">GitHub<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-</div>
+    <h3><a href="https://github.com/zhx-997/dsh-himari-pet"><span data-lang="en" lang="en">BA pet, a 3D Desktop Companion with MomoTalk</span><span data-lang="zh" lang="zh">BA pet · 3D 桌宠与桃信</span></a></h3>
+    <div class="role">Python · ModernGL · Three.js · PySide6</div>
+    <div class="project-links"><a href="https://github.com/zhx-997/dsh-himari-pet">GitHub<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
   </div>
-  
+</article>
+<article id="modeling" class="project">
+  <span id="model" class="alias"></span>
+  <div class="note">
+    <h3><a href="https://github.com/zhx-997/CUMCM-2026-B"><span data-lang="en" lang="en">Radio Interference Localization and Search Planning for a Quadruped Robot</span><span data-lang="zh" lang="zh">无线电干扰源的快速自动定位与清除</span></a><span class="when"><span data-lang="en" lang="en">Fall 2026</span><span data-lang="zh" lang="zh">2026 年秋</span></span></h3>
+    <div class="role"><span data-lang="en" lang="en">Mathematical Contest in Modeling · Problem B · Provincial Second Prize</span><span data-lang="zh" lang="zh">全国大学生数学建模竞赛 · B 题 · 省级二等奖</span></div>
+    <div class="project-links"><a href="https://github.com/zhx-997/CUMCM-2026-B">GitHub<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="expand plate-link" href="/figures/geometry-en.svg" data-src-zh="/figures/geometry.svg" data-src-en="/figures/geometry-en.svg" data-caption-en="Radio source localization" data-caption-zh="无线电干扰源定位"><span data-lang="en" lang="en">Search geometry</span><span data-lang="zh" lang="zh">定位几何图</span><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a></div>
+  </div>
+</article>
+<article id="metasurface" class="project">
+  <span id="meta" class="alias"></span>
+  <div class="note">
+    <h3><span data-lang="en" lang="en">Inverse Design of Optical Metasurfaces with Conditional Diffusion</span><span data-lang="zh" lang="zh">基于条件扩散模型的光学超表面逆设计</span><span class="when"><span data-lang="en" lang="en">December 2026</span><span data-lang="zh" lang="zh">2026 年 12 月</span></span></h3>
+    <div class="role"><span data-lang="en" lang="en">MetaGen B2 · Diffusion and RCWA</span><span data-lang="zh" lang="zh">MetaGen B2 · 扩散模型与电磁仿真</span></div>
+    <div class="project-links"><span class="when"><span data-lang="en" lang="en">Code not public</span><span data-lang="zh" lang="zh">代码未公开</span></span></div>
+  </div>
 </article></section>
     </main>
   </div>

@@ -55,16 +55,16 @@ footer{border-top:1px solid var(--line);font-size:.88rem;padding:26px 0 42px}
 #history h3:last-child{border-bottom:1px solid var(--line)}
 .photo{background:white;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;aspect-ratio:1.04;overflow:hidden}
 .photo canvas,.photo img{display:block;max-width:100%;max-height:100%;width:100%;object-fit:contain;transition:transform .48s}
-.photo:hover canvas,.photo:hover img{transform:scale(1.026)}
+a.photo:hover canvas,a.photo:hover img{transform:scale(1.026)}
 .photo.kwt,.photo.cpu{background:#0b0c10;aspect-ratio:1.07}
 .photo.model img{max-height:47%}.photo.meta img{max-width:84%}.photo.pet{background:#f8f8f8}
 .feature{padding:2.8%;gap:5%;grid-template-columns:1.07fr 1fr;align-items:center}
 .feature:hover{background:#eae8df}.feature h3{font-size:clamp(1.7rem,2.7vw,2.3rem);text-wrap:pretty}
-.feature h3 a:hover{text-decoration:none}.feature p{font-size:1.065rem;line-height:1.75;text-wrap:pretty;color:#4b4842}
+.feature h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.feature p{font-size:1.065rem;line-height:1.75;text-wrap:pretty;color:#4b4842}
 .feature .kicker{margin:15px 0 20px;font-size:.81rem}
 .spec{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;border-top:1px solid #d9d6cc;padding-top:22px;margin-top:26px}
 .spec dt{margin-bottom:4px}.spec dd{font-size:.94rem;line-height:1.46}
-.feature .refs{margin:26px 0 0;gap:8px 20px}.feature .refs a,.feature .refs button{font-size:.86rem;text-decoration:none}.feature .refs :hover{text-decoration:underline}
+.feature .refs{margin:26px 0 0;gap:8px 20px}.feature .refs a,.feature .refs button{font-size:.86rem;text-decoration:none}.feature .refs .source{font-weight:600;border-bottom:1px solid currentColor}.feature .refs .source:hover{color:#964822}.feature .refs :is(button,a:not(.source)):hover{text-decoration:underline}
 #viewer[open]{padding-bottom:12px}#modalBody .courseLine{gap:12px;padding:16px 0}#modalBody img{margin-bottom:22px}#modalBody .subject{padding:0}
 body:has(#viewer[open]){overflow:hidden}
 @media(max-width:960px){.feature{grid-template-columns:45% 1fr}.feature .spec{gap:12px 14px}.feature h3{font-size:1.77rem}.feature p{font-size:1rem}.feature .kicker{margin:13px 0}.feature .refs{margin-top:20px}.mast .github,.mast #lang{display:none}.mast #menu{border:1px solid var(--line);width:44px;height:44px;display:grid}.mast #menu svg{width:19px}.mast .show ~ #lang,.mast .show ~ .github{display:flex}.mast .show{box-shadow:none}}

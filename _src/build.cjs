@@ -4,7 +4,8 @@ const path = require('node:path');
 const out = path.resolve(__dirname, '..');
 const owner = 'https://github.com/zhx-997';
 const domain = 'https://zhx-997.github.io';
-const data = name => JSON.parse(fs.readFileSync(path.join(__dirname,name + '.json'),'utf8').replace(/^\uFEFF/,''));
+const projects = require('../journey/projects.js');
+const index = Object.fromEntries(projects.map(p=>[p.slug,p]));
 const pair = a => Array.isArray(a) ? `<span data-lang="en" lang="en">${a[0]}</span><span data-lang="zh" lang="zh">${a[1]}</span>` : a;
 const text = (en,zh) => pair([en,zh]);
 const esc = str => str.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
@@ -34,14 +35,13 @@ const profile = `<aside>
   </div>
 </aside>`;
 const nav = [['/','Home','首页'],['/research/','Projects','项目记录'],['/publications/','Publications','学术成果'],['/awards/','Awards','荣誉奖项'],['/likes/','Likes','Likes']];
-const page = (url,titles,html,desc,detail=false) => {
+const page = (url,titles,html,desc) => {
   if (process.argv.includes('--research-only') && !url.startsWith('/research/')) return;
   const folder = path.join(out,url);
   fs.mkdirSync(folder,{recursive:true});
   const name = ['Haoxuan Zeng','曾浩轩'];
   const names = url==='/' ? ['Haoxuan Zeng (曾浩轩) | Tongji University','曾浩轩 | 同济大学'] : titles.map((s,i)=>s+' · '+name[i]);
-  const active = detail?'/research/':url;
-  const head = nav.map(([href,en,zh])=>`<a href="${href}"${href===active?` aria-current="${detail?'location':'page'}"`:''}>${text(en,zh)}</a>`).join('\n      ');
+  const head = nav.map(([href,en,zh])=>`<a href="${href}"${href===url?' aria-current="page"':''}>${text(en,zh)}</a>`).join('\n      ');
   const body = `<!doctype html>
 <html lang="en">
 <head>
@@ -53,7 +53,7 @@ const page = (url,titles,html,desc,detail=false) => {
   <meta property="og:title" content="${esc(names[0])}">
   <meta property="og:description" content="${esc(desc)}">
   <meta property="og:url" content="${domain}${url}">
-  <meta property="og:type" content="${detail?'article':'website'}">
+  <meta property="og:type" content="website">
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <script src="/site.js?v=28e3"></script>
   <link rel="stylesheet" href="/site.css?v=28e3">
@@ -70,8 +70,8 @@ const page = (url,titles,html,desc,detail=false) => {
       <button id="language" type="button">${icon('language')}<span data-lang="en" lang="zh">中文</span><span data-lang="zh" lang="en">English</span></button>
     </div>
   </div></header>
-  <div class="${detail?'article-shell':'wrap layout'}">
-    ${detail?'':profile}
+  <div class="wrap layout">
+    ${profile}
     <main id="main">
 ${html}
     </main>
@@ -94,129 +94,52 @@ ${html}
 const paper='A Passive Dual-Mode Differential Pressure Sensor Based on a Micro-Pyramid PDMS Spacer';
 const authors='<strong>Hao Xuan Zeng</strong> '+text('and','与')+' Mei Song Tong';
 const piers = text('PIERS 2027 · Daejeon, South Korea · First author · Abstract accepted','PIERS 2027 · 韩国大田 · 第一作者 · 摘要已接收');
-const seven='seven-';
-const circuit={
-  routed:['routing.png',1568,1568,'E203 and Stream72 after routing. The 16 clusters on the right are the accelerator’s multiply–accumulate columns. Nangate45.','蜂鸟 E203 与 Stream72 的整机布线。右侧排成方阵的 16 个密集区域对应加速器的 16 个乘加列。采用 Nangate45 工艺库。'],
-  pin:['interconnect.png',1568,896,'A 14 × 8 µm view of metal layers M2–M5 and vias at the g_rdata[0] pin on the west side of the accelerator.','加速器西侧 g_rdata[0] 引脚附近的 M2 至 M5 金属层与过孔，视野为 14 µm × 8 µm。'],
-  branch:[seven+'exit.svg',1320,504,'The branch at cycle 567 redirects fetch to 0x2064. Execution resumes at cycle 571.','第 567 拍，分支指令将取指地址修正为 0x2064。第 571 拍，正确路径进入执行级。'],
-  load:[seven+'load-branch.svg',1320,634,'At cycle 580, MEM2 forwards 171 to the branch comparator. The load writes x28 one cycle later.','第 580 拍，MEM2 把 171 前递给分支比较器。下一拍，加载指令把 171 写入 x28。'],
-  pipeline:[seven+'pipeline.svg',1320,234,'Seven stages from fetch request to writeback. The dashed path carries the result to the register file.','从取指请求到写回的七级流水线。虚线标出从写回级到寄存器堆的路径。'],
-  placement:[seven+'placement.svg',1320,605,'Standard-cell placement from the final SKY130HD GDS. The map shows 10,911 non-filler instances.','从最终 SKY130HD 版图中提取的 10,911 个非填充标准单元的位置。']
-};
-const galleryLink = ([name,w,h,en,zh],label,priority=false) => {
-  const cn=name.startsWith('https://')?name:'/figures/'+name;
-  const intl=['distillation.svg','geometry.svg','coverage.svg'].includes(name)?cn.replace('.svg','-en.svg'):cn;
-  const img=`<img width="${w}" height="${h}" ${priority?'fetchpriority="high"':'loading="lazy"'} src="${intl}" alt="${esc(en)}" data-zh="${esc(zh)}">`;
-  const classes=label?'plate-link':name.endsWith('.png')?'plate original':'plate paper';
-  return `<a class="expand ${classes}" href="${intl}" data-src-zh="${cn}" data-src-en="${intl}" data-caption-en="${esc(en)}" data-caption-zh="${esc(zh)}" ${label?'':'aria-label="Enlarge figure / 放大图示"'}>${label?pair(label):img}${icon('zoom')}</a>`;
-};
-const figure = f=>`<figure>${galleryLink(f)}<figcaption>${text(f[3],f[4])}</figcaption></figure>`;
-const projects = [
-  {
-    id:'kwt',src:'kwt',repo:'server5-10user',
-    title:['KWT-1 accelerator for the Hummingbird E203','基于蜂鸟 E203 的 KWT-1 神经网络加速器'],
-    short:['KWT-1 accelerator on E203','蜂鸟 E203 上的 KWT-1 加速器'],
-    meta:['National Undergraduate Embedded Chip and System Design Contest · ASIC track · Team lead','全国大学生嵌入式芯片与系统设计竞赛 · ASIC 赛道 · 队长'],
-    when:['Fall 2026','2026 年秋'],
-    display:["KWT-1 accelerator on the Hummingbird E203","蜂鸟 E203 上的 KWT-1 加速器"],
-    summary:['Stream72 uses a 4 × 16 array and 72 local SRAM macros. Grouped prefetch raised simulated throughput by 48.19% across 24 fixed tasks.','Stream72 采用 4 × 16 乘加阵列和 72 块局部 SRAM 宏。在 24 项固定任务中，分组预取让仿真吞吐量提高了 48.19%。'],
-    fig:{3:[circuit.routed,circuit.pin],1:['schedule.svg',820,242,'Layer 0 of the worst suite. Grouped reads advance the first read from cycle 30,392 to 6,241 and cut the total from 60,281 to 38,826 cycles.','worst 测试集第 0 层。按组取数将首读从第 30,392 拍提前到第 6,241 拍，整层耗时从 60,281 拍降至 38,826 拍。']}
-  },
-  {
-    id:'riscv',alias:'cpu',src:'riscv',repo:'a-6-stage-pipeline-65nm-process-implementation-CPU',
-    title:['CPU117, a seven-stage RISC-V processor','CPU117 七级流水线 RISC-V 处理器'],
-    short:['CPU117 · Seven-stage RISC-V','CPU117 七级 RISC-V 处理器'],
-    meta:['Single issue · Dynamic branch prediction · SKY130HD','单发射 · 动态分支预测 · SKY130HD'],
-    when:['2026','2026'],
-    summary:['CPU117 implements 20 RV32I instructions with synchronous instruction and data memory. I verified the seven-stage core on 23 programs in RTL and after synthesis and routing.','CPU117 支持 20 条 RV32I 指令，采用同步取指和数据访存接口。七级处理器核在 RTL、综合后和布线后三个阶段分别通过 23 组测试。'],
-    fig:{0:circuit.pipeline,1:circuit.load,2:circuit.branch,3:circuit.placement}
-  },
-  {
-    id:'metasurface',src:'metasurface',
-    title:['Inverse design of optical metasurfaces','光学超表面逆设计'],
-    short:['Optical metasurfaces','光学超表面逆设计'],
-    meta:['MetaGen B2 · Diffusion and RCWA','MetaGen B2 · 扩散模型与电磁仿真'],
-    when:['December 2026','2026 年 12 月'],
-    summary:['Can a few changes to an existing pattern steer light in the desired directions? I’m using electromagnetic simulations to check how the generated structure responds when I change the target power distribution.','从已有的超表面图案出发，经过几步去噪，能让光按指定比例分到不同方向吗？我在比较不同的初始图案，用电磁仿真检查分光效果。'],
-    fig:{}
-  },
-  {
-    id:'pressure',alias:'sensor',src:'pressure',
-    title:['Passive dual-mode differential pressure sensing','无源双模微波差分压力传感'],
-    short:['Passive pressure sensing','无源差分压力传感'],
-    meta:['PIERS 2027 · First author · Abstract accepted','PIERS 2027 · 第一作者 · 摘要已接收'],
-    when:['December 2026','2026 年 12 月'],
-    summary:['Pressure shifts the resonance near 30.2 GHz while the one near 21.1 GHz stays relatively stable. We use the frequency gap to read pressure.','受压时，约 30.2 GHz 的谐振峰向低频移动，约 21.1 GHz 的谐振峰相对稳定。我们用两者的频率差读出压力。'],
-    fig:{}
-  },
-  {
-    id:'distillation',alias:'distill',src:'derm',repo:'DermTriage',
-    title:['Melanoma classification with grouped multi-teacher distillation','基于多教师分组蒸馏的黑色素瘤图像分类'],
-    short:['Grouped multi-teacher distillation','多教师分组蒸馏'],
-    meta:['DermTriage · Student network design · MobileNetV3-Large','DermTriage · 学生网络设计 · MobileNetV3-Large'],
-    when:['Fall 2026','2026 年秋'],
-    display:["Multi-teacher distillation for melanoma classification","黑色素瘤图像分类中的多教师蒸馏"],
-    summary:["I worked on the small student network. Three teachers compare each image with the same six reference images. The student learns from their scores and can run on its own at inference.","我在项目里负责轻量级学生网络。分组蒸馏时，三个教师模型分别比较输入图像与同一组六张参照图的相似度。学生模型学习这些分数，推理时可以独立完成分类。"],
-    fig:{1:['distillation.svg',1000,522,'Three teachers use the same six reference images. The exported classifier keeps only the student backbone and its classification head.','三位教师使用同一组 6 张参照图。导出的分类器仅保留学生骨干网络和分类头。']}
-  },
-  {
-    id:'modeling',src:'modeling',repo:'CUMCM-2026-B',
-    title:['Locating radio interference sources with a quadruped robot','无线电干扰源定位与机器狗路径规划'],
-    short:['Radio source localization','机器狗与无线电干扰源定位'],
-    meta:['China Undergraduate Mathematical Contest in Modeling · Problem B · Provincial Second Prize','全国大学生数学建模竞赛 · B 题 · 省级二等奖'],
-    when:['Fall 2026','2026 年秋'],
-    display:["Locating radio interference with a quadruped robot","无线电干扰源定位与机器狗路径规划"],
-    summary:["Where should the robot stop after three bearings? In case C, choosing the center of the smallest enclosing circle brought the most distant possible source from 21.52 m to 17.12 m away, within the 20 m optical range.","测完三次方向，机器狗该停在哪儿？在案例 C 中，我们把目标点移到最小覆盖圆的圆心，最远候选点的距离从 21.52 米缩到 17.12 米，落入 20 米的光学探测范围。"],
-    fig:{0:['geometry.svg',1120,555,'The feasible region in case C and the two candidate destinations.','案例 C 的候选区域与两种目标点。'],1:['coverage.svg',1120,580,'Seven detection sites and the maximum distance to the nearest receiver.','七站布局与目标到最近测站的距离上界。']}
-  }
-];
-const index = Object.fromEntries(projects.map(p=>[p.id,p]));
-for (const p of projects) p.url='/research/'+p.id+'/';
-const more=(url,en='Read more',zh='查看详情')=>`<a class="more" href="${url}">${text(en,zh)}${icon('right')}</a>`;
 const evidence = {
-  riscv:[circuit.branch,['Branch waveform','分支波形']],
-  kwt:[circuit.routed,['Chip layout','整机布线图']],
-  distillation:[index.distillation.fig[1],['Training diagram','训练流程图']],
-  modeling:[index.modeling.fig[0],['Search geometry','定位几何图']]
+  riscv:['seven-exit.svg','Branch waveform','分支波形','CPU117 branch recovery','CPU117 分支纠错'],
+  kwt:['routing.png','Chip layout','整机布线图','E203 and Stream72 after routing','蜂鸟 E203 与 Stream72 整机布线'],
+  distillation:['distillation.svg','Training diagram','训练流程图','Grouped multi-teacher distillation','多教师分组蒸馏'],
+  modeling:['geometry.svg','Search geometry','定位几何图','Radio source localization','无线电干扰源定位']
 };
-const chapters={
-  kwt:[['FC1 datapath','FC1 数据通路'],['Grouped prefetch','按组预取'],['Array size and throughput','阵列规模与吞吐量'],['Physical layout','整机与局部布线'],['Speech tests','语音验证']],
-  riscv:[['Seven stages','七级流水线'],['Load stalls','加载停顿'],['Branch recovery','分支纠错'],['Verification and layout','验证与布局']],
-  metasurface:[['Initial patterns','初始图案'],['Optical simulation','电磁仿真'],['Changing the target','分光目标对照']],
-  pressure:[['Resonant modes','两种谐振模式'],['Differential readout','频率差读出']],
-  distillation:[['Grouping teachers','教师分组'],['Reference images','参照图对齐'],['Student inference','学生网络推理']],
-  modeling:[['Search point','光学搜索点'],['Seven receivers','七站覆盖'],['Blind spots','定向源盲区']]
+function preview(slug) {
+  if (!evidence[slug]) return '';
+  const [file,en,zh,altEn,altZh] = evidence[slug];
+  const cn = '/figures/'+file;
+  const intl = ['distillation','modeling'].includes(slug)?cn.replace('.svg','-en.svg'):cn;
+  return `<a class="expand plate-link" href="${intl}" data-src-zh="${cn}" data-src-en="${intl}" data-caption-en="${esc(altEn)}" data-caption-zh="${esc(altZh)}">${text(en,zh)}${icon('zoom')}</a>`;
+}
+const dates = {
+  kwt:['Fall 2026','2026 年秋'],
+  riscv:['2026','2026'],
+  distillation:['Fall 2026','2026 年秋'],
+  modeling:['Fall 2026','2026 年秋'],
+  metasurface:['December 2026','2026 年 12 月']
 };
-const topics=p=>`<div class="topics">${chapters[p.id].map((label,i)=>`<a href="${p.url}#part-${i+1}">${pair(label)}</a>`).join('')}</div>`;
-const focusRepo=p=>owner+'/'+p.repo+({kwt:'/tree/main/soc/stream72',riscv:'/tree/main/seven',distillation:'/blob/main/docs/grouped.md'}[p.id]||'');
-const projectLinks=(p,showFigure=false)=>`<div class="project-links">
-  <a class="more" href="${p.url}">${text('Read more','项目详情')}</a>
-  ${showFigure&&evidence[p.id]?galleryLink(...evidence[p.id]):''}
-  ${p.repo?`<a href="${focusRepo(p)}">GitHub${icon('external')}</a>`:''}
-</div>`;
-const record=(p,home=false)=>`<article id="${p.id}" class="project${home?' feature':''}">
-  ${p.alias?`<span id="${p.alias}" class="alias"></span>`:''}
+function record({slug,id,repo,title}) {
+  const name = text(title[1],title[0]);
+  const heading = repo ? `<a href="${repo}">${name}</a>` : name;
+  const alias = slug === id ? '' : `<span id="${id}" class="alias"></span>`;
+  const date = dates[slug] ? `<span class="when">${pair(dates[slug])}</span>` : '';
+  const links = repo
+    ? `<a href="${repo}">GitHub${icon('external')}</a>${preview(slug)}`
+    : `<span class="when">${text('Code not public','代码未公开')}</span>`;
+  return `<article id="${slug}" class="project">
+  ${alias}
   <div class="note">
-    <h3><a href="${p.url}">${pair(p.display||p.title)}</a>${home?'':`<span class="when">${pair(p.when)}</span>`}</h3>
-    <div class="role">${pair(roles[p.id])}</div>
-    ${home?`<p>${pair(p.summary)}</p>`:topics(p)}
-    ${projectLinks(p,!home||!['kwt','riscv'].includes(p.id))}
+    <h3>${heading}${date}</h3>
+    <div class="role">${pair(roles[slug] || title[2])}</div>
+    <div class="project-links">${links}</div>
   </div>
-  ${!home?'':p.id==='kwt'?`<figure>${galleryLink(circuit.routed,null,true)}
-    <figcaption>${text('Stream72 · System routing','Stream72 · 整机布线')}${galleryLink(circuit.pin,['Pin detail','引脚局部'])}</figcaption>
-  </figure>`:p.id==='riscv'?`<figure>${galleryLink(circuit.branch)}
-    <figcaption>${text('Loop exit · Fetch redirects from 0x2058 to 0x2064.','循环退出时，取指地址从预测的 0x2058 修正为 0x2064。')}${galleryLink(circuit.load,['Load stall','加载停顿波形'])}</figcaption>
-  </figure>`:''}
 </article>`;
+}
 const awards = [
   ['riscv','China College IC Innovation Competition (集创赛), SoC track','全国大学生集成电路创新创业大赛（集创赛）叩持电子 SoC 赛道','Provincial Second Prize','省级二等奖'],
   ['modeling','China Undergraduate Mathematical Contest in Modeling','全国大学生数学建模竞赛','Provincial Second Prize','省级二等奖'],
   ['distillation','Global Campus AI Algorithm Competition, AI in Medicine','全球校园人工智能算法精英大赛 AI + 医学赛道','Merit Award','优胜奖']
 ];
 const scholarships = `<ul class="bullets"><li>${text('CRRC Zhuzhou Locomotive Scholarship','中国中车株机奖学金')}</li><li>${text('Second-Class Undergraduate Scholarship, Tongji University','同济大学本科生二等奖学金')}</li></ul>`;
-const prizes=`<ul class="awards">${awards.map(([id,en,zh,a,b])=>`<li><time>2026</time><div><a href="/research/${id}/">${text(en,zh)}</a><br><strong>${text(a,b)}</strong></div></li>`).join('')}</ul>`;
+const prizes=`<ul class="awards">${awards.map(([id,en,zh,a,b])=>`<li><time>2026</time><div><a href="${index[id].repo}">${text(en,zh)}</a><br><strong>${text(a,b)}</strong></div></li>`).join('')}</ul>`;
 const citation = `<div class="citation">
-    <h3><a href="/research/pressure/">${paper}</a></h3>
+    <h3>${paper}</h3>
     <p>${authors}</p><p class="venue">${piers}</p>
 </div>`;
 const roles = {
@@ -224,54 +147,49 @@ const roles = {
   riscv: ['CPU117 · SoC team lead · SKY130HD','CPU117 · SoC 设计队长 · SKY130HD'],
   metasurface: ['MetaGen B2 · Diffusion and RCWA','MetaGen B2 · 扩散模型与电磁仿真'],
   distillation: ['DermTriage · Student network design','DermTriage · 学生网络设计'],
-  pressure:index.pressure.meta,
   modeling:['Mathematical Contest in Modeling · Problem B · Provincial Second Prize','全国大学生数学建模竞赛 · B 题 · 省级二等奖']
 };
-// The root index.html and journey/ are maintained separately from the archive.
-const group = (en,zh,ids)=>`<section class="group"><h2>${text(en,zh)}</h2>${ids.map(id=>record(index[id])).join('\n')}</section>`;
+// Keep the same project order and public links as the homepage.
 page('/research/',['Projects','项目记录'],`<h1>${text('Projects','项目记录')}</h1>
-<p class="intro">${text('Select a topic to see how I designed, tested and measured each system.','点击项目下方的主题，可以直接查看相应的设计、实验和验证记录。')}</p>
-${group('Digital IC design','数字集成电路设计',['kwt','riscv'])}
-${group('Optics and microwave sensing','光学与微波传感',['metasurface','pressure'])}
-${group('Machine learning and mathematical modeling','机器学习与数学建模',['distillation','modeling'])}`,'Project notes by Haoxuan Zeng, Tongji University. Digital IC design, optical metasurfaces, microwave sensing, machine learning and mathematical modeling.');
+<section class="group">${projects.map(record).join('\n')}</section>`,'Digital IC design, machine learning, software, mathematical modeling and optical metasurfaces by Haoxuan Zeng, Tongji University.');
 page('/publications/',['Publications','学术成果'],`<h1>${text('Publications','学术成果')}</h1>
 <section id="abstracts"><h2>${text('Conference Abstracts','会议摘要')}</h2>
-${citation}
-<p>${pair(index.pressure.summary)}</p>
-${more('/research/pressure/','Project overview','项目介绍')}</section>`,'Hao Xuan Zeng and Mei Song Tong. '+paper+'. PIERS 2027, abstract accepted.');
+${citation}</section>`,'Hao Xuan Zeng and Mei Song Tong. '+paper+'. PIERS 2027, abstract accepted.');
 page('/awards/',['Honors and Awards','荣誉与奖项'],`<h1>${text('Honors and Awards','荣誉与奖项')}</h1>
 <section><h2>${text('Competition Awards','竞赛获奖')}</h2>${prizes}</section>
 <section><h2>${text('Scholarships','奖学金')}</h2>${scholarships}</section>`,'Scholarships and competition awards · Haoxuan Zeng, Tongji University.');
 page('/likes/',['Likes','Likes'],`<h1>Likes</h1>
 <div id="feed"><p class="empty">${text('No posts yet.','暂无动态。')}</p></div>`,'Likes · Haoxuan Zeng · 曾浩轩');
 
-const table = (t,cap) => `<div class="table-wrap"><table>
-  ${cap?`<caption>${pair(cap)}</caption>`:''}
-  <thead><tr>${t.headers.map(h=>`<th scope="col">${pair(h)}</th>`).join('')}</tr></thead>
-  <tbody>${t.rows.map(r=>`<tr>${r.map((v,i)=>i?`<td>${pair(v)}</td>`:`<th scope="row">${pair(v)}</th>`).join('')}</tr>`).join('')}</tbody>
-</table></div>`;
-
-for (const [i,p] of projects.entries()) {
-  const doc = data(p.src);
-  if (doc.sections.length !== chapters[p.id].length) throw Error('Check project index for '+p.id);
-  const next=projects[(i+1)%projects.length];
-  const repo = owner+'/'+p.repo;
-  const link = ({path,label}) => `<a href="${repo}/blob/main/${path}">${pair(label)}${icon('external')}</a>`;
-  const copy = `<div class="back"><a href="/research/#${p.id}">${icon('left')}${text('Back to projects','返回项目记录')}</a>
-  ${p.repo?`<a href="${focusRepo(p)}">${icon('github')}${text('Project repository','项目仓库')}${icon('external')}</a>`:p.id==='pressure'?`<a href="/publications/">${text('Publications','学术成果')}${icon('right')}</a>`:''}</div>
-<article class="story">
-  <h1>${pair(p.title)}</h1>
-  <div class="meta">${pair(p.meta)}<span>${pair(p.when)}</span></div>
-  <p class="lead">${pair(doc.lead)}</p>
-  ${doc.sections.map((s,j)=>`<section id="part-${j+1}">
-    <h2>${pair(s.title)}</h2>
-    ${s.body.map(b=>`<p>${pair(b)}</p>`).join('\n    ')}
-    ${p.fig[j]?(Array.isArray(p.fig[j][0])?`<div class="views">${p.fig[j].map(figure).join('')}</div>`:figure(p.fig[j])):''}
-    ${s.table?table(s.table,s.caption):''}
-    ${s.links?`<div class="resources">${s.links.map(link).join('')}</div>`:''}
-  </section>`).join('\n')}
-  ${p.id!=='pressure'?'':`<section><h2>${text('Conference abstract','会议摘要')}</h2>${citation.replace('href="/research/pressure/"','href="/publications/"')}</section>`}
-</article>
-<div class="next">${i===projects.length-1?more('/research/','All projects','查看全部项目'):more(next.url,'Next project · '+next.short[0],'下一个项目 · '+next.short[1])}</div>`;
-  page(p.url,p.title,copy,p.summary.join(' '),true);
+// Preserve old bookmarks without serving the former project articles.
+function redirect(slug, target, label) {
+  const folder = path.join(out,'research',slug);
+  fs.mkdirSync(folder,{recursive:true});
+  const external = target.startsWith('https://');
+  const canonical = external ? target : domain+target;
+  const language = external ? '' : `const lang = new URLSearchParams(location.search).get('lang');
+    if (lang === 'en' || lang === 'zh') dest.searchParams.set('lang',lang);
+    `;
+  fs.writeFileSync(path.join(folder,'index.html'),`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>${esc(label)}</title>
+  <link rel="canonical" href="${esc(canonical)}">
+  <meta name="robots" content="noindex">
+  <script>
+    const dest = new URL(${JSON.stringify(target)},location.href);
+    ${language}location.replace(dest.href);
+  </script>
+  <meta http-equiv="refresh" content="0;url=${esc(target)}">
+</head>
+<body><a href="${esc(target)}">${esc(label)}</a></body>
+</html>
+`);
 }
+for (const p of projects) {
+  if (p.slug === 'pet') continue; // No legacy article.
+  redirect(p.slug,p.repo || '/#'+p.id,p.title[1]);
+}
+redirect('pressure','/#pressure','PIERS 2027');

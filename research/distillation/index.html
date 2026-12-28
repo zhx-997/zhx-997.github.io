@@ -3,83 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title data-zh="基于多教师分组蒸馏的黑色素瘤图像分类 · 曾浩轩">Melanoma classification with grouped multi-teacher distillation · Haoxuan Zeng</title>
-  <meta name="description" content="I worked on the small student network. Three teachers compare each image with the same six reference images. The student learns from their scores and can run on its own at inference. 我在项目里负责轻量级学生网络。分组蒸馏时，三个教师模型分别比较输入图像与同一组六张参照图的相似度。学生模型学习这些分数，推理时可以独立完成分类。">
-  <link rel="canonical" href="https://zhx-997.github.io/research/distillation/">
-  <meta property="og:title" content="Melanoma classification with grouped multi-teacher distillation · Haoxuan Zeng">
-  <meta property="og:description" content="I worked on the small student network. Three teachers compare each image with the same six reference images. The student learns from their scores and can run on its own at inference. 我在项目里负责轻量级学生网络。分组蒸馏时，三个教师模型分别比较输入图像与同一组六张参照图的相似度。学生模型学习这些分数，推理时可以独立完成分类。">
-  <meta property="og:url" content="https://zhx-997.github.io/research/distillation/">
-  <meta property="og:type" content="article">
-  <link rel="icon" href="/mark.svg" type="image/svg+xml">
-  <script src="/site.js?v=28e3"></script>
-  <link rel="stylesheet" href="/site.css?v=28e3">
+  <title>Grouped Multi-Teacher Distillation for Melanoma Classification</title>
+  <link rel="canonical" href="https://github.com/zhx-997/DermTriage">
+  <meta name="robots" content="noindex">
+  <script>
+    const dest = new URL("https://github.com/zhx-997/DermTriage",location.href);
+    location.replace(dest.href);
+  </script>
+  <meta http-equiv="refresh" content="0;url=https://github.com/zhx-997/DermTriage">
 </head>
-<body id="top">
-  <a class="skip" href="#main"><span data-lang="en" lang="en">Skip to content</span><span data-lang="zh" lang="zh">跳到正文</span></a>
-  <header class="mast"><div class="wrap bar">
-    <a class="brand" href="/"><span data-lang="en" lang="en">Haoxuan Zeng</span><span data-lang="zh" lang="zh">曾浩轩</span></a>
-    <nav aria-label="Main / 主导航">
-      <a href="/"><span data-lang="en" lang="en">Home</span><span data-lang="zh" lang="zh">首页</span></a>
-      <a href="/research/" aria-current="location"><span data-lang="en" lang="en">Projects</span><span data-lang="zh" lang="zh">项目记录</span></a>
-      <a href="/publications/"><span data-lang="en" lang="en">Publications</span><span data-lang="zh" lang="zh">学术成果</span></a>
-      <a href="/awards/"><span data-lang="en" lang="en">Awards</span><span data-lang="zh" lang="zh">荣誉奖项</span></a>
-      <a href="/likes/"><span data-lang="en" lang="en">Likes</span><span data-lang="zh" lang="zh">Likes</span></a>
-    </nav>
-    <div class="tools" hidden>
-      <button id="theme" type="button" aria-label="Dark mode / 深色模式"><svg class="icon moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M21 13a9 9 0 0 1-10-10 9.2 9.2 0 1 0 10 10Z"/></svg><svg class="icon sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
-      <button id="language" type="button"><svg class="icon language" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 5h12M8 2v3M4 9c1 3 4 6 7 7M12 5c-1 6-4 10-9 13m9 3 5-12 5 12m-8.5-4h7"/></svg><span data-lang="en" lang="zh">中文</span><span data-lang="zh" lang="en">English</span></button>
-    </div>
-  </div></header>
-  <div class="article-shell">
-    
-    <main id="main">
-<div class="back"><a href="/research/#distillation"><svg class="icon left" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M21 12H4m7-7-7 7 7 7"/></svg><span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目记录</span></a>
-  <a href="https://github.com/zhx-997/DermTriage/blob/main/docs/grouped.md"><svg class="icon github" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 22v-4c0-1 .3-1.6.7-2-3.4-.4-6.7-1.7-6.7-7a5 5 0 0 1 1.4-3.6A5.2 5.2 0 0 1 4.6 2S6 1.6 9 3.4a12 12 0 0 1 6 0C18 1.6 19.4 2 19.4 2s.8 1.6.2 3.4A5 5 0 0 1 21 9c0 5.3-3.3 6.6-6.7 7 .5.4.7 1.2.7 2v4M9 19c-5 1-4-2-7-3"/></svg><span data-lang="en" lang="en">Project repository</span><span data-lang="zh" lang="zh">项目仓库</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-<article class="story">
-  <h1><span data-lang="en" lang="en">Melanoma classification with grouped multi-teacher distillation</span><span data-lang="zh" lang="zh">基于多教师分组蒸馏的黑色素瘤图像分类</span></h1>
-  <div class="meta"><span data-lang="en" lang="en">DermTriage · Student network design · MobileNetV3-Large</span><span data-lang="zh" lang="zh">DermTriage · 学生网络设计 · MobileNetV3-Large</span><span><span data-lang="en" lang="en">Fall 2026</span><span data-lang="zh" lang="zh">2026 年秋</span></span></div>
-  <p class="lead"><span data-lang="en" lang="en">I designed a MobileNetV3-Large student that learns from <strong>three teachers</strong>. Six reference images give their features a common meaning. At inference, the student and its classification head run on their own.</span><span data-lang="zh" lang="zh">我设计的 MobileNetV3-Large 学生网络向<strong>三位教师</strong>学习。六张参照图让不同网络提取的特征有了共同的比较标准。推理时，只需运行学生网络和分类头。</span></p>
-  <section id="part-1">
-    <h2><span data-lang="en" lang="en">Why group the teachers?</span><span data-lang="zh" lang="zh">为什么要给教师分组</span></h2>
-    <p><span data-lang="en" lang="en">I worked with a coauthor of OrthKD (IJCAI 2026) on melanoma image classification. My part was the student network. I used one branch to learn what ConvNeXt-Small, ConvNeXt-Tiny and PanDerm Base agree on, and two branches to learn where the groups differ.</span><span data-lang="zh" lang="zh">我和提出 OrthKD（IJCAI 2026）的学长合作研究黑色素瘤图像分类，负责学生网络设计。三位教师分别是 ConvNeXt-Small、ConvNeXt-Tiny 和 PanDerm Base。我用一个共享分支学习三者的共同判断，再用两个分组分支学习各组的差异。</span></p>
-    <p><span data-lang="en" lang="en">Each teacher contributes to both groups. Group 1 emphasizes the two ConvNeXt networks, while group 2 emphasizes PanDerm. For each reference image, the student learns the overall mean and the positive part of each group’s deviation from that mean.</span><span data-lang="zh" lang="zh">每位教师都参与两组计算。第一组侧重两个 ConvNeXt 模型，第二组侧重 PanDerm。对每张参照图，学生学习三位教师的平均分，以及每组加权平均分高于总体平均分的部分。</span></p>
-    
-    <div class="table-wrap"><table>
-  <caption><span data-lang="en" lang="en">Each row splits one teacher’s weight between the two groups.</span><span data-lang="zh" lang="zh">每行给出同一位教师的权重在两组之间的分配比例。</span></caption>
-  <thead><tr><th scope="col"><span data-lang="en" lang="en">Teacher</span><span data-lang="zh" lang="zh">教师</span></th><th scope="col"><span data-lang="en" lang="en">Group 1</span><span data-lang="zh" lang="zh">第一组</span></th><th scope="col"><span data-lang="en" lang="en">Group 2</span><span data-lang="zh" lang="zh">第二组</span></th></tr></thead>
-  <tbody><tr><th scope="row">ConvNeXt-Small</th><td>0.9</td><td>0.1</td></tr><tr><th scope="row">ConvNeXt-Tiny</th><td>0.8</td><td>0.2</td></tr><tr><th scope="row">PanDerm Base</th><td>0.1</td><td>0.9</td></tr></tbody>
-</table></div>
-    
-  </section>
-<section id="part-2">
-    <h2><span data-lang="en" lang="en">A common reference for different networks</span><span data-lang="zh" lang="zh">让不同网络的特征可以逐项比较</span></h2>
-    <p><span data-lang="en" lang="en">Two networks can produce 768 features each and encode different things at the same index. I had all three teachers compare each input with the same six reference images. Now the first score always refers to the first image, and so on. I centered and normalized each teacher’s vector of cosine similarities.</span><span data-lang="zh" lang="zh">两个网络都能输出 768 维特征，同一维却可能描述不同的内容。我让三位教师分别计算输入图像与同一组 6 张参照图的余弦相似度。这样，三位教师给出的第一个分数都对应第一张参照图，其余各项依此类推。我再对每位教师的相似度向量做中心化和归一化。</span></p>
-    <p><span data-lang="en" lang="en">The two groups have total weights of 1.8 and 1.2. Their weighted average recovers the overall mean. At any one coordinate, at most one group can exceed that mean. Keeping just the positive deviations makes the dot product of the two group targets zero.</span><span data-lang="zh" lang="zh">两组的权重和分别为 1.8 和 1.2。按这两个权重对组均值求平均，恰好得到总体均值。因此对同一张参照图，至多有一组得分高于总体均值。只保留正差值后，两组目标向量的内积为零。</span></p>
-    <figure><a class="expand plate paper" href="/figures/distillation-en.svg" data-src-zh="/figures/distillation.svg" data-src-en="/figures/distillation-en.svg" data-caption-en="Three teachers use the same six reference images. The exported classifier keeps only the student backbone and its classification head." data-caption-zh="三位教师使用同一组 6 张参照图。导出的分类器仅保留学生骨干网络和分类头。" aria-label="Enlarge figure / 放大图示"><img width="1000" height="522" loading="lazy" src="/figures/distillation-en.svg" alt="Three teachers use the same six reference images. The exported classifier keeps only the student backbone and its classification head." data-zh="三位教师使用同一组 6 张参照图。导出的分类器仅保留学生骨干网络和分类头。"><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a><figcaption><span data-lang="en" lang="en">Three teachers use the same six reference images. The exported classifier keeps only the student backbone and its classification head.</span><span data-lang="zh" lang="zh">三位教师使用同一组 6 张参照图。导出的分类器仅保留学生骨干网络和分类头。</span></figcaption></figure>
-    
-    <div class="resources"><a href="https://github.com/zhx-997/DermTriage/blob/main/docs/grouped.md"><span data-lang="en" lang="en">Grouping and loss functions</span><span data-lang="zh" lang="zh">分组与损失函数</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/zhx-997/DermTriage/blob/main/derm/grouped.py"><span data-lang="en" lang="en">Projection code</span><span data-lang="zh" lang="zh">投影层实现</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-  </section>
-<section id="part-3">
-    <h2><span data-lang="en" lang="en">What runs at inference</span><span data-lang="zh" lang="zh">推理时保留哪些部分</span></h2>
-    <p><span data-lang="en" lang="en">I checked the training and export pipeline on 12 training images from ten lesions. After six parameter updates, I exported the student and reloaded it for single-image inference. The exported model contains about 4.2 million parameters. It runs without the teachers, reference images or projection branches.</span><span data-lang="zh" lang="zh">我用来自 10 个病灶的 12 张训练图像检查训练与导出流程。完成 6 次参数更新后，我导出学生模型，重新加载它做单张图像推理。模型只保留 MobileNetV3-Large 和二分类头，约 420 万个参数。教师网络、参照图和投影分支都留在训练端。</span></p>
-    
-    
-    <div class="resources"><a href="https://github.com/zhx-997/DermTriage/blob/main/results/grouped_training.json"><span data-lang="en" lang="en">Training log</span><span data-lang="zh" lang="zh">训练记录</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-  </section>
-  
-</article>
-<div class="next"><a class="more" href="/research/modeling/"><span data-lang="en" lang="en">Next project · Radio source localization</span><span data-lang="zh" lang="zh">下一个项目 · 机器狗与无线电干扰源定位</span><svg class="icon right" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-    </main>
-  </div>
-  <footer><div class="wrap bottom"><span>© 2026 <span data-lang="en" lang="en">Haoxuan Zeng</span><span data-lang="zh" lang="zh">曾浩轩</span></span><a href="#top"><span data-lang="en" lang="en">Back to top</span><span data-lang="zh" lang="zh">返回顶部</span><svg class="icon up" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></div></footer>
-  <dialog id="viewer" aria-labelledby="view-caption">
-    <div class="view-top">
-      <button type="button" id="view-scale" aria-pressed="false"><span data-lang="en" lang="en">Actual size</span><span data-lang="zh" lang="zh">原始尺寸</span></button>
-      <a id="view-file" target="_blank" rel="noopener"><span data-lang="en" lang="en">Open original</span><span data-lang="zh" lang="zh">打开原图</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-      <button type="button" id="view-close" aria-label="Close / 关闭"><svg class="icon close" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
-    </div>
-    <div class="view-frame"><img alt=""></div>
-    <p id="view-caption"></p>
-  </dialog>
-</body>
+<body><a href="https://github.com/zhx-997/DermTriage">Grouped Multi-Teacher Distillation for Melanoma Classification</a></body>
 </html>
