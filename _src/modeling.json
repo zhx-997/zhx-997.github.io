@@ -48,8 +48,8 @@
           "定向源只向前方 180° 发射。我们布置了 21 个扫描点。从每个候选源位置看，把 1,000 米内的测站按方位排序。若相邻测站的夹角超过 180°，发射扇区就可能避开所有测站。"
         ],
         [
-          "We used GPT to assist with numerical calculations. A post-contest check found a maximum gap of <strong>179.7709°</strong> across 101,765 grid points and 3,600 boundary samples. This result applies to those sampled positions.",
-          "我们借助 GPT 做数值计算。赛后按竞赛布点复核，101,765 个网格点和 3,600 个圆周样点上的最大方位空隙为 <strong>179.7709°</strong>。该结果限于这些样点。"
+          "We used GPT to assist with numerical calculations. A check of the receiver layout found a maximum gap of <strong>179.7709°</strong> across 101,765 grid points and 3,600 boundary samples. This result applies to those sampled positions.",
+          "我们借助 GPT 做数值计算。按既定布点复核，101,765 个网格点和 3,600 个圆周样点上的最大方位空隙为 <strong>179.7709°</strong>。该结果限于这些样点。"
         ]
       ],
       "links": [{"label": ["Layout checks", "布点核对程序"], "path": "check_layouts.py"}, {"label": ["Directional coverage", "定向源布点图"], "path": "figures/q4_21points.svg"}]

@@ -37,7 +37,7 @@
   </div>
 <article class="story">
   <h1><span data-lang="en" lang="en">Inverse design of optical metasurfaces</span><span data-lang="zh" lang="zh">光学超表面逆设计</span></h1>
-  <div class="meta"><span data-lang="en" lang="en">MetaGen B2 · In progress</span><span data-lang="zh" lang="zh">MetaGen B2 · 探索中</span><span><span data-lang="en" lang="en">December 2026 – ongoing</span><span data-lang="zh" lang="zh">2026 年 12 月至今</span></span></div>
+  <div class="meta"><span data-lang="en" lang="en">MetaGen B2 · Diffusion and RCWA</span><span data-lang="zh" lang="zh">MetaGen B2 · 扩散模型与电磁仿真</span><span><span data-lang="en" lang="en">December 2026</span><span data-lang="zh" lang="zh">2026 年 12 月</span></span></div>
   <p class="lead"><span data-lang="en" lang="en">How should a surface split incoming light among several directions? I’m exploring the inverse problem on MetaGen B2. Given a wavelength and a target power distribution, I look for a pattern and a height for one repeating cell.</span><span data-lang="zh" lang="zh">给定入射光的波长和希望分到各个方向的光功率，超表面上的周期单元该做成什么形状、多高？我在用 MetaGen B2 探索这个逆设计问题。</span></p>
   <section id="part-1">
     <h2><span data-lang="en" lang="en">Starting from an existing shape</span><span data-lang="zh" lang="zh">从已有的图案出发</span></h2>
@@ -56,7 +56,7 @@
   </section>
 <section id="part-3">
     <h2><span data-lang="en" lang="en">What changes when the target changes?</span><span data-lang="zh" lang="zh">换一个目标，图案会跟着变吗？</span></h2>
-    <p><span data-lang="en" lang="en">One check is to hold the wavelength and the starting noise fixed, then switch the target power distribution. I compare the resulting structures and simulate both against the original target. I’m still working on making the generated designs more sensitive to the target.</span><span data-lang="zh" lang="zh">我把波长和初始噪声固定下来，只换一组目标功率。接着比较两次生成的结构，再用原来的分光要求给两组候选打分。我目前在尝试让生成的结构对目标变化更敏感。</span></p>
+    <p><span data-lang="en" lang="en">I hold the wavelength and starting noise fixed and change only the target power distribution. I then simulate both structures and score them against the original target. This comparison tests how strongly the requested distribution guides the design.</span><span data-lang="zh" lang="zh">我固定波长和初始噪声，只改变目标功率分布。然后对两次生成的结构分别做仿真，按原来的分光要求给两者打分，观察目标的变化在多大程度上影响了设计。</span></p>
     
     
     

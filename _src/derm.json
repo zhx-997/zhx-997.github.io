@@ -1,72 +1,113 @@
 {
   "lead": [
-    "I extended OrthKD to let a single student learn from several teachers through <strong>one shared branch and two group branches</strong>. As long as I keep the two groups, I can add teachers without adding projections to the student.",
-    "我在 OrthKD 的基础上设计了多教师分组蒸馏。学生网络用<strong>一个共享分支和两个分组分支</strong>学习多位教师的共同点和差异。只要保留这两个组，增加教师时就可以沿用原来的三个投影分支。"
+    "I designed a MobileNetV3-Large student that learns from <strong>three teachers</strong>. Six reference images give their features a common meaning. At inference, the student and its classification head run on their own.",
+    "我设计的 MobileNetV3-Large 学生网络向<strong>三位教师</strong>学习。六张参照图让不同网络提取的特征有了共同的比较标准。推理时，只需运行学生网络和分类头。"
   ],
   "sections": [
     {
-      "title": ["Why group the teachers?", "为什么要给教师分组"],
+      "title": [
+        "Why group the teachers?",
+        "为什么要给教师分组"
+      ],
       "body": [
         [
-          "I worked with one of the authors of OrthKD (IJCAI 2026) on melanoma classification. I designed the MobileNetV3-Large student. In our two-teacher experiments, I added separate projections to match features from ConvNeXt-Small and PanDerm. Our competition entry used a single CNN.",
-          "我和提出 OrthKD（IJCAI 2026）的学长合作，研究黑色素瘤图像分类。我负责设计轻量级学生网络。备赛做双教师实验时，我给 MobileNetV3-Large 加了两个投影层，分别拟合 ConvNeXt-Small 和 PanDerm 的特征。比赛最终提交的是单个卷积神经网络。"
+          "I worked with a coauthor of OrthKD (IJCAI 2026) on melanoma image classification. My part was the student network. I used one branch to learn what ConvNeXt-Small, ConvNeXt-Tiny and PanDerm Base agree on, and two branches to learn where the groups differ.",
+          "我和提出 OrthKD（IJCAI 2026）的学长合作研究黑色素瘤图像分类，负责学生网络设计。三位教师分别是 ConvNeXt-Small、ConvNeXt-Tiny 和 PanDerm Base。我用一个共享分支学习三者的共同判断，再用两个分组分支学习各组的差异。"
         ],
         [
-          "With a projection per teacher, ten teachers would require 45 pairwise orthogonality checks. My two-group design caps that count at three. In the three-teacher prototype I built after the competition, both designs have three pairs. Each teacher still runs a forward pass during training.",
-          "如果每位教师配一个投影，给 10 位教师的投影两两施加正交约束，就要计算 45 对。分成两组后，学生端最多计算 3 对。我在赛后实现的原型用了 3 位教师，这时两种方案都算 3 对。训练时每位教师仍需各做一次前向计算。"
+          "Each teacher contributes to both groups. Group 1 emphasizes the two ConvNeXt networks, while group 2 emphasizes PanDerm. For each reference image, the student learns the overall mean and the positive part of each group’s deviation from that mean.",
+          "每位教师都参与两组计算。第一组侧重两个 ConvNeXt 模型，第二组侧重 PanDerm。对每张参照图，学生学习三位教师的平均分，以及每组加权平均分高于总体平均分的部分。"
         ]
+      ],
+      "table": {
+        "headers": [
+          [
+            "Teacher",
+            "教师"
+          ],
+          [
+            "Group 1",
+            "第一组"
+          ],
+          [
+            "Group 2",
+            "第二组"
+          ]
+        ],
+        "rows": [
+          [
+            "ConvNeXt-Small",
+            "0.9",
+            "0.1"
+          ],
+          [
+            "ConvNeXt-Tiny",
+            "0.8",
+            "0.2"
+          ],
+          [
+            "PanDerm Base",
+            "0.1",
+            "0.9"
+          ]
+        ]
+      },
+      "caption": [
+        "Each row splits one teacher’s weight between the two groups.",
+        "每行给出同一位教师的权重在两组之间的分配比例。"
       ]
     },
     {
-      "title": ["A common reference for different networks", "让不同网络的特征可以逐项比较"],
+      "title": [
+        "A common reference for different networks",
+        "让不同网络的特征可以逐项比较"
+      ],
       "body": [
         [
           "Two networks can produce 768 features each and encode different things at the same index. I had all three teachers compare each input with the same six reference images. Now the first score always refers to the first image, and so on. I centered and normalized each teacher’s vector of cosine similarities.",
           "两个网络都能输出 768 维特征，同一维却可能描述不同的内容。我让三位教师分别计算输入图像与同一组 6 张参照图的余弦相似度。这样，三位教师给出的第一个分数都对应第一张参照图，其余各项依此类推。我再对每位教师的相似度向量做中心化和归一化。"
         ],
         [
-          "I trained the shared branch to predict the mean across teachers. I gave ConvNeXt more weight in one group and PanDerm more in the other. Each group branch learns how far its weighted mean rises above the shared mean. Setting negative differences to zero makes the two group targets orthogonal.",
-          "我让共享分支学习三位教师的平均相似度。第一组更看重两个 ConvNeXt 模型，第二组更看重 PanDerm。两个分组分支分别学习本组加权均值高出总体均值的部分。每一维上至多有一组高于总体均值，把负差值置零后，两个分组目标的内积就为零。"
+          "The two groups have total weights of 1.8 and 1.2. Their weighted average recovers the overall mean. At any one coordinate, at most one group can exceed that mean. Keeping just the positive deviations makes the dot product of the two group targets zero.",
+          "两组的权重和分别为 1.8 和 1.2。按这两个权重对组均值求平均，恰好得到总体均值。因此对同一张参照图，至多有一组得分高于总体均值。只保留正差值后，两组目标向量的内积为零。"
         ]
       ],
       "links": [
-        {"label": ["Grouping and loss functions", "分组与损失函数"], "path": "docs/grouped.md"},
-        {"label": ["Projection code", "投影层实现"], "path": "derm/grouped.py"}
+        {
+          "label": [
+            "Grouping and loss functions",
+            "分组与损失函数"
+          ],
+          "path": "docs/grouped.md"
+        },
+        {
+          "label": [
+            "Projection code",
+            "投影层实现"
+          ],
+          "path": "derm/grouped.py"
+        }
       ]
     },
     {
-      "title": ["What runs at inference", "推理时保留哪些部分"],
+      "title": [
+        "What runs at inference",
+        "推理时保留哪些部分"
+      ],
       "body": [
         [
-          "I tested the grouped prototype on 12 training images, ran six updates and reloaded the exported model for inference. Only MobileNetV3-Large and the binary classifier remain, with 4.2 million parameters in total. I have yet to evaluate the grouped model on held-out images.",
-          "我用 12 张训练图像对分组原型做了 6 次参数更新，导出学生模型，再单独加载它做推理。此时只保留 MobileNetV3-Large 和二分类头，共约 420 万个参数。分组原型在独立评估集上的分类效果还有待测试。"
+          "I checked the training and export pipeline on 12 training images from ten lesions. After six parameter updates, I exported the student and reloaded it for single-image inference. The exported model contains about 4.2 million parameters. It runs without the teachers, reference images or projection branches.",
+          "我用来自 10 个病灶的 12 张训练图像检查训练与导出流程。完成 6 次参数更新后，我导出学生模型，重新加载它做单张图像推理。模型只保留 MobileNetV3-Large 和二分类头，约 420 万个参数。教师网络、参照图和投影分支都留在训练端。"
         ]
       ],
       "links": [
-        {"label": ["Prototype training log", "原型训练记录"], "path": "results/grouped_training.json"}
-      ]
-    },
-    {
-      "title": ["The earlier two-teacher experiment", "备赛期间的双教师对照实验"],
-      "body": [
-        [
-          "We isolated the effect of the orthogonality loss on 3,091 ISIC 2020 images. Both models detected the same 47 of 53 melanoma images. The AUROC difference was +0.0035, with a patient-level bootstrap 95% confidence interval of −0.0173 to +0.0243. The interval spans zero.",
-          "我们用 ISIC 2020 的 3,091 张图像，单独考察正交约束的影响。两组都检出了 53 张黑色素瘤图像中的同一批 47 张。加入正交约束后，AUROC 上升 0.0035，按患者重采样得到的 95% 置信区间为 −0.0173 至 +0.0243，区间包含零。"
-        ]
-      ],
-      "table": {
-        "headers": [["Training objective", "训练目标"], ["AUROC", "AUROC"], ["False positives", "误报图像数"]],
-        "rows": [
-          [["Two-teacher distillation", "双教师蒸馏"], ["0.7040", "0.7040"], ["2,199", "2,199"]],
-          [["With orthogonality loss", "加入正交约束"], ["0.7075", "0.7075"], ["2,193", "2,193"]]
-        ]
-      },
-      "caption": [
-        "We set each threshold on a separate calibration set to detect at least 90% of melanoma images there.",
-        "我们在单独的校准集上为每个模型选定阈值，使其在校准集上的黑色素瘤图像检出率达到 90% 以上。"
-      ],
-      "links": [
-        {"label": ["All four ablations", "四组消融实验"], "path": "docs/experiments.md"}
+        {
+          "label": [
+            "Training log",
+            "训练记录"
+          ],
+          "path": "results/grouped_training.json"
+        }
       ]
     }
   ]

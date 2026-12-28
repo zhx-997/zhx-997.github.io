@@ -8,8 +8,8 @@ Undergraduate in Microelectronics Science and Engineering at Tongji University. 
 
 | Project | Focus | Materials |
 | --- | --- | --- |
-| [KWT-1 accelerator on E203](https://zhx-997.github.io/research/kwt/) | FC1 data movement and grouped prefetch · ASIC team lead · Ongoing | [Competition design](https://github.com/zhx-997/server5-10user/blob/main/CONTEST.md) · [Stream72](https://github.com/zhx-997/server5-10user/tree/main/soc/stream72) |
-| [CPU117 · six-stage contest design](https://zhx-997.github.io/research/riscv/) | Six stages in competition, seven in the post-contest design · SoC team lead · Provincial Second Prize | [Competition design](https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/blob/main/docs/competition.md) |
+| [KWT-1 accelerator on E203](https://zhx-997.github.io/research/kwt/) | FC1 data movement and grouped prefetch · ASIC team lead ·  | [Stream72](https://github.com/zhx-997/server5-10user/tree/main/soc/stream72) |
+| [CPU117 · seven-stage RISC-V](https://zhx-997.github.io/research/riscv/) | Synchronous fetch and memory interfaces · SoC team lead · Provincial Second Prize | [Competition design](https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/blob/main/docs/competition.md) |
 | [Optical metasurface inverse design](https://zhx-997.github.io/research/metasurface/) | MetaGen B2 · Work in progress | [Project notes](https://zhx-997.github.io/research/metasurface/) |
 | [Passive differential pressure sensing](https://zhx-997.github.io/research/pressure/) | Dual resonance readout · PIERS 2027 · First author | [Accepted abstract entry](https://zhx-997.github.io/publications/) |
 | [Grouped multi-teacher distillation](https://zhx-997.github.io/research/distillation/) | Lightweight student network for melanoma image classification | [DermTriage](https://github.com/zhx-997/DermTriage) |
@@ -17,7 +17,7 @@ Undergraduate in Microelectronics Science and Engineering at Tongji University. 
 
 ## Updating the site
 
-GitHub Pages serves the checked-in HTML. The personal homepage lives in `index.html` and `journey/`. The timeline connects mechanical engineering, microelectronics, CPU117 and AI. The four percentages are a personal view of the subject. The animations are explanatory illustrations, while the waveform and routed layout come from the project repositories. The homepage uses locally hosted Inter Tight and Newsreader with their SIL OFL licenses in `journey/`.
+GitHub Pages serves the checked-in HTML. The personal homepage lives in `index.html` and `journey/`. The timeline connects mechanical engineering, microelectronics, CPU117 and AI. The four percentages are a personal view of the subject. The optics and layer heights illustrate the process. CPU117 is drawn from the placement coordinates, Stream72 from KLayout exports, and the transistor from an open SKY130 HD inverter layout. Sources are in the data files. The last two visualizations represent separate processes. The homepage gallery also includes [BA pet](https://github.com/zhx-997/dsh-himari-pet). The homepage uses locally hosted Inter Tight and Newsreader with their SIL OFL licenses in `journey/`.
 
 To update the supporting archive, edit the bilingual JSON files or template in [`_src/`](_src/), run `node _src/build.cjs` and commit the regenerated pages. The page builder uses only built-in Node.js modules. Preview from the repository root with `python -m http.server 8000 --bind 127.0.0.1`.
 

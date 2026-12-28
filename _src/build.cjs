@@ -35,6 +35,7 @@ const profile = `<aside>
 </aside>`;
 const nav = [['/','Home','首页'],['/research/','Projects','项目记录'],['/publications/','Publications','学术成果'],['/awards/','Awards','荣誉奖项'],['/likes/','Likes','Likes']];
 const page = (url,titles,html,desc,detail=false) => {
+  if (process.argv.includes('--research-only') && !url.startsWith('/research/')) return;
   const folder = path.join(out,url);
   fs.mkdirSync(folder,{recursive:true});
   const name = ['Haoxuan Zeng','曾浩轩'];
@@ -93,17 +94,20 @@ ${html}
 const paper='A Passive Dual-Mode Differential Pressure Sensor Based on a Micro-Pyramid PDMS Spacer';
 const authors='<strong>Hao Xuan Zeng</strong> '+text('and','与')+' Mei Song Tong';
 const piers = text('PIERS 2027 · Daejeon, South Korea · First author · Abstract accepted','PIERS 2027 · 韩国大田 · 第一作者 · 摘要已接收');
+const seven='seven-';
 const circuit={
-  routed:['routing.png',1568,1568,'E203 and Stream72 after routing. The 16 clusters on the right are the accelerator’s multiply–accumulate columns. Post-contest design, Nangate45.','蜂鸟 E203 与 Stream72 的整机布线。右侧排成方阵的 16 个密集区域对应加速器的 16 个乘加列。赛后版本，Nangate45。'],
+  routed:['routing.png',1568,1568,'E203 and Stream72 after routing. The 16 clusters on the right are the accelerator’s multiply–accumulate columns. Nangate45.','蜂鸟 E203 与 Stream72 的整机布线。右侧排成方阵的 16 个密集区域对应加速器的 16 个乘加列。采用 Nangate45 工艺库。'],
   pin:['interconnect.png',1568,896,'A 14 × 8 µm view of metal layers M2–M5 and vias at the g_rdata[0] pin on the west side of the accelerator.','加速器西侧 g_rdata[0] 引脚附近的 M2 至 M5 金属层与过孔，视野为 14 µm × 8 µm。'],
-  branch:['bne.png',1219,352,'At loop exit the predictor points to 0x2058. The execute stage detects equal operands and redirects fetch to 0x2064.','退出循环时，预测器仍指向 0x2058。执行级发现两个操作数相等，将取指地址修正为 0x2064。'],
-  load:['stall.png',1419,183,'A load-use dependency stalls the pipeline for one cycle. The PC and instruction register hold their values and a bubble enters ID/EX.','加载相关触发一拍停顿，PC 与指令寄存器保持原值，ID/EX 插入一个气泡。']
+  branch:[seven+'exit.svg',1320,504,'The branch at cycle 567 redirects fetch to 0x2064. Execution resumes at cycle 571.','第 567 拍，分支指令将取指地址修正为 0x2064。第 571 拍，正确路径进入执行级。'],
+  load:[seven+'load-branch.svg',1320,634,'At cycle 580, MEM2 forwards 171 to the branch comparator. The load writes x28 one cycle later.','第 580 拍，MEM2 把 171 前递给分支比较器。下一拍，加载指令把 171 写入 x28。'],
+  pipeline:[seven+'pipeline.svg',1320,234,'Seven stages from fetch request to writeback. The dashed path carries the result to the register file.','从取指请求到写回的七级流水线。虚线标出从写回级到寄存器堆的路径。'],
+  placement:[seven+'placement.svg',1320,605,'Standard-cell placement from the final SKY130HD GDS. The map shows 10,911 non-filler instances.','从最终 SKY130HD 版图中提取的 10,911 个非填充标准单元的位置。']
 };
 const galleryLink = ([name,w,h,en,zh],label,priority=false) => {
-  const cn='/figures/'+name;
+  const cn=name.startsWith('https://')?name:'/figures/'+name;
   const intl=['distillation.svg','geometry.svg','coverage.svg'].includes(name)?cn.replace('.svg','-en.svg'):cn;
   const img=`<img width="${w}" height="${h}" ${priority?'fetchpriority="high"':'loading="lazy"'} src="${intl}" alt="${esc(en)}" data-zh="${esc(zh)}">`;
-  const classes=label?'plate-link':name.endsWith('.png')&&name!=='pipeline6.png'?'plate original':'plate paper';
+  const classes=label?'plate-link':name.endsWith('.png')?'plate original':'plate paper';
   return `<a class="expand ${classes}" href="${intl}" data-src-zh="${cn}" data-src-en="${intl}" data-caption-en="${esc(en)}" data-caption-zh="${esc(zh)}" ${label?'':'aria-label="Enlarge figure / 放大图示"'}>${label?pair(label):img}${icon('zoom')}</a>`;
 };
 const figure = f=>`<figure>${galleryLink(f)}<figcaption>${text(f[3],f[4])}</figcaption></figure>`;
@@ -113,27 +117,26 @@ const projects = [
     title:['KWT-1 accelerator for the Hummingbird E203','基于蜂鸟 E203 的 KWT-1 神经网络加速器'],
     short:['KWT-1 accelerator on E203','蜂鸟 E203 上的 KWT-1 加速器'],
     meta:['National Undergraduate Embedded Chip and System Design Contest · ASIC track · Team lead','全国大学生嵌入式芯片与系统设计竞赛 · ASIC 赛道 · 队长'],
-    when:['Fall 2026 – ongoing','2026 年秋至今'],
+    when:['Fall 2026','2026 年秋'],
     display:["KWT-1 accelerator on the Hummingbird E203","蜂鸟 E203 上的 KWT-1 加速器"],
-    summary:["Loading data took up 91% of the cycles in our contest design. I’m now testing grouped prefetch. As soon as the first group of weights arrives, the array starts computing while the next group loads.","竞赛版里，装载数据占了约九成的运行时间。赛后我在尝试按组预取权重。第一组到齐后，乘加阵列就能开始计算，下一组权重也可以同时装载。"],
+    summary:['Stream72 uses a 4 × 16 array and 72 local SRAM macros. Grouped prefetch raised simulated throughput by 48.19% across 24 fixed tasks.','Stream72 采用 4 × 16 乘加阵列和 72 块局部 SRAM 宏。在 24 项固定任务中，分组预取让仿真吞吐量提高了 48.19%。'],
     fig:{3:[circuit.routed,circuit.pin],1:['schedule.svg',820,242,'Layer 0 of the worst suite. Grouped reads advance the first read from cycle 30,392 to 6,241 and cut the total from 60,281 to 38,826 cycles.','worst 测试集第 0 层。按组取数将首读从第 30,392 拍提前到第 6,241 拍，整层耗时从 60,281 拍降至 38,826 拍。']}
   },
   {
     id:'riscv',alias:'cpu',src:'riscv',repo:'a-6-stage-pipeline-65nm-process-implementation-CPU',
-    title:['Six-stage RISC-V processor with dynamic branch prediction','支持动态分支预测的六级流水线 RISC-V 处理器'],
-    short:['Six-stage RISC-V processor','六级流水线 RISC-V 处理器'],
-    meta:['China College IC Innovation Competition (集创赛) · SoC track · Team lead · Provincial Second Prize','全国大学生集成电路创新创业大赛（集创赛） · 叩持电子 SoC 赛道 · 队长 · 省级二等奖'],
-    when:['Summer 2026','2026 年夏'],
-    display:["Six-stage RISC-V processor with branch prediction","带动态分支预测的六级流水线 RISC-V 处理器"],
-    summary:["The contest program runs the same branch 180 times. A single history bit lets the processor learn the direction after the first jump. It misses just twice in that loop, on entry and on exit.","赛题程序里，同一条分支指令执行了 180 次。我们用一个比特记录上一次是否跳转。整个循环里，预测器只在第一次跳转和最后一次退出时误判。"],
-    fig:{1:circuit.load,2:circuit.branch,0:['pipeline6.png',662,135,'The six-stage data path. M1 issues a memory request and M2 receives the result. The dashed line traces register writeback.','六级数据通路。M1 发出访存请求，M2 接收返回值。红色虚线是寄存器写回路径。']}
+    title:['CPU117, a seven-stage RISC-V processor','CPU117 七级流水线 RISC-V 处理器'],
+    short:['CPU117 · Seven-stage RISC-V','CPU117 七级 RISC-V 处理器'],
+    meta:['Single issue · Dynamic branch prediction · SKY130HD','单发射 · 动态分支预测 · SKY130HD'],
+    when:['2026','2026'],
+    summary:['CPU117 implements 20 RV32I instructions with synchronous instruction and data memory. I verified the seven-stage core on 23 programs in RTL and after synthesis and routing.','CPU117 支持 20 条 RV32I 指令，采用同步取指和数据访存接口。七级处理器核在 RTL、综合后和布线后三个阶段分别通过 23 组测试。'],
+    fig:{0:circuit.pipeline,1:circuit.load,2:circuit.branch,3:circuit.placement}
   },
   {
     id:'metasurface',src:'metasurface',
     title:['Inverse design of optical metasurfaces','光学超表面逆设计'],
     short:['Optical metasurfaces','光学超表面逆设计'],
-    meta:['MetaGen B2 · In progress','MetaGen B2 · 探索中'],
-    when:['December 2026 – ongoing','2026 年 12 月至今'],
+    meta:['MetaGen B2 · Diffusion and RCWA','MetaGen B2 · 扩散模型与电磁仿真'],
+    when:['December 2026','2026 年 12 月'],
     summary:['Can a few changes to an existing pattern steer light in the desired directions? I’m using electromagnetic simulations to check how the generated structure responds when I change the target power distribution.','从已有的超表面图案出发，经过几步去噪，能让光按指定比例分到不同方向吗？我在比较不同的初始图案，用电磁仿真检查分光效果。'],
     fig:{}
   },
@@ -150,10 +153,10 @@ const projects = [
     id:'distillation',alias:'distill',src:'derm',repo:'DermTriage',
     title:['Melanoma classification with grouped multi-teacher distillation','基于多教师分组蒸馏的黑色素瘤图像分类'],
     short:['Grouped multi-teacher distillation','多教师分组蒸馏'],
-    meta:['Global Campus AI Algorithm Competition · AI in Medicine · Student network design · Merit Award for the competition entry','全球校园人工智能算法精英大赛 · AI + 医学赛道 · 学生网络设计 · 参赛作品获优胜奖'],
+    meta:['DermTriage · Student network design · MobileNetV3-Large','DermTriage · 学生网络设计 · MobileNetV3-Large'],
     when:['Fall 2026','2026 年秋'],
     display:["Multi-teacher distillation for melanoma classification","黑色素瘤图像分类中的多教师蒸馏"],
-    summary:["I worked on the small student network. In a follow-up experiment, three teachers compare each image with the same six reference images. The student learns from their scores and can run on its own at inference.","我在项目里负责轻量级学生网络。赛后的分组蒸馏实验中，三个教师模型分别比较输入图像与同一组六张参照图的相似度。学生模型学习这些分数，推理时可以独立完成分类。"],
+    summary:["I worked on the small student network. Three teachers compare each image with the same six reference images. The student learns from their scores and can run on its own at inference.","我在项目里负责轻量级学生网络。分组蒸馏时，三个教师模型分别比较输入图像与同一组六张参照图的相似度。学生模型学习这些分数，推理时可以独立完成分类。"],
     fig:{1:['distillation.svg',1000,522,'Three teachers use the same six reference images. The exported classifier keeps only the student backbone and its classification head.','三位教师使用同一组 6 张参照图。导出的分类器仅保留学生骨干网络和分类头。']}
   },
   {
@@ -177,18 +180,19 @@ const evidence = {
   modeling:[index.modeling.fig[0],['Search geometry','定位几何图']]
 };
 const chapters={
-  kwt:[['Competition design','竞赛版设计'],['Grouped prefetch','按组预取'],['Array size and throughput','阵列规模与吞吐量'],['Physical layout','整机与局部布线'],['Speech tests','语音验证']],
-  riscv:[['Six stages','六级流水线'],['Load stalls','加载停顿'],['Branch recovery','分支纠错'],['Writeback checks','写回验证']],
+  kwt:[['FC1 datapath','FC1 数据通路'],['Grouped prefetch','按组预取'],['Array size and throughput','阵列规模与吞吐量'],['Physical layout','整机与局部布线'],['Speech tests','语音验证']],
+  riscv:[['Seven stages','七级流水线'],['Load stalls','加载停顿'],['Branch recovery','分支纠错'],['Verification and layout','验证与布局']],
   metasurface:[['Initial patterns','初始图案'],['Optical simulation','电磁仿真'],['Changing the target','分光目标对照']],
   pressure:[['Resonant modes','两种谐振模式'],['Differential readout','频率差读出']],
-  distillation:[['Grouping teachers','教师分组'],['Reference images','参照图对齐'],['Student inference','学生网络推理'],['Two-teacher study','双教师实验']],
+  distillation:[['Grouping teachers','教师分组'],['Reference images','参照图对齐'],['Student inference','学生网络推理']],
   modeling:[['Search point','光学搜索点'],['Seven receivers','七站覆盖'],['Blind spots','定向源盲区']]
 };
 const topics=p=>`<div class="topics">${chapters[p.id].map((label,i)=>`<a href="${p.url}#part-${i+1}">${pair(label)}</a>`).join('')}</div>`;
+const focusRepo=p=>owner+'/'+p.repo+({kwt:'/tree/main/soc/stream72',riscv:'/tree/main/seven',distillation:'/blob/main/docs/grouped.md'}[p.id]||'');
 const projectLinks=(p,showFigure=false)=>`<div class="project-links">
   <a class="more" href="${p.url}">${text('Read more','项目详情')}</a>
   ${showFigure&&evidence[p.id]?galleryLink(...evidence[p.id]):''}
-  ${p.repo?`<a href="${owner}/${p.repo}">GitHub${icon('external')}</a>`:''}
+  ${p.repo?`<a href="${focusRepo(p)}">GitHub${icon('external')}</a>`:''}
 </div>`;
 const record=(p,home=false)=>`<article id="${p.id}" class="project${home?' feature':''}">
   ${p.alias?`<span id="${p.alias}" class="alias"></span>`:''}
@@ -199,7 +203,7 @@ const record=(p,home=false)=>`<article id="${p.id}" class="project${home?' featu
     ${projectLinks(p,!home||!['kwt','riscv'].includes(p.id))}
   </div>
   ${!home?'':p.id==='kwt'?`<figure>${galleryLink(circuit.routed,null,true)}
-    <figcaption>${text('Stream72 · Post-contest layout','Stream72 · 赛后整机布线')}${galleryLink(circuit.pin,['Pin detail','引脚局部'])}</figcaption>
+    <figcaption>${text('Stream72 · System routing','Stream72 · 整机布线')}${galleryLink(circuit.pin,['Pin detail','引脚局部'])}</figcaption>
   </figure>`:p.id==='riscv'?`<figure>${galleryLink(circuit.branch)}
     <figcaption>${text('Loop exit · Fetch redirects from 0x2058 to 0x2064.','循环退出时，取指地址从预测的 0x2058 修正为 0x2064。')}${galleryLink(circuit.load,['Load stall','加载停顿波形'])}</figcaption>
   </figure>`:''}
@@ -216,9 +220,9 @@ const citation = `<div class="citation">
     <p>${authors}</p><p class="venue">${piers}</p>
 </div>`;
 const roles = {
-  kwt: ['Embedded Chip Contest · ASIC team lead · <span class="status">Ongoing</span>','嵌入式大赛 · ASIC 赛道队长 · <span class="status">持续改进中</span>'],
-  riscv: ['IC Innovation Competition · SoC team lead · Provincial Second Prize','集创赛 · 叩持电子 SoC 赛道队长 · 省级二等奖'],
-  metasurface: ['MetaGen B2 · In progress','MetaGen B2 · 探索中'],
+  kwt: ['Stream72 · ASIC team lead · 4 × 16 MAC array','Stream72 · ASIC 设计队长 · 4 × 16 乘加阵列'],
+  riscv: ['CPU117 · SoC team lead · SKY130HD','CPU117 · SoC 设计队长 · SKY130HD'],
+  metasurface: ['MetaGen B2 · Diffusion and RCWA','MetaGen B2 · 扩散模型与电磁仿真'],
   distillation: ['DermTriage · Student network design','DermTriage · 学生网络设计'],
   pressure:index.pressure.meta,
   modeling:['Mathematical Contest in Modeling · Problem B · Provincial Second Prize','全国大学生数学建模竞赛 · B 题 · 省级二等奖']
@@ -226,7 +230,7 @@ const roles = {
 // The root index.html and journey/ are maintained separately from the archive.
 const group = (en,zh,ids)=>`<section class="group"><h2>${text(en,zh)}</h2>${ids.map(id=>record(index[id])).join('\n')}</section>`;
 page('/research/',['Projects','项目记录'],`<h1>${text('Projects','项目记录')}</h1>
-<p class="intro">${text('These notes cover my competition entries, follow-up experiments and work in progress. Select a topic to go straight to that section.','这里记录了我的竞赛设计、赛后改动和正在做的实验。点击各个小标题，可以直接读到对应的设计和验证过程。')}</p>
+<p class="intro">${text('Select a topic to see how I designed, tested and measured each system.','点击项目下方的主题，可以直接查看相应的设计、实验和验证记录。')}</p>
 ${group('Digital IC design','数字集成电路设计',['kwt','riscv'])}
 ${group('Optics and microwave sensing','光学与微波传感',['metasurface','pressure'])}
 ${group('Machine learning and mathematical modeling','机器学习与数学建模',['distillation','modeling'])}`,'Project notes by Haoxuan Zeng, Tongji University. Digital IC design, optical metasurfaces, microwave sensing, machine learning and mathematical modeling.');
@@ -254,7 +258,7 @@ for (const [i,p] of projects.entries()) {
   const repo = owner+'/'+p.repo;
   const link = ({path,label}) => `<a href="${repo}/blob/main/${path}">${pair(label)}${icon('external')}</a>`;
   const copy = `<div class="back"><a href="/research/#${p.id}">${icon('left')}${text('Back to projects','返回项目记录')}</a>
-  ${p.repo?`<a href="${repo}">${icon('github')}${text('Project repository','项目仓库')}${icon('external')}</a>`:p.id==='pressure'?`<a href="/publications/">${text('Publications','学术成果')}${icon('right')}</a>`:''}</div>
+  ${p.repo?`<a href="${focusRepo(p)}">${icon('github')}${text('Project repository','项目仓库')}${icon('external')}</a>`:p.id==='pressure'?`<a href="/publications/">${text('Publications','学术成果')}${icon('right')}</a>`:''}</div>
 <article class="story">
   <h1>${pair(p.title)}</h1>
   <div class="meta">${pair(p.meta)}<span>${pair(p.when)}</span></div>

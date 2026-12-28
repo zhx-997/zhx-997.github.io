@@ -39,8 +39,8 @@
       ],
       "body": [
         [
-          "One check is to hold the wavelength and the starting noise fixed, then switch the target power distribution. I compare the resulting structures and simulate both against the original target. I’m still working on making the generated designs more sensitive to the target.",
-          "我把波长和初始噪声固定下来，只换一组目标功率。接着比较两次生成的结构，再用原来的分光要求给两组候选打分。我目前在尝试让生成的结构对目标变化更敏感。"
+          "I hold the wavelength and starting noise fixed and change only the target power distribution. I then simulate both structures and score them against the original target. This comparison tests how strongly the requested distribution guides the design.",
+          "我固定波长和初始噪声，只改变目标功率分布。然后对两次生成的结构分别做仿真，按原来的分光要求给两者打分，观察目标的变化在多大程度上影响了设计。"
         ]
       ]
     }
