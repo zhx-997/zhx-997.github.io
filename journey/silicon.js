@@ -1,5 +1,5 @@
 /* Geometry is drawn from CPU117 placement, Stream72 route exports and
-   SKY130 HD GDS. The optics, out-of-plane dimensions and lighting are illustrative. */
+   SKY130 HD GDS. The out-of-plane dimensions and lighting are illustrative. */
 (()=>{
 'use strict';
 const pi=Math.PI,T=pi*2,cl=x=>Math.min(1,Math.max(0,x)),mix=(a,b,v)=>a+(b-a)*v,
@@ -11,7 +11,7 @@ oval=(g,x,y,w,h,c)=>{g.beginPath();g.ellipse(x,y,w,h,0,0,T);g.fillStyle=c;g.fill
 poly=(g,P,c,s,l=1)=>{g.beginPath();for(let p of P)g.lineTo(...p);g.closePath();g.fillStyle=c;g.fill();if(s){g.strokeStyle=s;g.lineWidth=l;g.stroke()}},
 steel=['#273548','#c1ced0','#53546a','#e6ddbf','#374050'],
 spectrum=['#edcab7','#ffc4b3','#fce29d','#baf1dc','#acd9f2','#ceb6ea','#ffb0be','#f7e6ad','#ccedbd','#91d4df','#c298ba','#f9b8a6'];
-let cell,wafer,route,die,system,blend;
+let cell,route,die,system,blend;
 const raw=new Image();raw.decoding='async';
 const glass=(g,x,y,w,h,t,amount)=>{
  g.save();g.globalCompositeOperation='screen';g.globalAlpha*=amount;
@@ -34,33 +34,7 @@ function placement(){
  }
  return g.canvas
 }
-// Pre-bake the repeating die and specular colour into a single wafer texture.
-// Both the central tile and the following macro shot use the same CPU117 coordinates.
-const arraySide=17, step=112;
 function prepareCell(){if(!cell)cell=placement()}
-function prepareWafer(){
- if(wafer)return;
- prepareCell();
- const n=step*arraySide,g=tex(n),r=n/2,tile=tex(step);
- rect(tile,0,0,step,step,'#373237');
- tile.drawImage(cell,2,2,step-4,step-4);
- rect(tile,0,0,step,1,'#ffedd0');rect(tile,0,0,1,step,'#f6e9c9');
- rect(tile,3,2,step-4,1,'#d7b289aa');rect(tile,2,1,1,step-5,'#9cbee7ce');
- g.save();oval(g,r,r,r,r,'#1b1d30');g.clip();
- for(let x=0;x<arraySide;x++)for(let y=0;y<arraySide;y++){
-   if(Math.hypot(x-8,y-8)>9.18)continue;
-   let xx=x*step,yy=y*step;g.drawImage(tile.canvas,xx,yy);
-   rect(g,xx+2,yy+3,step-4,step-5,'rgba(4,16,39,'+(.05+.14*(.5+.5*Math.sin(x*422+y*317)))+')')
- }
- g.globalCompositeOperation='overlay';
- rect(g,0,0,n,n,grad(g,n*.05,0,n*.92,n*.64,['#f0d7d9','#99c8ef','#c2b3f4','#f1ad79','#e2c9b0','#a4d1c4','#85b8ea','#c490cd','#fcba8a','#96afcc']));
- g.globalCompositeOperation='screen';g.globalAlpha=.73;
- rect(g,0,0,n,n,grad(g,0,0,n,n*.28,['#171019','#443191','#ac6f41','#eec380','#88b5c6','#34317c','#794c85','#413246','#162649']));
- g.globalCompositeOperation='multiply';g.globalAlpha=.8;
- rect(g,0,0,n,n,grad(g,0,n,n,0,['#583a5e','#f8d9bb','#f8f8ff','#bca99b','#a4b0ce','#38334d']));
- g.restore();g.lineWidth=7;g.strokeStyle='#d3c299';g.beginPath();g.arc(r,r,r-4,0,T);g.stroke();
- wafer=g.canvas;
-}
 function coat(asset,n,strength){
  const g=tex(n);g.drawImage(asset,0,0,n,n);
  glass(g,0,0,n,n,2.49,strength);
@@ -72,14 +46,6 @@ function prepareDies(){
  prepareCell();
  if(!die)die=coat(cell,window.innerWidth<700?1344:1792,.21);
  if(route&&!system)system=coat(route,route.naturalWidth,.17);
-}
-function siliconDisk(g,x,y,r,k,a,op){
- prepareWafer();
- g.save();g.translate(x,y);g.scale(1,k);g.globalAlpha*=op;
- const z=Math.max(.45,4/k);
- oval(g,0,z,r,r,grad(g,-r,0,r,0,steel));
- oval(g,0,z*.48,r,r,'#252037');
- g.rotate(a);g.drawImage(wafer,-r,-r,r*2,r*2);g.restore()
 }
 function drawDie(g,img,cx,cy,s,k,a,loose){
  const d=s*.5,depth=s*.032*loose;
@@ -101,23 +67,8 @@ function drawDie(g,img,cx,cy,s,k,a,loose){
  g.restore()
 }
 const edge=['#434049','#cec6ac','#615745','#fef9dc','#d9bc93','#6f5d46','#1b202f'];
-function projectImages(){
- prepareCell();
- for(let k of ['cpu','kwt']){
- const c=document.getElementById(k+'Image');if(!c)continue;
- const src=k==='cpu'?cell:route;if(!src)continue;
- c.width=1240;c.height=930;
- const g=c.getContext('2d');rect(g,0,0,c.width,c.height,grad(g,0,0,0,930,['#0b0c10','#12161f','#090a0e']));
- // Orthographic placement on an inclined plane. Original cell positions and routing window.
- g.translate(620,461);g.scale(1,.756);
- g.shadowColor='#020507';g.shadowBlur=37;
- const side=972;
- rect(g,-486,-486,972,972,'#090b13');g.shadowColor='transparent';
- g.drawImage(src,-486,-486,side,side)
- }
-}
 raw.onload=()=>{
- route=raw;projectImages();window.redrawScene?.();
+ route=raw;window.redrawScene?.();
  if(die&&!system)(window.requestIdleCallback||window.requestAnimationFrame).call(window,prepareDies)
 };
 raw.src='figures/routing.png';
@@ -265,49 +216,50 @@ function compose(g,alpha,paint){
  g.save();g.resetTransform();g.globalAlpha*=alpha;g.drawImage(blend.canvas,0,0);g.restore();
  return scale;
 }
-function scene(g,w,h,p,seconds){
+// A separate optical experiment, based on the publicly displayed unit-cell outline.
+function optics(g,w,h,p){
+ const k=ease(8.12,9.32,p),angle=mix(.48,.21,k);
+ const x=w*(.5+.08*k),y=h*(.50-.065*k),d=Math.min(w,h)*mix(1.42,.151,k);
+ rect(g,0,0,w,h,grad(g,0,0,w,h,['#122539','#0a1624','#0d2835']));
+ const progress=ease(8.6,9.42,p),light=ease(8.87,9.35,p);
+ g.save();g.translate(x,y);g.scale(1,mix(.8,.42,k));g.rotate(angle);
+ for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){
+  const fade=(!i&&!j)?1:ease(8.31,8.84,p);
+  if(!fade)continue;
+  g.save();g.globalAlpha=fade;g.translate(i*d,j*d);
+  rect(g,-d/2,-d/2,d,d,'#193849');
+  window.opticsUnit(g,d,(!i&&!j)?'#d2f8ee':'#6ac1bd');
+  g.lineWidth=1;g.strokeStyle='#558499';g.strokeRect(-d/2,-d/2,d,d);g.restore()
+ }
+ g.restore();
+ const length=Math.min(w,h)*.52;
+ function wave(x0,y0,x1,y1,frac,color){
+  if(frac<=0)return;
+  g.save();const a=Math.atan2(y1-y0,x1-x0),l=Math.hypot(x1-x0,y1-y0)*frac,b=d*.43;
+  g.translate(x0,y0);g.rotate(a);g.globalCompositeOperation='screen';
+  rect(g,0,-b,l,b*2,grad(g,0,-b,0,b,[color+'00',color+'aa',color+'00']));
+  rect(g,0,-.85,l,1.7,color);
+  for(let u=((p*9)%1)*d*.32;u<l;u+=d*.32)rect(g,u,-b*.68,1.4,b*1.36,color+'b5');
+  g.restore()
+ }
+ wave(x,-8,x,y,progress,'#91d8ff');
+ for(let i=-1;i<=1;i++)wave(x,y,x+length*.83*i,y+length,light,i?'#ffb574':'#8af5e4')
+}
+function scene(g,w,h,p,english){
  const portrait=w/h<.95;
- const goal=Math.min(w*(portrait?1.1:.71),h*1.04);
- const gearRadius=Math.min(w*(portrait?.476:.4),h*.52);
- const engage=ease(.055,.84,p),arrival=ease(.4,.93,p),withdraw=ease(1.23,1.94,p);
- const stepAcross=ease(.73,1.41,p),level=ease(1.4,2.18,p);
- const punch=ease(2.06,3.23,p),macro=ease(3.0,4.05,p);
- const pan=ease(4.04,5.03,p),dive=ease(5.05,6.04,p);
+ if(p<3)window.drawOpening(g,w,h,Math.min(p,2.89),english);
+ if(p<=2.60)return null;
+ if(p>=8.87){optics(g,w,h,p);return null}
+ const goal=Math.min(w*(portrait?.89:.71),h*.95);
+ const macro=ease(3.07,4.05,p),pan=ease(4.04,5.03,p),dive=ease(5.05,6.04,p);
  const wires=ease(5.55,6.02,p),gate=ease(6.42,6.97,p);
- const scan=Math.min(w/(portrait?970:1400),h/(portrait?974:980));
- const columnX=w*(portrait?.5:.588),columnY=h*(portrait?.592:.72);
- const tracking=ease(.83,.99,p)*(1-ease(1.15,1.36,p));
- const offset=mix(104,-104,stepAcross)+tracking*26*Math.sin(seconds*1.65);
- const stageX=columnX+scan*offset;
- const scaleK=mix(mix(.765,.337,arrival),.752,level)+.049*punch-.09*macro;
- const angle=.19*level+.052*punch-.12*macro;
- // The hub and the wafer have the same projected centre and rim at the match cut.
- const startX=mix(w*(portrait?.63:.66),stageX,engage);
- const startY=mix(h*(portrait?.529:.55),columnY,engage);
- const radius=mix(mix(gearRadius*.505,scan*419,engage),Math.min(h*.586,w*(portrait?.64:.46)),level);
- const dx=mix(startX,.5*w,level),dy=mix(startY,h*(portrait?.44:.475),level);
+ const angle=.22-.12*macro,scaleK=.76-.09*macro;
+ const dieX=mix(.60,.53,macro)*w,dieY=h*(portrait?.395:.45);
+ const side=goal*mix(.64,1,ease(2.6,3.12,p));
+ const reveal=ease(2.60,3,p);
+ rect(g,0,0,w,h,'rgba(16,27,40,'+reveal+')');
  let bar=null;
- if(p<.79){
-  compose(g,1-ease(.34,.79,p),z=>{
-    z.save();z.translate(startX,startY);z.scale(radius/.505,radius*scaleK/.505);
-    window.drawMechanism(z,.086*seconds+.77*p);z.restore()
-  });
- }
- if(p>.38&&p<1.94)window.scanner.draw(g,'stage',stageX,columnY+scan*130*(1-arrival+withdraw),scan,ease(.41,.85,p)*(1-ease(1.31,1.78,p)));
- const side=2*radius/arraySide*Math.pow(goal*arraySide/(2*radius),punch);
- const dieX=dx+macro*.047*w,dieY=dy-macro*.021*h;
- if(p>.28&&p<3.2){
-  const op=ease(.28,.61,p)*(1-ease(2.76,3.18,p));
-  siliconDisk(g,dx,dy,side*arraySide*.5,scaleK,angle,op);
- }
- if(p>.39&&p<1.92){
-  const arrivalHead=ease(.41,.975,p);
-  const y=columnY-(1-arrivalHead+withdraw)*(columnY+scan*57);
-  const glow=ease(.87,1.03,p)*(1-ease(1.2,1.47,p));
-  window.scanner.draw(g,'body',columnX,y,scan,ease(.41,.82,p)*(1-withdraw),offset);
-  window.scanner.field(g,columnX,columnY,scan,glow)
- }
- if(p>2.08&&p<6.04){
+ if(p<6.04){
   prepareDies();
   const dist=goal*1.18+.055*w+Math.max(.5*goal,.54*w-.51*goal)*Math.pow(2*pan-1,2);
   // CPU117 and Stream72 are separate designs. Pan between adjacent dies,
@@ -317,8 +269,8 @@ function scene(g,w,h,p,seconds){
   const s=side*mix(1,1.83,macro)*(1-.53*pan-.23*pull);
   const x=dieX-dist*pan,y=dieY-h*.075*pan;
   if(x+s*.66>0&&pan<1){
-   compose(g,ease(2.09,2.57,p),z=>drawDie(z,die,x,y,s,k,angle,ease(2.68,3.23,p)));
-   if(p>2.73&&pan<.48)bar=[s*.95/506.695,'µm']
+   compose(g,reveal,z=>drawDie(z,die,x,y,s,k,angle,ease(2.68,3.23,p)));
+   if(p>2.98&&pan<.48)bar=[s*.95/506.695,'µm']
   }
   if(pan>0&&route&&wires<1){
    const theta=.12+.2*dive,foreshorten=.75-.096*dive;
@@ -344,7 +296,11 @@ function scene(g,w,h,p,seconds){
     if(gate>.5)bar=[scale,'nm']
   }
  }
+ if(p>8.12){
+  compose(g,ease(8.12,8.87,p),z=>optics(z,w,h,p));
+  if(p>8.32)bar=null
+ }
  return bar
 }
-window.silicon={scene,projectImages,prepareWafer,prepareDies};
+window.silicon={scene,prepareDies};
 })();

@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://zhx-997.github.io/">
 <meta property="og:title" content="Haoxuan Zeng · 曾浩轩">
 <meta property="og:image" content="https://zhx-997.github.io/haoxuan-zeng.webp">
-<link rel="stylesheet" href="journey/site.css?v=1228i">
+<link rel="stylesheet" href="journey/site.css?v=1228p">
 </head>
 <body id="top">
 <a href="#main" class="sr" data-en="Skip to content">跳至正文</a>
@@ -22,8 +22,8 @@
     <a href="#experience" data-en="Experience">经历</a>
     <a href="#projects" data-en="Projects">项目</a>
     <a href="#courses" data-en="Courses">课程</a>
-    <a href="#research" data-en="Research">学术</a>
     <a href="#honors" data-en="Honors">荣誉</a>
+    <a href="https://zhx-997.github.io/likes/">Likes</a>
   </nav>
   <button id="lang" aria-label="Switch to English" lang="en">EN</button>
   <a href="https://github.com/zhx-997" class="button filled github" target="_blank" rel="noopener">GitHub</a>
@@ -35,14 +35,15 @@
     <h1>Haoxuan Zeng <span>曾浩轩</span></h1>
     <p data-en="I’m an undergraduate studying microelectronics at Tongji University.">我是同济大学微电子科学与工程专业的本科生。</p>
     <p data-en="My research interests are digital IC design and AI accelerators.">我的研究兴趣是数字集成电路设计和 AI 加速器。</p>
-    <div class="actions"><a href="#journey" class="button filled" data-en="Journey">从齿轮到晶体管</a><a href="#projects" class="button" data-en="Projects">项目</a></div>
+    <div class="actions"><a href="#journey" class="button filled" data-en="My journey">从机械制图到芯片设计</a><a href="#projects" class="button" data-en="Projects">项目</a></div>
   </div>
   <figure class="portrait"><img src="haoxuan-zeng.webp" fetchpriority="high" alt="曾浩轩 Haoxuan Zeng" width="1447" height="1087"></figure>
 </section>
 <section id="journey" aria-label="我的时间轴 / My journey">
   <div id="stage">
     <canvas id="macro" aria-hidden="true"></canvas>
-    <div id="tools"><a href="#experience" data-en="Skip">跳过</a></div>
+    <div id="tools"><button type="button" id="watch">播放</button><a href="#experience" data-en="Skip">跳过</a></div>
+    <div id="cuts" role="group" aria-label="场景 / Scenes"></div>
     <div id="voice" aria-live="polite"></div>
     <div id="ruler"></div>
   </div>
@@ -57,11 +58,6 @@
   <div class="refs"><a href="https://github.com/zhx-997?tab=repositories" data-en="All GitHub repositories ↗">全部 GitHub 仓库 ↗</a></div>
 </div></section>
 
-<section class="chapter" id="research"><div class="wrap">
-  <div class="heading"><h2 id="publications" data-en="Research">学术</h2><span class="kicker" data-en="Conference abstract">会议摘要</span></div>
-  <article class="entry" id="pressure"><div class="dates">PIERS 2027<br><span data-en="Daejeon, South Korea">韩国大田</span></div><div><h3 lang="en">A Passive Dual-Mode Differential Pressure Sensor Based on a Micro-Pyramid PDMS Spacer</h3>
-  <p class="meta">Hao Xuan Zeng · Mei Song Tong</p><p data-en="First author · Abstract accepted.">第一作者 · 会议摘要已接收。</p></div></article>
-</div></section>
 <section class="chapter" id="honors"><div class="wrap">
   <div class="heading"><h2 data-en="Honors">荣誉与奖项</h2><span class="kicker" data-en="Competitions &amp; scholarships">竞赛与奖学金</span></div>
   <div id="awards"></div><div class="refs"><a href="https://zhx-997.github.io/awards/" data-en="Honors archive">奖项记录</a></div>
@@ -76,13 +72,16 @@
       <div class="refs"><a href="https://est.tongji.edu.cn/xgk/list.htm" data-en="Department overview">系所介绍</a><a href="https://see.tongji.edu.cn/__local/2/D0/E6/BC34E2580CEB504C545871D2858_9F312AF0_28BAE.pdf#page=4" data-en="Selected courses (PDF)">学院课程选列（PDF）</a></div>
     </div></template>
 <dialog id="viewer" aria-labelledby="modalTitle"><div class="modalTop"><span id="modalTitle"></span><button id="close" data-en="Close">关闭</button></div><div id="modalBody"></div></dialog>
-<script src="journey/projects.js?v=1228j"></script>
-<script src="journey/content.js?v=1228i"></script>
-<script src="journey/gears.js?v=1228h"></script>
+<script src="journey/projects.js?v=1228p"></script>
+<script src="journey/player.js?v=1228p"></script>
+<script src="journey/hardware.js?v=1228p"></script>
+<script src="journey/fields.js?v=1228p"></script>
+<script src="journey/details.js?v=1228p"></script>
+<script src="journey/content.js?v=1228p"></script>
 <script src="journey/cells.js?v=1228d"></script>
 <script src="journey/metal.js?v=1228d"></script>
 <script src="journey/inverter.js?v=1228d"></script>
-<script src="journey/scanner.js?v=1228h"></script>
-<script src="journey/silicon.js?v=1228h"></script>
-<script src="journey/journey.js?v=1228j"></script>
+<script src="journey/opening.js?v=1228p"></script>
+<script src="journey/silicon.js?v=1228p"></script>
+<script src="journey/journey.js?v=1228p"></script>
 </body></html>

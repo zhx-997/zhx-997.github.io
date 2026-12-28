@@ -34,7 +34,7 @@ const profile = `<aside>
     </ul>
   </div>
 </aside>`;
-const nav = [['/','Home','首页'],['/research/','Projects','项目记录'],['/publications/','Publications','学术成果'],['/awards/','Awards','荣誉奖项'],['/likes/','Likes','Likes']];
+const nav = [['/','Home','首页'],['/research/','Projects','项目记录'],['/awards/','Awards','荣誉奖项'],['/likes/','Likes','Likes']];
 const page = (url,titles,html,desc) => {
   if (process.argv.includes('--research-only') && !url.startsWith('/research/')) return;
   const folder = path.join(out,url);
@@ -91,9 +91,6 @@ ${html}
 `;
   fs.writeFileSync(path.join(folder,'index.html'),body);
 };
-const paper='A Passive Dual-Mode Differential Pressure Sensor Based on a Micro-Pyramid PDMS Spacer';
-const authors='<strong>Hao Xuan Zeng</strong> '+text('and','与')+' Mei Song Tong';
-const piers = text('PIERS 2027 · Daejeon, South Korea · First author · Abstract accepted','PIERS 2027 · 韩国大田 · 第一作者 · 摘要已接收');
 const evidence = {
   riscv:['seven-exit.svg','Branch waveform','分支波形','CPU117 branch recovery','CPU117 分支纠错'],
   kwt:['routing.png','Chip layout','整机布线图','E203 and Stream72 after routing','蜂鸟 E203 与 Stream72 整机布线'],
@@ -138,10 +135,6 @@ const awards = [
 ];
 const scholarships = `<ul class="bullets"><li>${text('CRRC Zhuzhou Locomotive Scholarship','中国中车株机奖学金')}</li><li>${text('Second-Class Undergraduate Scholarship, Tongji University','同济大学本科生二等奖学金')}</li></ul>`;
 const prizes=`<ul class="awards">${awards.map(([id,en,zh,a,b])=>`<li><time>2026</time><div><a href="${index[id].repo}">${text(en,zh)}</a><br><strong>${text(a,b)}</strong></div></li>`).join('')}</ul>`;
-const citation = `<div class="citation">
-    <h3>${paper}</h3>
-    <p>${authors}</p><p class="venue">${piers}</p>
-</div>`;
 const roles = {
   kwt: ['ASIC team lead · Competition design on SMIC 40 nm HVT with VCS and DC · Stream72 redesign on Nangate45','ASIC 设计队长 · 参赛版采用 SMIC 40 nm HVT、VCS 和 DC · 赛后重构的 Stream72 采用 Nangate45'],
   riscv: ['SoC team lead · Six stages on TSMC 65 nm LP with VCS, Verdi, DC and Innovus · Seven-stage redesign on SKY130 HD','SoC 设计队长 · 六级参赛版采用 TSMC 65 nm LP、VCS、Verdi、DC 和 Innovus · 七级重构版采用 SKY130 HD'],
@@ -152,9 +145,6 @@ const roles = {
 // Keep the same project order and public links as the homepage.
 page('/research/',['Projects','项目记录'],`<h1>${text('Projects','项目记录')}</h1>
 <section class="group">${projects.map(record).join('\n')}</section>`,'Digital IC design, machine learning, software, mathematical modeling and optical metasurfaces by Haoxuan Zeng, Tongji University.');
-page('/publications/',['Publications','学术成果'],`<h1>${text('Publications','学术成果')}</h1>
-<section id="abstracts"><h2>${text('Conference Abstracts','会议摘要')}</h2>
-${citation}</section>`,'Hao Xuan Zeng and Mei Song Tong. '+paper+'. PIERS 2027, abstract accepted.');
 page('/awards/',['Honors and Awards','荣誉与奖项'],`<h1>${text('Honors and Awards','荣誉与奖项')}</h1>
 <section><h2>${text('Competition Awards','竞赛获奖')}</h2>${prizes}</section>
 <section><h2>${text('Scholarships','奖学金')}</h2>${scholarships}</section>`,'Scholarships and competition awards · Haoxuan Zeng, Tongji University.');
@@ -163,7 +153,7 @@ page('/likes/',['Likes','Likes'],`<h1>Likes</h1>
 
 // Preserve old bookmarks without serving the former project articles.
 function redirect(slug, target, label) {
-  const folder = path.join(out,'research',slug);
+  const folder = slug==='publications' ? path.join(out,slug) : path.join(out,'research',slug);
   fs.mkdirSync(folder,{recursive:true});
   const external = target.startsWith('https://');
   const canonical = external ? target : domain+target;
@@ -192,4 +182,5 @@ for (const p of projects) {
   if (p.slug === 'pet') continue; // No legacy article.
   redirect(p.slug,p.repo || '/#'+p.id,p.title[1]);
 }
-redirect('pressure','/#pressure','PIERS 2027');
+redirect('pressure','/','Haoxuan Zeng');
+redirect('publications','/','Haoxuan Zeng');

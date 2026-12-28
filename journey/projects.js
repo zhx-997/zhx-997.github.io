@@ -54,7 +54,7 @@ const projectCatalog = [
       ["Desktop","Windows · PySide6, ModernGL","桌面端","Windows · PySide6、ModernGL"],
       ["Animation","Skeletal retargeting · Two-bone IK","角色动画","骨骼动作重定向 · 双骨骼逆向运动学"],
       ["Interaction","12 idle gestures · Keyboard and mouse input","交互","12 个待机动作 · 键盘与鼠标联动"],
-      ["MomoTalk","Qwen via DSH · Codex CLI","桃信","千问（DSH）· Codex CLI"]
+      ["MomoTalk","Proactive notifications and chat · Qwen / Codex","桃信","主动消息与连续对话 · 千问 / Codex"]
     ]
   },
   {

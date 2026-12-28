@@ -2,7 +2,7 @@
 
 Undergraduate in Microelectronics Science and Engineering at Tongji University. I’m interested in digital IC design and artificial intelligence.
 
-[English](https://zhx-997.github.io/?lang=en) · [中文主页](https://zhx-997.github.io/?lang=zh) · [Projects](https://zhx-997.github.io/research/) · [Publications](https://zhx-997.github.io/publications/) · [Awards](https://zhx-997.github.io/awards/) · [Likes](https://zhx-997.github.io/likes/)
+[English](https://zhx-997.github.io/?lang=en) · [中文主页](https://zhx-997.github.io/?lang=zh) · [Projects](https://zhx-997.github.io/research/) · [Awards](https://zhx-997.github.io/awards/) · [Likes](https://zhx-997.github.io/likes/)
 
 ## Projects
 
@@ -15,7 +15,7 @@ Undergraduate in Microelectronics Science and Engineering at Tongji University. 
 
 ## Updating the site
 
-GitHub Pages serves the checked-in HTML. The personal homepage lives in `index.html` and `journey/`. The timeline connects mechanical engineering, microelectronics, CPU117 and AI. The four percentages are a personal view of the subject. The optics and layer heights illustrate the process. CPU117 is drawn from the placement coordinates, Stream72 from KLayout exports, and the transistor from an open SKY130 HD inverter layout. Sources are in the data files. The last two visualizations represent separate processes. The homepage gallery also includes [BA pet](https://github.com/zhx-997/dsh-himari-pet). The homepage uses locally hosted Inter Tight and Newsreader with their SIL OFL licenses in `journey/`.
+GitHub Pages serves the checked-in HTML. The personal homepage lives in `index.html` and `journey/`. The scroll sequence moves from a mechanical drawing through robot path planning to CPU117, Stream72, a transistor and optical metasurfaces. The opening is a schematic. The chip views use CPU117 placement coordinates, Stream72 KLayout exports and an open SKY130 HD inverter. Layer thicknesses are illustrative and the designs use separate processes. Six bilingual Canvas demos have play, pause, seek, replay and enlarged views. Sample messages are scripted. The homepage gallery also includes [BA pet](https://github.com/zhx-997/dsh-himari-pet). The homepage uses locally hosted Inter Tight and Newsreader with their SIL OFL licenses in `journey/`.
 
 The homepage and project index share [`journey/projects.js`](journey/projects.js). Keep entries in display order and use `null` for projects without a public repository. After editing the catalog or [`_src/build.cjs`](_src/build.cjs), run `node _src/build.cjs` and commit the regenerated pages and redirects. The page builder uses only built-in Node.js modules. Preview from the repository root with `python -m http.server 8000 --bind 127.0.0.1`.
 
