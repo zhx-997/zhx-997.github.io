@@ -223,29 +223,7 @@ const roles = {
   pressure:index.pressure.meta,
   modeling:['Mathematical Contest in Modeling · Problem B · Provincial Second Prize','全国大学生数学建模竞赛 · B 题 · 省级二等奖']
 };
-const home = `<h1>${text('Haoxuan Zeng <span class="other" lang="zh">曾浩轩</span>','曾浩轩 <span class="other" lang="en">Haoxuan Zeng</span>')}</h1>
-<p class="intro">${text('I’m an undergraduate in Microelectronics Science and Engineering at <a href="https://www.tongji.edu.cn/">Tongji University</a>’s School of Electronic and Information Engineering. I’m interested in digital IC design and artificial intelligence.','我是<a href="https://www.tongji.edu.cn/">同济大学</a>电子与信息工程学院微电子科学与工程专业的 2024 级本科生。<br>我对数字集成电路设计和人工智能感兴趣。')}</p>
-<section id="projects">
-  <div class="section-head"><h2>${text('Project notes','项目记录')}</h2>${more('/research/','All projects','全部项目')}</div>
-  <div class="selected">${projects.filter(p=>p.id!=='pressure').map(p=>record(p,true)).join('\n')}</div>
-</section>
-<section id="publications">
-  <div class="section-head"><h2>${text('Publications','学术成果')}</h2>${more('/publications/','Conference abstract','会议摘要')}</div>
-  ${citation}
-</section>
-<section id="experience">
-  <h2>${text('Research Experience','科研与实践经历')}</h2>
-  <h3>${text('AI-assisted antenna design','AI 辅助天线设计')}</h3>
-  <p>${text('I worked with Prof. Meisong Tong and Dr. Lu Yi Liu on applying AI to antenna design and contributed to the manuscript.','我与童美松教授、刘路易博士合作，将 AI 用于天线设计，并参与相关论文的撰写。')}</p>
-  <h3>${text('Robot path planning · Spring 2026','机器人路径规划实习 · 2026 年春')}</h3>
-  <p>${text('During an internship with Wenrui Jin at Tongji’s Sino-German College, I studied ICRA and CVPR papers on diffusion models for trajectory generation and reinforcement learning for robot navigation.','我在同济大学中德学院靳文瑞老师指导下实习，研读 ICRA 和 CVPR 论文，学习如何用扩散模型生成轨迹，以及如何用强化学习实现机器人导航。')}</p>
-</section>
-<section id="awards">
-  <div class="section-head"><h2>${text('Honors and Awards','荣誉与奖项')}</h2>${more('/awards/','Award details','获奖详情')}</div>
-  ${scholarships}
-  ${prizes}
-</section>`;
-page('/',['Tongji University','同济大学'],home,'Haoxuan Zeng (曾浩轩), Tongji University. Digital IC design and artificial intelligence. 同济大学微电子科学与工程。');
+// The root index.html and journey/ are maintained separately from the archive.
 const group = (en,zh,ids)=>`<section class="group"><h2>${text(en,zh)}</h2>${ids.map(id=>record(index[id])).join('\n')}</section>`;
 page('/research/',['Projects','项目记录'],`<h1>${text('Projects','项目记录')}</h1>
 <p class="intro">${text('These notes cover my competition entries, follow-up experiments and work in progress. Select a topic to go straight to that section.','这里记录了我的竞赛设计、赛后改动和正在做的实验。点击各个小标题，可以直接读到对应的设计和验证过程。')}</p>
