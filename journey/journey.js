@@ -97,7 +97,7 @@ function flush(){
  if(Math.abs(video.currentTime-t)>.008)video.currentTime=t
 }
 function resume(){
- if(!auto||failed||!video||!video.src||playPending||!video.paused)return;
+ if(document.hidden||!auto||failed||!video||!video.src||playPending||!video.paused)return;
  playPending=true;
  video.play().catch(e=>{
   if(auto&&e.name!=='AbortError')stop()
@@ -250,7 +250,11 @@ addEventListener('resize',()=>{
  const inScene=!home&&scrollY>=top-4&&scrollY<=top+travel+4;
  measure();if(inScene)align(pos)
 });
-document.addEventListener('visibilitychange',()=>{last=0;request()});
+document.addEventListener('visibilitychange',()=>{
+ last=0;
+ if(document.hidden){video?.pause();loop.pause()}
+ request()
+});
 motion.addEventListener?.('change',()=>{if(!home)stop();else cover(true)});
 controls();measure();document.fonts.ready.then(measure);
 if(location.hash)requestAnimationFrame(jump);
