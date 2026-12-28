@@ -11,7 +11,7 @@
 <meta property="og:title" content="Haoxuan Zeng · 曾浩轩">
 <meta property="og:image" content="https://zhx-997.github.io/haoxuan-zeng.webp">
 <link rel="stylesheet" href="journey/site.css?v=die1">
-<link rel="stylesheet" href="journey/prologue.css?v=years1">
+<link rel="stylesheet" href="journey/prologue.css?v=signal1">
 </head>
 <body id="top">
 <a href="#main" class="sr" data-en="Skip to content">跳至正文</a>
@@ -31,28 +31,31 @@
   <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu / 导航"><svg width="23" height="20" viewBox="0 0 23 20"><path d="M1 6h21M1 14h21" stroke="currentColor" stroke-width="1.5"/></svg></button>
 </div></header>
 <main id="main">
-<section class="wrap hero" id="about">
+<section id="journey" aria-label="我的时间轴 / My journey">
+  <div id="stage" class="at-home">
+<section class="hero" id="about">
+  <div class="die-window" aria-hidden="true"><video id="die-loop" width="1152" height="648" muted playsinline loop preload="none" poster="journey/signal-die.webp"></video></div>
   <div class="bio">
+    <figure class="portrait"><img src="haoxuan-zeng.webp" fetchpriority="high" alt="曾浩轩 Haoxuan Zeng" width="1447" height="1087"></figure>
     <h1>Haoxuan Zeng <span>曾浩轩</span></h1>
     <p data-en="I’m an undergraduate studying microelectronics at Tongji University.">我是同济大学微电子科学与工程专业的本科生。</p>
     <p data-en="My research interests are digital IC design and AI accelerators.">我的研究兴趣是数字集成电路设计和 AI 加速器。</p>
-    <div class="actions"><a href="#journey" class="button filled" data-en="Play my journey · 51 s">播放历程 · 51 秒</a><a href="#projects" class="button" data-en="Projects">项目</a></div>
+    <div class="actions"><a href="#journey" class="button filled" data-en="Play journey · 1:04">播放历程 · 1:04</a><a href="#projects" class="button" data-en="Projects">项目</a></div>
   </div>
-  <figure class="portrait"><img src="haoxuan-zeng.webp" fetchpriority="high" alt="曾浩轩 Haoxuan Zeng" width="1447" height="1087"></figure>
+  <a id="open-die" href="#layout" data-en="CPU117 · Explore the layout">CPU117 · 进入版图特写</a>
 </section>
-<section id="journey" aria-label="我的时间轴 / My journey">
-  <div id="stage">
-    <div id="frame" aria-hidden="true"><div id="macro"></div></div>
+    <div id="frame" aria-hidden="true"><div id="macro"></div><div id="seek-image"></div></div>
     <span id="credit" aria-hidden="true"></span>
-    <div id="tools"><a href="#experience" data-en="Skip">跳过</a></div>
+    <div id="tools"><a href="#about" data-en="About">关于我</a><a href="#experience" data-en="Skip">跳过</a></div>
+    <div id="acts" role="group" aria-label="按年份跳转 / Jump to year"><button type="button" data-year="2024">2024</button><button type="button" data-year="2025">2025</button><button type="button" data-year="2026">2026</button></div>
     <div id="voice" aria-live="polite"></div>
     <div id="controls">
       <button type="button" id="watch">播放历程</button>
       <div id="track">
-        <input id="scrub" type="range" min="0" max="51" step="0.01" value="0" aria-label="历程进度">
+        <input id="scrub" type="range" min="0" max="64" step="0.01" value="0" aria-label="历程进度">
         <div id="cuts" role="group" aria-label="场景 / Scenes"></div>
       </div>
-      <span id="time">0:00 / 0:51</span>
+      <span id="time">0:00 / 1:04</span>
     </div>
   </div>
 </section>
@@ -86,5 +89,6 @@
 <script src="journey/gallery.js?v=die1"></script>
 <script src="journey/details.js?v=1228p"></script>
 <script src="journey/content.js?v=die2"></script>
-<script src="journey/journey.js?v=years1"></script>
+<script src="journey/signal.js?v=signal1"></script>
+<script src="journey/journey.js?v=signal1"></script>
 </body></html>
