@@ -34,6 +34,7 @@ const script=[
 const chapter=t=>script.reduce((k,c,j)=>t>=c[0]?j:k,0);
 const clamp=x=>Math.min(1,Math.max(0,x)),stamp=t=>'0:'+String(Math.floor(t)).padStart(2,'0');
 const hashIndex=key=>key==='transistor'?8:script.findIndex(c=>c[2]===key);
+let pausedAt=null;
 let raf=0,last=0,pos=0,which=-1,auto=false,manual=false,off=true;
 let travel=1,top=0,W=0,H=0,lens=null,video=null,ready=false,slow=0,quality=1,waiting=false,failed=false;
 const request=()=>{if(!raf)raf=requestAnimationFrame(paint)};
@@ -71,15 +72,18 @@ function caption(t,i){
  if(!auto)player()
 }
 function stop(){
- auto=false;last=0;slow=0;video?.pause();player();request()
+ pausedAt=pos;auto=false;last=0;slow=0;video?.pause();player();request()
 }
 function seek(t){
  pos=Math.min(end,Math.max(0,t));
+ if(!auto)pausedAt=pos;
  if(video?.readyState>=1&&Math.abs(video.currentTime-pos)>.04)video.currentTime=Math.min(pos,end-.05);
  scrollTo({top:top+travel*pos/end,behavior:'instant'});off=false;request()
 }
 function start(){
- seek(pos>end-.1||scrollY<top-3||scrollY>top+travel+3?0:pos);
+ const current=pausedAt??pos;
+ seek(current>end-.1||scrollY<top-3||scrollY>top+travel+3?0:current);
+ pausedAt=null;
  auto=true;last=0;player();request()
 }
 function gotoStop(i,play=false){
@@ -97,8 +101,12 @@ bar.onkeydown=e=>{
 };
 for(const ev of ['pointerup','pointercancel','blur'])addEventListener(ev,()=>{manual=false});
 for(const ev of ['wheel','touchstart','pointerdown','keydown'])addEventListener(ev,e=>{
- if(!auto||watch.contains(e.target)||e.target===$('#lang')||ev==='keydown'&&['Tab','Shift'].includes(e.key))return;
- stop()
+ // Focusing a sticky header can scroll the viewport. Preserve an explicit
+ // seek until the viewer takes control of scrolling again.
+ if(ev!=='wheel'&&(watch.contains(e.target)||e.target===$('#lang')||e.target===bar||
+    ev==='keydown'&&['Tab','Shift'].includes(e.key)))return;
+ if(auto)stop();
+ pausedAt=null
 },{passive:true});
 function playMovie(){
  if(video||failed)return;
@@ -166,16 +174,21 @@ function paint(ms){
  if(auto)request()
 }
 $('#lang').onclick=()=>{
- const at=pos,inScene=scrollY>=top-4&&scrollY<top+travel+5;
+ const at=pausedAt??pos,inScene=scrollY>=top-4&&scrollY<top+travel+5;
  const anchor=[$('.hero'),...document.querySelectorAll('.chapter,.feature')].filter(n=>n.getBoundingClientRect().top<92).pop(),dy=anchor?.getBoundingClientRect().top;
  en=!en;try{localStorage.setItem('academicLang',en?'en':'zh');let u=new URL(location.href);u.searchParams.set('lang',en?'en':'zh');if(u.hash==='#en')u.hash='';history.replaceState(null,'',u)}catch{}
  fillPage();controls();measure();
- if(inScene)seek(at);else if(anchor){
+ if(inScene){
+  seek(at);
+  // Restore after the new language has reflowed as well as before paint.
+  if(!auto)requestAnimationFrame(()=>{if(pausedAt===at&&!auto){measure();seek(at)}})
+ }else if(anchor){
   const current=anchor.isConnected?anchor:document.getElementById(anchor.id);
   if(current)scrollBy(0,current.getBoundingClientRect().top-dy)
  }
 };
 function jump(){
+ pausedAt=null;
  const key=location.hash.slice(1);
  if(key==='courses')return courseList();
  if(key==='journey')return gotoStop(0,true);
