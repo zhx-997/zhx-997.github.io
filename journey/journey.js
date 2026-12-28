@@ -60,30 +60,42 @@ function label(t){
  voice.style.transform='translateY('+(i&&from<.42?6*(1-edge):0)+'px)';
  if(ratio<1.05)frame.style.setProperty('--crop',crop(t).toFixed(2)+'%')
 }
+// Keep a small overview underneath the current high-resolution sheet.
+// Each sheet covers 32 positions and is only fetched on a cache miss.
 function preview(t){
- if(t<.06){sheet.classList.remove('show');return}
+ if(t<.06){
+  video?.classList.remove('loaded');
+  sheet.classList.remove('show');return
+ }
  const i=Math.min(191,Math.floor(t*3));
- sheet.style.backgroundImage='url("journey/signal-seek.webp")';
- sheet.style.backgroundPosition=(i%14*100/13)+'% '+(Math.floor(i/14)*100/13)+'%';
+ const fine=(i%8*100/7)+'% '+(Math.floor(i/8)%4*100/3)+'%';
+ const overview=(i%14*100/13)+'% '+(Math.floor(i/14)*100/13)+'%';
+ sheet.style.backgroundImage='url("journey/scroll-'+Math.floor(i/32)+'.webp"),url("journey/signal-seek.webp")';
+ sheet.style.backgroundPosition=fine+', '+overview;
  sheet.classList.add('show')
 }
-// Pause on a specific frame. Never enqueue a backlog of seeks, even when
-// direction changes during a network request or hardware decode.
+function cached(t){
+ const ranges=video.buffered;
+ if(!ranges)return true;
+ for(let i=0;i<ranges.length;i++){
+  if(t>=ranges.start(i)-.005&&t<ranges.end(i))return true
+ }
+ return false
+}
+// Keep one seek in flight. If the reader has scrolled back into a loaded
+// range, cancel an old seek that is still waiting on the network.
 function resolveFrame(){
- if(!video||failed)return;
- if(video.readyState<1)return;
- const delta=Math.abs(video.currentTime-wanted);
+ if(!video||failed||video.readyState<1)return;
+ const delta=Math.abs(video.currentTime-wanted),available=cached(wanted);
  if(video.seeking){
-  if(delta>2.5)preview(wanted);
+  if(!available||delta>2.5||sheet.classList.contains('show'))preview(wanted);
+  if(available&&delta>.05&&!cached(video.currentTime))video.currentTime=wanted;
   return
  }
- if(video.readyState>=2&&delta<.6){
+ if(available&&video.readyState>=2&&delta<.6){
   video.classList.add('loaded');shown=true;sheet.classList.remove('show')
- }
- if(delta>.007){
-  if(delta>2.5)preview(wanted);
-  video.currentTime=wanted
- }
+ }else if(!available||delta>2.5||sheet.classList.contains('show'))preview(wanted);
+ if(delta>.007)video.currentTime=wanted
 }
 function prepare(){
  if(video||failed)return;
