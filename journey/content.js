@@ -25,6 +25,18 @@ const pictures={
 'interconnect.png':['加速器西侧 g_rdata[0] 引脚，M2 至 M5 金属层与过孔 · 14 × 8 µm','West-side g_rdata[0] pin · M2–M5 metal and vias · 14 × 8 µm']
 };
 function viewPic(pic){modal(pair(pictures[pic]),'<a href="figures/'+pic+'" target="_blank" rel="noopener"><img src="figures/'+pic+'" alt="'+pair(pictures[pic])+'"></a><a class="textlink" href="figures/'+pic+'" target="_blank" rel="noopener">'+tr('打开原图 ↗','Full resolution ↗')+'</a>'+(pic==='routing.png'||pic==='interconnect.png'?'<div class="refs"><button data-pic="routing.png">'+tr('整机布线','System layout')+'</button><button data-pic="interconnect.png">'+tr('引脚局部','Pin detail')+'</button><a href="'+kwt+'/blob/main/physical/stream72/README.md">'+tr('物理设计记录','Design notes')+'</a></div>':''))}
+const petNames=['desktop','hands','momotalk'];
+let petIndex=Math.max(0,petNames.indexOf(query.get('view')));
+function showPet(){
+ const media=$('.photo.pet'),img=media.querySelector('img'),buttons=$('.views button');
+ const alt=[tr('轮椅桌宠待机动作','Desktop pet idle animation'),tr('键盘与鼠标联动','Keyboard and mouse interaction'),tr('桃信聊天窗口，示例对话','MomoTalk window with a sample conversation')][petIndex];
+ const file='figures/'+['pet.webp','hands.webp','momotalk.png'][petIndex];
+ if(img.getAttribute('src')!==file)img.src=file;
+ img.alt=alt;
+ media.href=repo+'dsh-himari-pet'+['/blob/main/docs/media/Himari-Gestures.mp4','/blob/main/HimariLive/Himari-Hands.mp4','#桃信'][petIndex];
+ media.setAttribute('aria-label',alt);
+ buttons.forEach((button,n)=>button.setAttribute('aria-pressed',String(n===petIndex)));
+}
 function fillPage(){
  document.documentElement.lang=en?'en':'zh-CN';
  document.title=tr('Haoxuan Zeng 曾浩轩 · 同济大学','Haoxuan Zeng · Tongji University');
@@ -291,7 +303,7 @@ function fillPage(){
  '<img src="figures/distillation.svg" loading="lazy" alt="'+tr('三教师分组蒸馏架构','Grouped distillation architecture')+'">',
  '<img src="figures/pressure.png" loading="lazy" alt="'+tr('传感器 HFSS 仿真模型','HFSS sensor geometry')+'">',
  '<img src="figures/pattern.svg" loading="lazy" alt="'+tr('超表面单元结构','Metasurface unit cell')+'">',
- '<img src="figures/pet.webp" loading="lazy" alt="'+tr('BA pet 原项目演示','BA pet desktop demo')+'">',
+ '<img loading="lazy" alt="">',
  '<img src="figures/geometry.svg" loading="lazy" alt="'+tr('干扰源交会定位','Localization geometry')+'"><img src="figures/coverage.svg" loading="lazy" alt="'+tr('七站覆盖','Seven-station coverage')+'">'
  ];
  const sources=[cpu,kwt,repo+'DermTriage','','',repo+'dsh-himari-pet',repo+'CUMCM-2026-B'];
@@ -304,8 +316,9 @@ function fillPage(){
   const href=i<2?link:['figures/distillation.svg','figures/pressure.png','figures/pattern.svg',sources[5]+'/blob/main/docs/media/Himari-Gestures.mp4','figures/coverage.svg'][i-2];
   const picture='<a href="'+href+'" aria-label="'+title+'" class="photo '+id+'">'+media[i]+'</a>';
   const visual=i===5?'<div class="showcase">'+picture+'<div class="views">'+[tr('轮椅桌宠','Desktop'),tr('键鼠联动','Keyboard'),tr('桃信','MomoTalk')].map((name,n)=>'<button data-view="'+n+'" aria-pressed="'+(n===0)+'">'+name+'</button>').join('')+'</div></div>':picture;
-  return '<article id="'+id+'" class="feature">'+visual+'<div><h3><a href="'+link+'">'+title+'</a></h3><div class="kicker">'+a.title[2]+'</div><p>'+tr(a.zh,a.en)+'</p><dl class="spec">'+specs+'</dl><div class="refs"><a href="'+link+'">'+(i===5?tr('键鼠联动 →','Keyboard demo →'):tr('项目详情 →','Case study →'))+'</a>'+side+(reports[i]?'<a href="'+reports[i]+'">'+(i===5?tr('动作实现','Motion code'):tr('技术文档','Report'))+'</a>':'')+(i===5?'<a href="'+href+'">'+tr('演示视频','Watch demo')+'</a>':sources[i]?'<a href="'+sources[i]+'">GitHub</a>':'')+'</div></div></article>'
+  return '<article id="'+id+'" class="feature">'+visual+'<div><h3><a href="'+(i===5?sources[i]:link)+'">'+title+'</a></h3><div class="kicker">'+a.title[2]+'</div><p>'+tr(a.zh,a.en)+'</p><dl class="spec">'+specs+'</dl><div class="refs"><a href="'+link+'">'+(i===5?tr('键鼠联动 →','Keyboard demo →'):tr('项目详情 →','Case study →'))+'</a>'+side+(reports[i]?'<a href="'+reports[i]+'">'+(i===5?tr('动作实现','Motion code'):tr('技术文档','Report'))+'</a>':'')+(i===5?'<a href="'+href+'">'+tr('演示视频','Watch demo')+'</a>':sources[i]?'<a href="'+sources[i]+'">GitHub</a>':'')+'</div></div></article>'
  }).join('');
+ showPet();
  const honors=[['2026',tr('全国大学生集成电路创新创业大赛 · 叩持电子 SoC 赛道','China College IC Innovation Competition · SoC'),tr('省级二等奖','Provincial second prize')],['2026',tr('全球校园人工智能算法精英大赛 · AI + 医学','Global Campus AI Algorithm Competition · AI in Medicine'),tr('优胜奖','Merit award')],['2026',tr('全国大学生数学建模竞赛','China Undergraduate Mathematical Contest in Modeling'),tr('省级二等奖','Provincial second prize')],[tr('奖学金','Scholarships'),tr('中国中车株机奖学金','CRRC Zhuzhou Locomotive Scholarship'),''],['',tr('同济大学本科生二等奖学金','Tongji University Second-Class Undergraduate Scholarship'),'']];
  $('#awards').innerHTML=honors.map(a=>'<div class="brief"><span class="dates">'+a[0]+'</span><strong>'+a[1]+'</strong><span>'+a[2]+'</span></div>').join('');
 }
@@ -315,11 +328,14 @@ document.addEventListener('click',e=>{
  if(!e.target.closest('#menu')){$('#menu').setAttribute('aria-expanded','false');$('#nav').classList.remove('show')}
  const b=e.target.closest('button,a');if(!b)return;
  if(b.tagName==='A'&&b.getAttribute('href')?.startsWith('https://zhx-997.github.io/')){const link=new URL(b.href);link.searchParams.set('lang',en?'en':'zh');b.href=link.href}
- if(b.dataset.view){
-  const idx=+b.dataset.view,media=$('.photo.pet'),img=media.querySelector('img');
-  img.src='figures/'+['pet.webp','hands.webp','momotalk.svg'][idx];img.alt=idx===2?tr('桃信聊天窗口与千问、Codex 的连接','MomoTalk connections to Qwen and Codex'):b.textContent;
-  media.href=idx===2?repo+'dsh-himari-pet#桃信':repo+'dsh-himari-pet/blob/main/'+(idx?'HimariLive/Himari-Hands.mp4':'docs/media/Himari-Gestures.mp4');
-  media.setAttribute('aria-label',b.textContent);document.querySelectorAll('.views button').forEach(n=>n.setAttribute('aria-pressed',String(n===b)))
+ if(b.dataset.view!==undefined){
+  petIndex=Number(b.dataset.view);
+  showPet();
+  if(location.hash==='#pet'||query.has('view')){
+   const url=new URL(location.href);
+   if(petIndex)url.searchParams.set('view',petNames[petIndex]);else url.searchParams.delete('view');
+   history.replaceState(history.state,'',url);
+  }
  }
  if(b.dataset.pic)viewPic(b.dataset.pic);
  if(b.hasAttribute('data-plan')){modal(tr('同济大学 · 2024 级微电子培养方案','Tongji · Microelectronics curriculum'),$('#degree').innerHTML);if(en)$$('#modalBody [data-en]').forEach(n=>n.textContent=n.dataset.en)}
