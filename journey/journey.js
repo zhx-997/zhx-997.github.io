@@ -104,7 +104,11 @@ $('#lang').onclick=()=>{
  const anchor=[$('.hero'),...document.querySelectorAll('.chapter,.feature')].filter(n=>n.getBoundingClientRect().top<92).pop(),dy=anchor?.getBoundingClientRect().top;
  en=!en;try{localStorage.setItem('academicLang',en?'en':'zh');let u=new URL(location.href);u.searchParams.set('lang',en?'en':'zh');if(u.hash==='#en')u.hash='';history.replaceState(null,'',u)}catch{}
  fillPage();window.silicon.projectImages();overlay.innerHTML='';now=-1;measure();
- if(inScene)scrollTo(0,topPos+travel*at/end);else if(anchor)scrollBy(0,anchor.getBoundingClientRect().top-dy)
+ if(inScene)scrollTo(0,topPos+travel*at/end);else if(anchor){
+  // fillPage replaces project cards, so resolve the new node before measuring it.
+  const current=anchor.isConnected?anchor:document.getElementById(anchor.id);
+  if(current)scrollBy(0,current.getBoundingClientRect().top-dy);
+ }
 };
 $('#viewer').addEventListener('close',invalidate);
 addEventListener('scroll',invalidate,{passive:true});addEventListener('resize',measure);document.addEventListener('visibilitychange',invalidate);
