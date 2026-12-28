@@ -28,7 +28,7 @@ function viewPic(pic){modal(pair(pictures[pic]),'<a href="figures/'+pic+'" targe
 const petNames=['desktop','hands','momotalk'];
 let petIndex=Math.max(0,petNames.indexOf(query.get('view')));
 function showPet(){
- const media=$('.photo.pet'),img=media.querySelector('img'),buttons=$('.views button');
+ const media=$('.photo.pet'),img=media.querySelector('img'),buttons=document.querySelectorAll('.views button');
  const alt=[tr('轮椅桌宠待机动作','Desktop pet idle animation'),tr('键盘与鼠标联动','Keyboard and mouse interaction'),tr('桃信聊天窗口，示例对话','MomoTalk window with a sample conversation')][petIndex];
  const file='figures/'+['pet.webp','hands.webp','momotalk.png'][petIndex];
  if(img.getAttribute('src')!==file)img.src=file;

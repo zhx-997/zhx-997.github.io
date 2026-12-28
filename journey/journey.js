@@ -101,7 +101,7 @@ function paint(ms){
 }
 $('#lang').onclick=()=>{
  const at=pos,inScene=scrollY>=topPos-4&&scrollY<topPos+travel+5;
- const anchor=[$('.hero'),...$('.chapter,.feature')].filter(n=>n.getBoundingClientRect().top<92).pop(),dy=anchor?.getBoundingClientRect().top;
+ const anchor=[$('.hero'),...document.querySelectorAll('.chapter,.feature')].filter(n=>n.getBoundingClientRect().top<92).pop(),dy=anchor?.getBoundingClientRect().top;
  en=!en;try{localStorage.setItem('academicLang',en?'en':'zh');let u=new URL(location.href);u.searchParams.set('lang',en?'en':'zh');if(u.hash==='#en')u.hash='';history.replaceState(null,'',u)}catch{}
  fillPage();window.silicon.projectImages();overlay.innerHTML='';now=-1;measure();
  if(inScene)scrollTo(0,topPos+travel*at/end);else if(anchor)scrollBy(0,anchor.getBoundingClientRect().top-dy)
