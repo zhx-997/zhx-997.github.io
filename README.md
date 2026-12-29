@@ -9,9 +9,9 @@ Undergraduate in Microelectronics Science and Engineering at Tongji University. 
 - [CPU117 · Seven-stage RISC-V](https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU)
 - [Stream72 · KWT-1 accelerator on E203](https://github.com/zhx-997/server5-10user)
 - [DermTriage · Grouped multi-teacher distillation](https://github.com/zhx-997/DermTriage)
+- [MetaGen B2 · Optical metasurface inverse design](https://zhx-997.github.io/#meta)
 - [BA pet · 3D desktop companion and MomoTalk](https://github.com/zhx-997/dsh-himari-pet)
 - [CUMCM 2026 · Radio interference localization](https://github.com/zhx-997/CUMCM-2026-B)
-- Optical metasurface inverse design · MetaGen B2 (code not public)
 
 ## Updating the site
 
@@ -19,7 +19,7 @@ GitHub Pages serves the checked-in HTML. The personal homepage lives in `index.h
 
 The renderer is self-contained. `journey/forge.js` builds meshes, `desk.js` and `rover.js` supply objects, `bench.js` lays out the bench and camera path, and `lens.js` runs the WebGL2 shadow, material and lens passes. The timeline, bilingual dates and events, and reduced-motion stops live in `journey/journey.js`. The H.264 fallback (`journey/workbench.mp4`) and four WebP stills were rendered from the same scene. Regenerate these when changing camera keys or geometry. The captions remain HTML in every mode.
 
-The project gallery uses silent, eight-second loops. The chip movies illustrate the post-contest designs. CPU117 uses the seven-stage placement and 4,843 sampled M1–M4 wire rectangles from the routed GDS. Stream72 uses the KLayout export and macro positions from the physical design scripts. Vertical separations, fine wire widths, surface detail and lighting are exaggerated to make the layouts legible. Both are visualizations of design data. The neural networks, terrain, and optical sample in `journey/specimens.js` are illustrations. Motion pauses offscreen and follows the reduced-motion setting. [BA pet](https://github.com/zhx-997/dsh-himari-pet) uses its gesture and keyboard clips, with a separate MomoTalk demo. The homepage uses locally hosted Inter Tight and Newsreader with their SIL OFL licenses in `journey/`.
+The four featured projects use full-length, silent 720p versions of the repository animations in `journey/demo/`. The sources are Stream72 (`docs/stream72/animation/media/keyword.mp4`), CPU117 (`docs/animation/media/story.mp4`), DermTriage (`docs/application/workstation.mp4`) and MetaGen B2 (`docs/replay/design.mp4`). The MetaGen B2 chapter buttons jump to the target, candidate selection, unit cell, optical simulation and comparison. The modeling project uses its original `docs/motion/coverage.svg`. Playback pauses offscreen and follows the reduced-motion setting. [BA pet](https://github.com/zhx-997/dsh-himari-pet) uses its gesture and keyboard clips, with a separate MomoTalk demo. The homepage uses locally hosted Inter Tight and Newsreader with their SIL OFL licenses in `journey/`.
 
 The homepage and project index share [`journey/projects.js`](journey/projects.js). Keep entries in display order and use `null` for projects without a public repository. After editing the catalog or [`_src/build.cjs`](_src/build.cjs), run `node _src/build.cjs` and commit the regenerated pages and redirects. The page builder uses only built-in Node.js modules. Preview from the repository root with `python -m http.server 8000 --bind 127.0.0.1`.
 

@@ -104,7 +104,7 @@ function preview(slug) {
   const intl = ['distillation','modeling'].includes(slug)?cn.replace('.svg','-en.svg'):cn;
   return `<a class="expand plate-link" href="${intl}" data-src-zh="${cn}" data-src-en="${intl}" data-caption-en="${esc(altEn)}" data-caption-zh="${esc(altZh)}">${text(en,zh)}${icon('zoom')}</a>`;
 }
-function record({slug,id,repo,demo,title,meta,description,result,proof}) {
+function record({slug,id,repo,demo,title,meta,description,result,proof,movie}) {
   const name = text(title[1],title[0]);
   const heading = repo ? `<a href="${repo}">${name}</a>` : name;
   const alias = slug === id ? '' : `<span id="${id}" class="alias"></span>`;
@@ -114,9 +114,10 @@ function record({slug,id,repo,demo,title,meta,description,result,proof}) {
     return `<a data-lang="${lang}" lang="${lang}" href="${url.href}">${label}${icon('external')}</a>`;
   }).join('') : '';
   const recordLink = proof ? `<a href="${repo+proof[2]}">${text(proof[1],proof[0])}${icon('external')}</a>` : '';
+  const movieLink = movie ? ['en','zh'].map(lang=>`<a data-lang="${lang}" lang="${lang}" href="/?lang=${lang}#${id}">${lang==='zh'?'观看动画':'View animation'}${icon('external')}</a>`).join('') : '';
   const links = repo
-    ? `<a href="${repo}">GitHub${icon('external')}</a>${recordLink}${demoLink}${preview(slug)}`
-    : `<span class="when">${text('Code not public','代码未公开')}</span>`;
+    ? `<a href="${repo}">GitHub${icon('external')}</a>${recordLink}${demoLink}${movieLink}${preview(slug)}`
+    : movieLink;
   return `<article id="${slug}" class="project">
   ${alias}
   <div class="note">
@@ -173,7 +174,7 @@ function redirect(slug, target, label) {
 }
 for (const p of projects) {
   if (p.slug === 'pet') continue; // No legacy article.
-  redirect(p.slug,p.repo || '/#'+p.id,p.title[1]);
+  redirect(p.slug,p.id==='meta' ? '/#meta' : p.repo || '/#'+p.id,p.title[1]);
 }
 redirect('pressure','/#pressure','Haoxuan Zeng');
 redirect('publications','/#publications','Haoxuan Zeng');

@@ -53,17 +53,18 @@ function fillPage(){
  $$('[data-en]').forEach(n=>{n.dataset.zh??=n.textContent;n.textContent=en?n.dataset.en:n.dataset.zh});
  $('#lang').textContent=tr('EN','中文');$('#lang').setAttribute('aria-label',tr('Switch to English','切换至中文'));
  const expanded=new Set($$('.feature details[open]').map(el=>el.closest('article').id));
- function renderProject({id,repo,demo,report,title:titles,meta,description,result,proof,facts}){
+ function renderProject({id,repo,demo,report,title:titles,meta,description,result,proof,facts,movie,chapters}){
   const title=pair(titles);
   const heading=repo?'<a href="'+repo+'">'+title+'</a>':title;
   const specs=facts.map(f=>'<div><dt>'+tr(f[2],f[0])+'</dt><dd>'+tr(f[3],f[1])+'</dd></div>').join('');
-  const film=id==='pet'?window.filmPlayer.markup(id,title,repo):window.portfolioLoops.markup(id,title,repo);
+  const film=id==='pet'?window.filmPlayer.markup(id,title,repo):window.portfolioLoops.markup(id,title,repo,movie,chapters);
   const petViews=[tr('桌宠动作','Gestures'),tr('键鼠联动','Keyboard'),tr('桌面与桃信','MomoTalk')];
   const visual='<div class="showcase">'+film+(id==='pet'?
    '<a class="photo pet" href="'+repo+'" hidden><img alt=""></a><div class="views">'+[0,1,2].map((n,i)=>'<button data-view="'+n+'" aria-pressed="'+(n===petIndex)+'">'+petViews[i]+'</button>').join('')+'</div>':'')+'</div>';
   const links=[];
   if(repo)links.push('<a class="source" href="'+repo+'">GitHub ↗</a>');
-  else links.push('<span class="meta">'+tr('代码未公开','Code not public')+'</span>');
+  if(movie)links.push('<button type="button" data-watch="'+id+'">'+tr('放大演示','View animation')+'</button>');
+  if(id==='meta')links.push('<button type="button" data-watch="meta" data-at="53">'+tr('分光仿真','Optical simulation')+'</button>');
   if(demo){
    const url=new URL(demo,location.href);
    url.searchParams.set('lang',en?'en':'zh');
@@ -108,6 +109,7 @@ document.addEventListener('click',e=>{
    history.replaceState(history.state,'',url);
   }
  }
+ if(b.dataset.watch)window.portfolioLoops.open(b.dataset.watch,b.hasAttribute('data-at')?Number(b.dataset.at):null);
  if(b.dataset.pic)viewPic(b.dataset.pic);
  if(b.hasAttribute('data-plan')){modal(tr('同济大学 · 2024 级微电子培养方案','Tongji · Microelectronics curriculum'),$('#degree').innerHTML);if(en)$$('#modalBody [data-en]').forEach(n=>n.textContent=n.dataset.en)}
  if(b.dataset.field)openCourse(+b.dataset.field);
