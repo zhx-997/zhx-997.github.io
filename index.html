@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://zhx-997.github.io/">
 <meta property="og:title" content="Haoxuan Zeng · 曾浩轩">
 <meta property="og:image" content="https://zhx-997.github.io/haoxuan-zeng.webp">
-<link rel="stylesheet" href="journey/profile.css?v=projects2">
+<link rel="stylesheet" href="journey/profile.css?v=folio3">
 </head>
 <body id="top">
 <a href="#main" class="sr" data-en="Skip to content">跳至正文</a>
@@ -26,29 +26,31 @@
 <main id="main">
 <section id="about" class="wrap hero" aria-labelledby="person">
   <div class="identity">
-  <figure class="portrait"><img src="haoxuan-zeng.webp" fetchpriority="high" alt="曾浩轩 Haoxuan Zeng" width="1447" height="1087"></figure>
-  <div class="bio">
-    <h1 id="person"><span class="family">Haoxuan Zeng</span> <span lang="zh-CN">曾浩轩</span></h1>
-    <p class="affiliation" data-en="Tongji University · School of Electronic and Information Engineering">同济大学电子与信息工程学院</p>
-    <p class="seeking" data-en="I’m a third-year microelectronics student seeking a research internship in digital IC design.">微电子科学与工程专业 2024 级本科生。
-正在寻找数字集成电路设计方向的科研实习。</p>
-    <h2 data-en="Research interests">研究兴趣</h2>
-    <ul class="interests">
-      <li data-en="Digital IC design">数字集成电路设计</li>
-      <li data-en="Computer architecture">计算机体系结构</li>
-      <li data-en="AI accelerators">AI 加速器</li>
-    </ul>
-    <div class="refs intro-links">
-      <a href="https://github.com/zhx-997">GitHub</a>
-      <button type="button" id="print-cv" data-en="Print CV">打印简历</button>
-      <a href="#courses" data-en="Coursework">相关课程</a>
+    <figure class="portrait"><img src="haoxuan-zeng.webp" fetchpriority="high" alt="曾浩轩 Haoxuan Zeng" width="1447" height="1087"></figure>
+    <div class="bio">
+      <h1 id="person"><span class="family">Haoxuan Zeng</span> <span lang="zh-CN">曾浩轩</span></h1>
+      <p class="affiliation" data-en="School of Electronic and Information Engineering, Tongji University">同济大学电子与信息工程学院</p>
+      <p class="degree" data-en="Undergraduate in Microelectronics Science and Engineering, 2024–present">微电子科学与工程专业 · 2024 级本科生</p>
+      <h2 data-en="Research interests">研究兴趣</h2>
+      <ul class="interests">
+        <li data-en="Digital IC design">数字集成电路设计</li>
+        <li data-en="Computer architecture">计算机体系结构</li>
+        <li data-en="AI accelerators">AI 加速器</li>
+      </ul>
+      <div class="refs intro-links">
+        <a href="https://github.com/zhx-997">GitHub</a>
+        <button type="button" id="print-cv" data-en="Print CV">打印简历</button>
+        <a href="#courses" data-en="Coursework">相关课程</a>
+      </div>
+      <div class="print-contact"><a href="https://zhx-997.github.io/">zhx-997.github.io</a>　·　<a href="https://github.com/zhx-997">github.com/zhx-997</a></div>
     </div>
-    <div class="print-contact"><a href="https://zhx-997.github.io/">zhx-997.github.io</a>　·　<a href="https://github.com/zhx-997">github.com/zhx-997</a></div>
-  </div>
   </div>
   <figure class="plate">
-    <button id="view-wiring" type="button" aria-haspopup="dialog" aria-labelledby="wiring-title"><img src="figures/cpu117-wiring.svg" width="1240" height="1040" fetchpriority="high" alt="CPU117 · M1–M5"></button>
-    <figcaption id="wiring-title"><span data-en="CPU117 · RISC-V · M1–M5">CPU117 · 七级 RISC-V 处理器</span><span>50 × 50 µm</span></figcaption>
+    <button id="view-wiring" type="button" aria-haspopup="dialog" aria-describedby="wiring-note"><img src="figures/cpu117-wiring.svg" width="1240" height="1040" fetchpriority="high" alt="CPU117 · M1–M5"></button>
+    <figcaption>
+      <span class="introduction"><span data-en="This is ">这是我带队设计的 RISC-V 处理器 </span><a id="intro-cpu" href="/research/riscv/?lang=zh">CPU117</a><span data-en=", a RISC-V processor I designed with my team.">。</span></span>
+      <span id="wiring-note" data-en="Seven-stage redesign · Five metal layers · 50 × 50 µm">七级版局部布线 · 五层金属 · 50 × 50 µm</span>
+    </figcaption>
   </figure>
 </section>
 <section class="chapter" id="projects"><div class="wrap">
@@ -60,14 +62,17 @@
 <section class="chapter" id="experience"><div class="wrap">
   <div class="heading"><h2 data-en="Research Experience">科研经历</h2></div>
   <div id="history">
-    <article class="pathrow"><div class="dates" data-en="2026">2026 年</div><div>
-      <h3 data-en="Antenna design and computational electromagnetics · Tongji University">天线设计与计算电磁学 · 同济大学</h3>
-      <p data-en="I worked with Prof. Mei Song Tong on AI-assisted antenna design and contributed to manuscript preparation.">在童美松教授指导下，参与 AI 辅助天线设计与论文撰写。</p>
-    </div></article>
-    <article class="pathrow"><div class="dates" data-en="Spring 2026">2026 年春</div><div>
-      <h3 data-en="Research intern · Sino-German College, Tongji University">科研实习 · 同济大学中德学院</h3>
-      <p data-en="I worked on robot motion planning, using diffusion models to generate trajectories and reinforcement learning to train navigation policies.">参与机器人路径规划研究，使用扩散模型生成运动轨迹，用强化学习训练导航策略。</p>
-    </div></article>
+    <article class="pathrow internship">
+      <div class="dates" data-en="Spring 2026">2026 年春</div>
+      <div class="position">
+        <h3 data-en="Robot Motion Planning">机器人路径规划</h3>
+        <p data-en="Research Intern · Sino-German College, Tongji University">科研实习 · 同济大学中德学院</p>
+      </div>
+      <figure class="trajectory">
+        <img src="figures/route-example.svg" width="560" height="200" alt="" loading="lazy">
+        <figcaption data-en="Illustrative path">路径示意图</figcaption>
+      </figure>
+    </article>
   </div>
 </div></section>
 <section class="chapter" id="publications"><div class="wrap">
@@ -96,5 +101,5 @@
     </div></template>
 <dialog id="viewer" aria-labelledby="modalTitle"><div class="modalTop"><span id="modalTitle"></span><button id="close" data-en="Close">关闭</button></div><div id="modalBody"></div></dialog>
 <script src="journey/projects.js?v=print01"></script>
-<script src="journey/content.js?v=projects2"></script>
+<script src="journey/content.js?v=folio3"></script>
 </body></html>

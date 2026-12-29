@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" width="560" height="200" role="img">
+<title>Robot path planning · schematic</title>
+<desc>Illustrative trajectories through a set of obstacles. This drawing uses no experimental measurements.</desc>
+<defs>
+ <pattern id="blocks" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="8" height="8" fill="#e8ebf0"/><path stroke="#c3cbd7" stroke-width="1.2" d="M0 0V8"/></pattern>
+</defs>
+<g fill="url(#blocks)" stroke="#495972" stroke-width="1.7" stroke-linejoin="round">
+ <path d="M13 11H150V36H55V72H13Z"/>
+ <path d="M95 112H154V189H95Z"/>
+ <path d="M211 11H299V59H269V101H211Z"/>
+ <path d="M328 111H392V160H441V189H328Z"/>
+ <path d="M362 11H457V37H362Z"/>
+ <path d="M483 105H547V189H514V133H483Z"/>
+ <path d="M216 174H266V189H216Z"/>
+</g>
+<g fill="none" stroke="#98a4bb" stroke-width="1.9" stroke-linecap="round">
+ <path d="M36 151C54 121 67 75 111 58C185 29 158 151 229 154S295 64 351 61S470 96 524 48"/>
+ <path d="M36 151C61 157 63 101 92 92S158 72 181 109S224 136 256 132S288 93 331 90S443 111 524 48"/>
+ <path d="M36 151C78 115 56 89 118 70S174 129 216 136S295 153 302 105S409 46 460 57S502 53 524 48"/>
+</g>
+<g fill="none" stroke="#2047ad" stroke-linecap="round" stroke-linejoin="round">
+ <path stroke-width="5.2" d="M36 151C62 145 65 80 117 80C177 80 163 145 239 145C307 145 296 76 365 76C427 76 470 87 524 48"/>
+ <circle cx="36" cy="151" r="10" stroke-width="4.5" fill="#fff"/>
+ <circle cx="524" cy="48" r="13" stroke-width="2.8" fill="#fff"/>
+ <circle cx="524" cy="48" r="6.8" fill="#2047ad"/>
+</g>
+<g fill="#2047ad"><path d="M103 71L128 80L103 89Z"/><path d="M398 67L424 77L398 86Z"/></g>
+</svg>
