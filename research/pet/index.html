@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="BA pet, a 3D Desktop Companion with MomoTalk · Haoxuan Zeng">BA pet · 3D 桌宠与桃信 · 曾浩轩</title>
+<meta name="description" content="I built a 3D desktop companion with Python and ModernGL. The character’s hands follow keyboard and mouse input.">
+<link rel="canonical" href="https://zhx-997.github.io/research/pet/">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/journey/profile.css?v=projects2">
+<link rel="stylesheet" href="/journey/article.css?v=projects2">
+<script src="/journey/article.js?v=projects2"></script>
+</head>
+<body class="paper">
+<header class="mast">
+  <a href="/#pet">← <span data-lang="en" lang="en">Haoxuan Zeng</span><span data-lang="zh" lang="zh">曾浩轩</span><span class="return"> / <span data-lang="en" lang="en">Other Projects</span><span data-lang="zh" lang="zh">其他项目</span></span></a>
+  <button type="button" id="switch"><span data-lang="en" lang="en">中文</span><span data-lang="zh" lang="zh">English</span></button>
+</header>
+<main>
+  <article>
+    <h1><span data-lang="en" lang="en">BA pet, a 3D Desktop Companion with MomoTalk</span><span data-lang="zh" lang="zh">BA pet · 3D 桌宠与桃信</span></h1>
+    <p class="credit"><span data-lang="en" lang="en">Personal project · Windows</span><span data-lang="zh" lang="zh">个人项目 · Windows</span></p>
+    <p class="lead"><span data-lang="en" lang="en">I built a 3D desktop companion with Python and ModernGL. The character’s hands follow keyboard and mouse input.</span><span data-lang="zh" lang="zh">我用 Python 和 ModernGL 开发了一个 3D 桌宠，让角色的手部动作跟随键盘和鼠标输入。</span></p>
+    <div class="refs"><a href="https://github.com/zhx-997/dsh-himari-pet"><span data-lang="en" lang="en">Code</span><span data-lang="zh" lang="zh">源码</span></a>
+      <a href="https://github.com/zhx-997/dsh-himari-pet/blob/main/HimariLive/assets/motion.js"><span data-lang="en" lang="en">Documentation</span><span data-lang="zh" lang="zh">技术文档</span></a>
+      <a href="https://github.com/zhx-997/dsh-himari-pet/blob/main/HimariLive/Himari-Hands.mp4"><span data-lang="en" lang="en">Keyboard demo</span><span data-lang="zh" lang="zh">键鼠联动</span></a>
+      <a href="https://github.com/zhx-997/dsh-himari-pet#桃信"><span data-lang="en" lang="en">MomoTalk</span><span data-lang="zh" lang="zh">桃信说明</span></a>
+      <a href="https://github.com/zhx-997/dsh-himari-pet/blob/main/docs/media/Himari-Gestures.mp4"><span data-lang="en" lang="en">Gestures</span><span data-lang="zh" lang="zh">演示视频</span></a></div>
+    <section>
+      <h2><span data-lang="en" lang="en">The MomoTalk chat window</span><span data-lang="zh" lang="zh">桃信聊天窗口</span></h2>
+      <p><span data-lang="en" lang="en">The chat window can send a message to a local plugin over HTTP or talk to the Codex CLI through standard input and output.</span><span data-lang="zh" lang="zh">聊天窗口可以沿两条路径发送消息。一条通过本机 HTTP 接口连接插件，另一条通过标准输入和输出与 Codex CLI 通信。</span></p>
+      <figure class="evidence">
+        <a href="/figures/momotalk.svg" target="_blank" rel="noopener" data-english="/figures/momotalk-en.svg"><img src="/figures/momotalk.svg" alt="桃信聊天窗口的两种本地通信路径" data-en="Two local communication paths for the MomoTalk chat window"></a>
+        <figcaption><span data-lang="en" lang="en">Dashed red arrows trace each reply back to the chat window.</span><span data-lang="zh" lang="zh">红色虚线标出回复返回聊天窗口的路径。</span></figcaption>
+      </figure>
+      
+    </section>
+    <details>
+      <summary><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></summary>
+      <dl class="spec"><div><dt><span data-lang="en" lang="en">Desktop</span><span data-lang="zh" lang="zh">桌面端</span></dt><dd><span data-lang="en" lang="en">Windows · PySide6, ModernGL</span><span data-lang="zh" lang="zh">Windows · PySide6、ModernGL</span></dd></div>
+<div><dt><span data-lang="en" lang="en">Animation</span><span data-lang="zh" lang="zh">角色动画</span></dt><dd><span data-lang="en" lang="en">Skeletal retargeting · Two-bone IK</span><span data-lang="zh" lang="zh">骨骼动作重定向 · 双骨骼逆向运动学</span></dd></div>
+<div><dt><span data-lang="en" lang="en">Interaction</span><span data-lang="zh" lang="zh">交互</span></dt><dd><span data-lang="en" lang="en">12 idle gestures · Keyboard and mouse input</span><span data-lang="zh" lang="zh">12 个待机动作 · 键盘与鼠标联动</span></dd></div>
+<div><dt><span data-lang="en" lang="en">MomoTalk</span><span data-lang="zh" lang="zh">桃信</span></dt><dd><span data-lang="en" lang="en">Proactive notifications and chat · Qwen / Codex</span><span data-lang="zh" lang="zh">主动消息与连续对话 · 千问 / Codex</span></dd></div></dl>
+    </details>
+  </article>
+</main>
+<footer><a href="/#pet">← <span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目列表</span></a><a href="https://github.com/zhx-997/dsh-himari-pet">GitHub ↗</a></footer>
+</body>
+</html>

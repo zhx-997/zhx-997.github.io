@@ -1,16 +1,47 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Radio Interference Localization and Search Planning for a Quadruped Robot</title>
-  <link rel="canonical" href="https://github.com/zhx-997/CUMCM-2026-B">
-  <meta name="robots" content="noindex">
-  <script>
-    const dest = new URL("https://github.com/zhx-997/CUMCM-2026-B",location.href);
-    location.replace(dest.href);
-  </script>
-  <meta http-equiv="refresh" content="0;url=https://github.com/zhx-997/CUMCM-2026-B">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Radio Interference Localization and Search Planning for a Quadruped Robot · Haoxuan Zeng">无线电干扰源的快速自动定位与清除 · 曾浩轩</title>
+<meta name="description" content="We planned where a quadruped robot should take bearings and how it should search for a radio source. Intersecting bearing regions narrowed the search area under ±1° of angular uncertainty.">
+<link rel="canonical" href="https://zhx-997.github.io/research/modeling/">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/journey/profile.css?v=projects2">
+<link rel="stylesheet" href="/journey/article.css?v=projects2">
+<script src="/journey/article.js?v=projects2"></script>
 </head>
-<body><a href="https://github.com/zhx-997/CUMCM-2026-B">Radio Interference Localization and Search Planning for a Quadruped Robot</a></body>
+<body class="paper">
+<header class="mast">
+  <a href="/#model">← <span data-lang="en" lang="en">Haoxuan Zeng</span><span data-lang="zh" lang="zh">曾浩轩</span><span class="return"> / <span data-lang="en" lang="en">Other Projects</span><span data-lang="zh" lang="zh">其他项目</span></span></a>
+  <button type="button" id="switch"><span data-lang="en" lang="en">中文</span><span data-lang="zh" lang="zh">English</span></button>
+</header>
+<main>
+  <article>
+    <h1><span data-lang="en" lang="en">Radio Interference Localization and Search Planning for a Quadruped Robot</span><span data-lang="zh" lang="zh">无线电干扰源的快速自动定位与清除</span></h1>
+    <p class="credit"><span data-lang="en" lang="en">September 2026 · China Undergraduate Mathematical Contest in Modeling · Provincial second prize</span><span data-lang="zh" lang="zh">2026 年 9 月 · 全国大学生数学建模竞赛 · 省级二等奖</span></p>
+    <p class="lead"><span data-lang="en" lang="en">We planned where a quadruped robot should take bearings and how it should search for a radio source. Intersecting bearing regions narrowed the search area under ±1° of angular uncertainty.</span><span data-lang="zh" lang="zh">我们为四足机器人规划测向位置和搜索路径。在测向误差为 ±1° 的条件下，用多次测量的交集缩小干扰源的搜索范围。</span></p>
+    <div class="refs"><a href="https://github.com/zhx-997/CUMCM-2026-B"><span data-lang="en" lang="en">Code</span><span data-lang="zh" lang="zh">源码</span></a>
+      <a href="https://github.com/zhx-997/CUMCM-2026-B/blob/main/tex/report.tex"><span data-lang="en" lang="en">Documentation</span><span data-lang="zh" lang="zh">技术文档</span></a>
+      <a href="https://zhx-997.github.io/CUMCM-2026-B/"><span data-lang="en" lang="en">Interactive demo</span><span data-lang="zh" lang="zh">交互演示</span></a></div>
+    <section>
+      <h2><span data-lang="en" lang="en">Choosing where to search</span><span data-lang="zh" lang="zh">测向后的搜索位置</span></h2>
+      <p><span data-lang="en" lang="en">In case C, three bearing constraints enclose a triangle. A robot at the midpoint of its longest side misses one vertex with its 20 m detection radius. Moving to the center of the smallest enclosing circle puts all three vertices within reach.</span><span data-lang="zh" lang="zh">在算例 C 中，三条测向边界围成了一个三角形。机器人停在最长边中点时，最远的顶点超出了 20 米探测范围。移到最小覆盖圆圆心后，三个顶点都进入了探测范围。</span></p>
+      <figure class="evidence">
+        <a href="/figures/geometry.svg" target="_blank" rel="noopener" data-english="/figures/geometry-en.svg"><img src="/figures/geometry.svg" alt="最长边中点与最小覆盖圆圆心的定位误差比较" data-en="Longest-side midpoint and smallest enclosing circle"></a>
+        <figcaption><span data-lang="en" lang="en">The distance to the farthest vertex drops from 21.52 m to 17.12 m.</span><span data-lang="zh" lang="zh">最远顶点与机器人的距离从 21.52 米降到 17.12 米。</span></figcaption>
+      </figure>
+      
+    </section>
+    <details>
+      <summary><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></summary>
+      <dl class="spec"><div><dt><span data-lang="en" lang="en">Contest</span><span data-lang="zh" lang="zh">赛题</span></dt><dd><span data-lang="en" lang="en">CUMCM 2026 · Problem B</span><span data-lang="zh" lang="zh">2026 年全国大学生数学建模竞赛 B 题</span></dd></div>
+<div><dt><span data-lang="en" lang="en">Bearing uncertainty</span><span data-lang="zh" lang="zh">测向误差</span></dt><dd><span data-lang="en" lang="en">±1°</span><span data-lang="zh" lang="zh">±1°</span></dd></div>
+<div><dt><span data-lang="en" lang="en">Omnidirectional search</span><span data-lang="zh" lang="zh">全向源搜索</span></dt><dd><span data-lang="en" lang="en">7 stations · 968.902 m covering radius</span><span data-lang="zh" lang="zh">七站布局 · 覆盖半径 968.902 米</span></dd></div>
+<div><dt><span data-lang="en" lang="en">Localization</span><span data-lang="zh" lang="zh">定位结果</span></dt><dd><span data-lang="en" lang="en">Worst-case distance, 21.52 m to 17.12 m</span><span data-lang="zh" lang="zh">算例 C 最远距离由 21.52 米降至 17.12 米</span></dd></div></dl>
+    </details>
+  </article>
+</main>
+<footer><a href="/#model">← <span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目列表</span></a><a href="https://github.com/zhx-997/CUMCM-2026-B">GitHub ↗</a></footer>
+</body>
 </html>

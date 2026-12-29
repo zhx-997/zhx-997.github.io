@@ -106,7 +106,7 @@ function preview(slug) {
 }
 function record({slug,id,repo,demo,title,meta,description,result,proof,movie}) {
   const name = text(title[1],title[0]);
-  const heading = repo ? `<a href="${repo}">${name}</a>` : name;
+  const heading = `<a href="/research/${slug}/">${name}</a>`;
   const alias = slug === id ? '' : `<span id="${id}" class="alias"></span>`;
   const demoLink = demo ? [['en','Interactive demo'],['zh','在线动画演示']].map(([lang,label])=>{
     const url = new URL(demo);
@@ -116,7 +116,7 @@ function record({slug,id,repo,demo,title,meta,description,result,proof,movie}) {
   const recordLink = proof ? `<a href="${repo+proof[2]}">${text(proof[1],proof[0])}${icon('external')}</a>` : '';
   const movieLink = movie ? ['en','zh'].map(lang=>`<a data-lang="${lang}" lang="${lang}" href="/?lang=${lang}&demo=${id}#${id}">${lang==='zh'?'观看动画':'View animation'}${icon('external')}</a>`).join('') : '';
   const links = repo
-    ? `<a href="${repo}">GitHub${icon('external')}</a>${recordLink}${demoLink}${movieLink}${preview(slug)}`
+    ? `<a href="/research/${slug}/">${text('Project page','项目简介')}</a><a href="${repo}">GitHub${icon('external')}</a>${recordLink}${demoLink}${movieLink}${preview(slug)}`
     : movieLink;
   return `<article id="${slug}" class="project">
   ${alias}
@@ -145,7 +145,7 @@ page('/awards/',['Honors and Awards','荣誉与奖项'],`<h1>${text('Honors and 
 page('/likes/',['Likes','Likes'],`<h1>Likes</h1>
 <div id="feed"><p class="empty">${text('No posts yet.','暂无动态。')}</p></div>`,'Likes · Haoxuan Zeng · 曾浩轩');
 
-// Preserve old bookmarks without serving the former project articles.
+// Keep redirects for the publication and abstract bookmarks.
 function redirect(slug, target, label) {
   const folder = slug==='publications' ? path.join(out,slug) : path.join(out,'research',slug);
   fs.mkdirSync(folder,{recursive:true});
@@ -172,9 +172,11 @@ function redirect(slug, target, label) {
 </html>
 `);
 }
+const article = require('./articles.cjs');
 for (const p of projects) {
-  if (p.slug === 'pet') continue; // No legacy article.
-  redirect(p.slug,p.id==='meta' ? '/#meta' : p.repo || '/#'+p.id,p.title[1]);
+  const folder = path.join(out,'research',p.slug);
+  fs.mkdirSync(folder,{recursive:true});
+  fs.writeFileSync(path.join(folder,'index.html'),article(p,{domain,text,esc}));
 }
 redirect('pressure','/#pressure','Haoxuan Zeng');
 redirect('publications','/#publications','Haoxuan Zeng');

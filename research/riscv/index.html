@@ -1,16 +1,54 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>CPU117 · Pipelined RISC-V Processor</title>
-  <link rel="canonical" href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU">
-  <meta name="robots" content="noindex">
-  <script>
-    const dest = new URL("https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU",location.href);
-    location.replace(dest.href);
-  </script>
-  <meta http-equiv="refresh" content="0;url=https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="CPU117 · Pipelined RISC-V Processor · Haoxuan Zeng">CPU117 · RISC-V 流水线处理器 · 曾浩轩</title>
+<meta name="description" content="I led the six-stage RISC-V processor project and worked on RTL, synthesis and physical design. After the contest I split instruction fetch into request and response stages. The seven-stage processor passed the same 23 programs in RTL, post-synthesis and post-route simulations.">
+<link rel="canonical" href="https://zhx-997.github.io/research/riscv/">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/journey/profile.css?v=projects2">
+<link rel="stylesheet" href="/journey/article.css?v=projects2">
+<script src="/journey/article.js?v=projects2"></script>
 </head>
-<body><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU">CPU117 · Pipelined RISC-V Processor</a></body>
+<body class="paper">
+<header class="mast">
+  <a href="/#cpu">← <span data-lang="en" lang="en">Haoxuan Zeng</span><span data-lang="zh" lang="zh">曾浩轩</span><span class="return"> / <span data-lang="en" lang="en">Selected Projects</span><span data-lang="zh" lang="zh">代表项目</span></span></a>
+  <button type="button" id="switch"><span data-lang="en" lang="en">中文</span><span data-lang="zh" lang="zh">English</span></button>
+</header>
+<main>
+  <article>
+    <h1><span data-lang="en" lang="en">CPU117 · Pipelined RISC-V Processor</span><span data-lang="zh" lang="zh">CPU117 · RISC-V 流水线处理器</span></h1>
+    <p class="credit"><span data-lang="en" lang="en">Summer 2026 · China College IC Innovation Competition · SoC team lead · Provincial second prize</span><span data-lang="zh" lang="zh">2026 年夏 · 集创赛 SoC 赛道 · 队长 · 省级二等奖</span></p>
+    <p class="lead"><span data-lang="en" lang="en">I led the six-stage RISC-V processor project and worked on RTL, synthesis and physical design. After the contest I split instruction fetch into request and response stages. The seven-stage processor passed the same 23 programs in RTL, post-synthesis and post-route simulations.</span><span data-lang="zh" lang="zh">我带队完成了六级 RISC-V 处理器的设计，参与 RTL 编写、综合和布局布线。赛后，我把取指拆成请求和返回两级。七级版本在 RTL、综合后和布线后仿真中均通过了 23 组测试。</span></p>
+    <div class="refs"><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/tree/main/seven"><span data-lang="en" lang="en">Seven-stage code</span><span data-lang="zh" lang="zh">七级版源码</span></a>
+      <a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/blob/main/seven/README.md#各阶段结果"><span data-lang="en" lang="en">Test results</span><span data-lang="zh" lang="zh">验证记录</span></a>
+      <a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/blob/main/docs/CPU117-seven-stage.tex"><span data-lang="en" lang="en">Documentation</span><span data-lang="zh" lang="zh">技术文档</span></a>
+      <a href="#film"><span data-lang="en" lang="en">Watch demo</span><span data-lang="zh" lang="zh">观看演示</span></a></div>
+    <section>
+      <h2><span data-lang="en" lang="en">A branch that depends on a load</span><span data-lang="zh" lang="zh">加载指令后的分支判断</span></h2>
+      <p><span data-lang="en" lang="en">A branch immediately after a load needs the value being read from memory. The pipeline stalls for one cycle, then forwards the result to the branch comparator one cycle before writeback.</span><span data-lang="zh" lang="zh">分支指令紧跟在加载指令后面，需要用到刚从内存读出的数。流水线停顿一拍，随后把访存结果直接送到分支比较器，提前一拍完成比较。</span></p>
+      <figure class="evidence">
+        <a href="/figures/seven-load-branch.svg" target="_blank" rel="noopener"><img src="/figures/seven-load-branch.svg" alt="七级流水线的加载与分支仿真波形" data-en="Load and branch waveform from the seven-stage pipeline"></a>
+        <figcaption><span data-lang="en" lang="en">A bubble enters at cycle 579. At cycle 580 the comparator sees the loaded value, 171. The load retires at cycle 581.</span><span data-lang="zh" lang="zh">第 579 拍插入气泡。第 580 拍，访存返回的 171 已出现在比较器输入端。第 581 拍，加载指令提交。</span></figcaption>
+      </figure>
+      <div class="refs"><a href="/figures/cpu117-wiring.svg"><span data-lang="en" lang="en">Metal layers</span><span data-lang="zh" lang="zh">五层金属互连</span></a><a href="/figures/seven-placement.svg"><span data-lang="en" lang="en">Cell placement</span><span data-lang="zh" lang="zh">单元布局</span></a></div>
+    </section>
+    <figure id="film">
+      <video controls playsinline muted preload="none" width="1280" height="720" poster="/journey/demo/cpu.jpg" src="/journey/demo/cpu.mp4" aria-describedby="film-caption"></video>
+      <figcaption id="film-caption"><span data-lang="en" lang="en">Following a load through the six- and seven-stage pipelines</span><span data-lang="zh" lang="zh">一条加载指令在六级和七级流水线中的执行过程</span></figcaption>
+      
+    </figure>
+    <details>
+      <summary><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></summary>
+      <dl class="spec"><div><dt><span data-lang="en" lang="en">Competition</span><span data-lang="zh" lang="zh">参赛版</span></dt><dd><span data-lang="en" lang="en">Six stages · RV32I subset · TSMC 65 nm LP</span><span data-lang="zh" lang="zh">六级流水线 · RV32I 子集 · TSMC 65 nm LP</span></dd></div>
+<div><dt><span data-lang="en" lang="en">EDA tools</span><span data-lang="zh" lang="zh">参赛工具</span></dt><dd><span data-lang="en" lang="en">VCS, Verdi, Design Compiler (DC) and Innovus</span><span data-lang="zh" lang="zh">VCS 仿真、Verdi 调试、Design Compiler（DC）综合、Innovus 布局布线</span></dd></div>
+<div><dt><span data-lang="en" lang="en">Redesign</span><span data-lang="zh" lang="zh">赛后重构</span></dt><dd><span data-lang="en" lang="en">Seven stages · SKY130 HD · Yosys and OpenROAD</span><span data-lang="zh" lang="zh">七级流水线 · SKY130 HD · Yosys 综合、OpenROAD 布局布线</span></dd></div>
+<div><dt><span data-lang="en" lang="en">Seven-stage RTL</span><span data-lang="zh" lang="zh">七级验证</span></dt><dd><span data-lang="en" lang="en">23 programs · 5,057 instruction commits checked</span><span data-lang="zh" lang="zh">23 组程序全部通过，核对 5,057 次指令提交</span></dd></div>
+<div><dt><span data-lang="en" lang="en">Physical design</span><span data-lang="zh" lang="zh">七级版图</span></dt><dd><span data-lang="en" lang="en">80 MHz constraint · DRC and LVS clean</span><span data-lang="zh" lang="zh">80 MHz 时钟约束 · DRC、LVS 通过</span></dd></div></dl>
+    </details>
+  </article>
+</main>
+<footer><a href="/#cpu">← <span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目列表</span></a><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU">GitHub ↗</a></footer>
+</body>
 </html>
