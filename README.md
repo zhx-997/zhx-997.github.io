@@ -17,6 +17,8 @@ Undergraduate in Microelectronics Science and Engineering at Tongji University. 
 
 GitHub Pages serves the checked-in HTML. The personal homepage lives in `index.html` and `journey/`. The homepage uses static figures. The Stream72 floorplan follows the macro placement scripts, and the CPU117 image shows standard-cell placement from `seven/figures/data/cells.csv`. The DermTriage figure uses `results/grouped_profile_means.json`. The optical unit cell is candidate 38 for target 0 in the M2 results from `results/b2.npz`. Figure descriptions are embedded in the SVGs.
 
+The cover illustration in `figures/cpu117-wiring.svg` shows a 50 × 50 µm detail around inverter `_6091_` from the seven-stage CPU117 SKY130 HD layout. It projects five metal layers and their vias from `6_final.gds` into an oblique view. Layer spacing and thickness are illustrative. The SVG includes the source file’s SHA-256 digest.
+
 The four project films in `journey/demo/` load when a visitor opens a demo. The sources are Stream72 (`docs/stream72/animation/media/keyword.mp4`), CPU117 (`docs/animation/media/story.mp4`), DermTriage (`docs/application/workstation.mp4`) and MetaGen B2 (`docs/replay/design.mp4`). The homepage uses locally hosted Inter Tight and Newsreader with their SIL OFL licenses in `journey/`.
 
 The homepage and project index share [`journey/projects.js`](journey/projects.js). Keep entries in display order and use `null` for projects without a public repository. After editing the catalog or [`_src/build.cjs`](_src/build.cjs), run `node _src/build.cjs` and commit the regenerated pages and redirects. The page builder uses only built-in Node.js modules. Preview from the repository root with `python -m http.server 8000 --bind 127.0.0.1`.

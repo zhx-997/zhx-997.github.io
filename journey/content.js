@@ -74,7 +74,9 @@ function renderProject({id,repo,demo,report,title,meta,description,result,proof,
  const head='<h3>'+href(repo,pair(title))+'</h3>';
  if(!selected)return '<article class="minor" id="'+id+'">'+head+'<div class="refs">'+links.join('')+'</div></article>';
  const icon='<button class="showcase" type="button" data-info="'+id+'" aria-label="'+pair(caption[id])+'"><img src="figures/'+id+'-print.svg" alt="" width="160" height="160"></button>';
- const text=pair(description)+(result?tr('',' ')+pair(result):'');
+ const emphasis={kwt:'48.19%',cpu:tr('23 组测试','23 tests'),distill:tr('420 万参数','4.2-million-parameter'),meta:'64 × 64'};
+ const summary=pair(description)+(result?tr('',' ')+pair(result):'');
+ const text=summary.replace(emphasis[id],value=>'<strong>'+value+'</strong>');
  return '<article class="feature" id="'+id+'">'+icon+'<div class="project-copy"><div class="title-row">'+head+'<span class="project-date">'+date+'</span></div><div class="byline">'+more.map(s=>'<span>'+s+'</span>').join(' · ')+'</div><p>'+text+'</p><div class="refs">'+links.join('')+'</div></div></article>'
 }
 function fillPage(){
@@ -89,6 +91,11 @@ function fillPage(){
 }
 fillPage();
 $('#print-cv').onclick=()=>window.print();
+$('#view-wiring').onclick=()=>{
+ const note=tr('这张图取自 CPU117 七级处理器的布线版图，展示反相器 _6091_ 周围 50 × 50 µm 的区域。金属层从 M1 到 M5 依次展开，层间距已放大。','A 50 × 50 µm region around inverter _6091_ in the final layout of the seven-stage CPU117. The five metal layers are separated vertically for clarity.');
+ modal(tr('CPU117 · 五层金属互连','CPU117 · Five metal layers'),'<figure class="plate-zoom"><a href="figures/cpu117-wiring.svg" target="_blank" rel="noopener"><img src="figures/cpu117-wiring.svg" alt="CPU117 · M1–M5"></a><figcaption>'+note+'</figcaption></figure><div class="refs">'+
+  href('#cpu',tr('项目介绍','Project'))+href(byId.cpu.repo+'/tree/main/seven',tr('七级版本源码','Seven-stage source'))+href('figures/cpu117-wiring.svg',tr('查看矢量图','Open vector drawing'))+'</div>')
+};
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');if(!b)return;
