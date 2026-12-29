@@ -64,7 +64,7 @@ const projectCatalog = [
   {
     slug: "metasurface",
     id: "meta",
-    repo: null,
+    repo: "https://github.com/zhx-997/metasurface-anchor-diffusion",
     title: ["MetaGen B2 · 光学超表面逆设计","MetaGen B2 · Optical Metasurface Inverse Design","MetaGen B2 · Diffraction · RCWA"],
     facts: [
       ["Task","Optical diffraction · MetaGen B2","任务","光学衍射 · MetaGen B2"],
@@ -75,6 +75,8 @@ const projectCatalog = [
     meta: ["2026 年 12 月起 · 进行中","Since December 2026 · In progress"],
     description: ["给定波长和 49 个衍射级次的目标透射功率，我用多锚点条件扩散模型生成 64 × 64 的二值图案和单元高度。正向网络从 64 个候选中筛出 13 个，再用严格耦合波分析（RCWA）逐一仿真。","Given a wavelength and target power in 49 diffraction orders, my diffusion model generates a 64 × 64 binary pattern and a unit-cell height. A forward model selects 13 of 64 candidates for RCWA simulation."],
     selected: true,
+    report: "/blob/main/docs/architecture.md",
+    proof: ["评估结果","Evaluation","/blob/main/docs/evaluation.md"],
     movie: ["800 nm 分光仿真","800 nm diffraction simulation"],
     chapters: [[0,"目标光斑","Target"],[33.5,"生成与筛选","Generation"],[46,"周期单元","Unit cell"],[53,"模拟光路","Optical path"],[68,"结果对照","Comparison"]]
   },

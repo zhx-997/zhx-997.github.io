@@ -9,7 +9,7 @@ Undergraduate in Microelectronics Science and Engineering at Tongji University. 
 - [CPU117 · Seven-stage RISC-V](https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU)
 - [Stream72 · KWT-1 accelerator on E203](https://github.com/zhx-997/server5-10user)
 - [DermTriage · Grouped multi-teacher distillation](https://github.com/zhx-997/DermTriage)
-- [MetaGen B2 · Optical metasurface inverse design](https://zhx-997.github.io/#meta)
+- [MetaGen B2 · Optical metasurface inverse design](https://github.com/zhx-997/metasurface-anchor-diffusion)
 - [BA pet · 3D desktop companion and MomoTalk](https://github.com/zhx-997/dsh-himari-pet)
 - [CUMCM 2026 · Radio interference localization](https://github.com/zhx-997/CUMCM-2026-B)
 
