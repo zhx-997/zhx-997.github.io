@@ -52,19 +52,8 @@ function fillPage(){
  document.title=tr('Haoxuan Zeng 曾浩轩 · 同济大学','Haoxuan Zeng · Tongji University');
  $$('[data-en]').forEach(n=>{n.dataset.zh??=n.textContent;n.textContent=en?n.dataset.en:n.dataset.zh});
  $('#lang').textContent=tr('EN','中文');$('#lang').setAttribute('aria-label',tr('Switch to English','切换至中文'));
- const timeline=[
-  ['2024 年 9 月','September 2024','同济大学机械与能源工程学院 · 机械大类入学','Mechanical engineering · School of Mechanical Engineering, Tongji University'],
-  ['2025 年','2025','转入微电子科学与工程专业','Transfer to Microelectronics Science and Engineering'],
-  ['2026 年春','Spring 2026','中德学院机器人路径规划实习 · 指导教师靳文瑞','Robot motion planning internship · Sino-German College, with Wenrui Jin'],
-  ['2026 年夏','Summer 2026','集创赛 SoC 赛道 · 六级流水线 CPU117，省级二等奖','Six-stage CPU117 · Provincial second prize in the SoC track'],
-  ['2026 年秋','Fall 2026','嵌入式大赛 ASIC 赛道 · 蜂鸟 E203 上的 KWT-1 加速器','KWT-1 accelerator for Hummingbird E203 · ASIC track, Embedded Systems Contest'],
-  ['2026 年秋','Fall 2026','皮肤镜图像分类 · 多教师知识蒸馏','Multi-teacher knowledge distillation for dermoscopic image classification'],
-  ['2026 年','2026','天线设计与计算电磁学 · 指导教师童美松','Antenna design and computational electromagnetics with Mei Song Tong'],
-  ['2026 年 12 月','December 2026','CPU117 七级流水线重构 · Stream72 整芯片布局布线','CPU117 seven-stage redesign and Stream72 full-chip placement and routing'],
-  ['2026 年 12 月','December 2026','光学超表面逆设计','Inverse design of optical metasurfaces']
- ];
- $('#history').innerHTML=timeline.map(a=>'<article class="pathrow"><div class="dates">'+tr(a[0],a[1])+'</div><h3>'+tr(a[2],a[3])+'</h3></article>').join('');
- $('#work').innerHTML=projectCatalog.map(({id,repo,demo,report,title:titles,facts})=>{
+ const expanded=new Set($$('.feature details[open]').map(el=>el.closest('article').id));
+ function renderProject({id,repo,demo,report,title:titles,meta,description,result,proof,facts}){
   const title=pair(titles);
   const heading=repo?'<a href="'+repo+'">'+title+'</a>':title;
   const specs=facts.map(f=>'<div><dt>'+tr(f[2],f[0])+'</dt><dd>'+tr(f[3],f[1])+'</dd></div>').join('');
@@ -80,8 +69,9 @@ function fillPage(){
    url.searchParams.set('lang',en?'en':'zh');
    links.push('<a href="'+url.href+'">'+tr('在线动画演示','Interactive demo')+' ↗</a>');
   }
-  if(report)links.push('<a href="'+repo+report+'">'+(id==='pet'?tr('动作实现','Motion code'):tr('技术文档','Documentation'))+'</a>');
-  if(id==='cpu'||id==='kwt')links.push('<button data-stop="'+(id==='kwt'?5:6)+'">'+tr('开场特写','Workbench view')+'</button>');
+  if(proof)links.push('<a href="'+repo+proof[2]+'">'+pair(proof)+'</a>');
+  if(report&&report!==proof?.[2])links.push('<a href="'+repo+report+'">'+(id==='pet'?tr('动作实现','Motion code'):tr('技术文档','Documentation'))+'</a>');
+  if(id==='cpu'||id==='kwt')links.push('<button data-stop="'+(id==='kwt'?5:6)+'">'+tr('版图特写','Layout close-up')+'</button>');
   if(id==='cpu')links.push('<a href="figures/seven-load-branch.svg">'+tr('仿真波形','Waveform')+'</a>');
   if(id==='kwt')links.push('<button data-pic="routing.png">'+tr('布线原图','Routing')+'</button>');
   if(id==='distill')links.push('<a href="figures/distillation'+tr('','-en')+'.svg">'+tr('训练流程图','Training diagram')+'</a>');
@@ -91,13 +81,19 @@ function fillPage(){
    '<a href="'+repo+'#桃信">'+tr('桃信说明','MomoTalk')+'</a>',
    '<a href="'+repo+'/blob/main/docs/media/Himari-Gestures.mp4">'+tr('演示视频','Watch demo')+'</a>'
   );
-  return '<article id="'+id+'" class="feature">'+visual+'<div><h3>'+heading+'</h3><div class="kicker">'+titles[2]+'</div><dl class="spec">'+specs+'</dl><div class="refs">'+links.join('')+'</div></div></article>';
- }).join('');
+  const extra='<details'+(expanded.has(id)?' open':'')+'><summary>'+tr('技术细节','Technical details')+'</summary><dl class="spec">'+specs+'</dl></details>';
+  const body='<div class="project-copy"><h3>'+heading+'</h3><div class="byline">'+pair(meta)+'</div><p>'+pair(description)+'</p>'+
+   (result?'<p class="outcome">'+pair(result)+'</p>':'')+'<div class="refs">'+links.join('')+'</div>'+extra+'</div>';
+  return '<article id="'+id+'" class="feature">'+visual+body+'</article>';
+ }
+ $('#work').innerHTML=projectCatalog.filter(p=>p.selected).map(renderProject).join('');
+ $('#more-work').innerHTML=projectCatalog.filter(p=>!p.selected).map(renderProject).join('');
  window.filmPlayer.mount();showPet();window.portfolioLoops.mount();
  const honors=[['2026',tr('全国大学生集成电路创新创业大赛 · 叩持电子 SoC 赛道','China College IC Innovation Competition · SoC'),tr('省级二等奖','Provincial second prize')],['2026',tr('全球校园人工智能算法精英大赛 · AI + 医学','Global Campus AI Algorithm Competition · AI in Medicine'),tr('优胜奖','Merit award')],['2026',tr('全国大学生数学建模竞赛','China Undergraduate Mathematical Contest in Modeling'),tr('省级二等奖','Provincial second prize')],[tr('奖学金','Scholarships'),tr('中国中车株机奖学金','CRRC Zhuzhou Locomotive Scholarship'),''],['',tr('同济大学本科生二等奖学金','Tongji University Second-Class Undergraduate Scholarship'),'']];
  $('#awards').innerHTML=honors.map(a=>'<div class="brief"><span class="dates">'+a[0]+'</span><strong>'+a[1]+'</strong><span>'+a[2]+'</span></div>').join('');
 }
 fillPage();
+$('#print-cv').onclick=()=>window.print();
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('#nav').classList.toggle('show'));
 document.addEventListener('click',e=>{
  if(!e.target.closest('#menu')){$('#menu').setAttribute('aria-expanded','false');$('#nav').classList.remove('show')}

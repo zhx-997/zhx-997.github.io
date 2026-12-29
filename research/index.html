@@ -43,52 +43,64 @@
 </aside>
     <main id="main">
 <h1><span data-lang="en" lang="en">Projects</span><span data-lang="zh" lang="zh">项目记录</span></h1>
-<section class="group"><article id="riscv" class="project">
-  <span id="cpu" class="alias"></span>
-  <div class="note">
-    <h3><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU"><span data-lang="en" lang="en">CPU117, a Pipelined RISC-V Processor</span><span data-lang="zh" lang="zh">CPU117 · RISC-V 流水线处理器</span></a><span class="when"><span data-lang="en" lang="en">2026</span><span data-lang="zh" lang="zh">2026</span></span></h3>
-    <div class="role"><span data-lang="en" lang="en">SoC team lead · Six stages on TSMC 65 nm LP with VCS, Verdi, DC and Innovus · Seven-stage redesign on SKY130 HD</span><span data-lang="zh" lang="zh">SoC 设计队长 · 六级参赛版采用 TSMC 65 nm LP、VCS、Verdi、DC 和 Innovus · 七级重构版采用 SKY130 HD</span></div>
-    <div class="project-links"><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU">GitHub<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="expand plate-link" href="/figures/seven-exit.svg" data-src-zh="/figures/seven-exit.svg" data-src-en="/figures/seven-exit.svg" data-caption-en="CPU117 branch recovery" data-caption-zh="CPU117 分支纠错"><span data-lang="en" lang="en">Branch waveform</span><span data-lang="zh" lang="zh">分支波形</span><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a></div>
-  </div>
-</article>
-<article id="kwt" class="project">
+<section class="group"><article id="kwt" class="project">
   
   <div class="note">
-    <h3><a href="https://github.com/zhx-997/server5-10user"><span data-lang="en" lang="en">KWT-1 Accelerator for Hummingbird E203</span><span data-lang="zh" lang="zh">蜂鸟 E203 上的 KWT-1 加速器</span></a><span class="when"><span data-lang="en" lang="en">Fall 2026</span><span data-lang="zh" lang="zh">2026 年秋</span></span></h3>
-    <div class="role"><span data-lang="en" lang="en">ASIC team lead · Competition design on SMIC 40 nm HVT with VCS and DC · Stream72 redesign on Nangate45</span><span data-lang="zh" lang="zh">ASIC 设计队长 · 参赛版采用 SMIC 40 nm HVT、VCS 和 DC · 赛后重构的 Stream72 采用 Nangate45</span></div>
-    <div class="project-links"><a href="https://github.com/zhx-997/server5-10user">GitHub<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="expand plate-link" href="/figures/routing.png" data-src-zh="/figures/routing.png" data-src-en="/figures/routing.png" data-caption-en="E203 and Stream72 after routing" data-caption-zh="蜂鸟 E203 与 Stream72 整机布线"><span data-lang="en" lang="en">Chip layout</span><span data-lang="zh" lang="zh">整机布线图</span><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a></div>
+    <h3><a href="https://github.com/zhx-997/server5-10user"><span data-lang="en" lang="en">KWT-1 Accelerator for Keyword Spotting</span><span data-lang="zh" lang="zh">KWT-1 关键词识别加速器</span></a></h3>
+    <div class="role"><span data-lang="en" lang="en">Fall 2026 · Embedded Chip and System Design Contest · ASIC team lead</span><span data-lang="zh" lang="zh">2026 年秋 · 嵌入式大赛 ASIC 赛道 · 队长</span></div>
+    <p><span data-lang="en" lang="en">Our team accelerated the first linear layer of KWT-1’s feed-forward network on the Hummingbird E203. I helped design the MAC unit, ran synthesis in Design Compiler and analyzed timing across process corners.</span><span data-lang="zh" lang="zh">我们为蜂鸟 E203 设计了一款加速器，用于 KWT-1 前馈网络的第一个线性层。我参与乘加单元设计，使用 Design Compiler 完成逻辑综合，并分析不同工艺角下的时序。</span></p>
+    <p><span data-lang="en" lang="en">In our post-contest Stream72 design, grouped prefetching improved simulated throughput by 48.19% over loading all data up front. Both runs used the same 4 × 16 array and 24 fixed tasks.</span><span data-lang="zh" lang="zh">赛后重构的 Stream72 采用分组预取，计算可以在数据全部装载前开始。在同一 4 × 16 阵列上仿真 24 项固定任务，吞吐量比全部装载后再取数提高了 48.19%。</span></p>
+    <div class="project-links"><a href="https://github.com/zhx-997/server5-10user">GitHub<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/zhx-997/server5-10user/blob/main/analysis/stream72/README.md#固定任务的阵列对照"><span data-lang="en" lang="en">Throughput comparison</span><span data-lang="zh" lang="zh">吞吐量对照</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="expand plate-link" href="/figures/routing.png" data-src-zh="/figures/routing.png" data-src-en="/figures/routing.png" data-caption-en="E203 and Stream72 after routing" data-caption-zh="蜂鸟 E203 与 Stream72 整机布线"><span data-lang="en" lang="en">Chip layout</span><span data-lang="zh" lang="zh">整机布线图</span><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a></div>
+  </div>
+</article>
+<article id="riscv" class="project">
+  <span id="cpu" class="alias"></span>
+  <div class="note">
+    <h3><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU"><span data-lang="en" lang="en">CPU117 · Pipelined RISC-V Processor</span><span data-lang="zh" lang="zh">CPU117 · RISC-V 流水线处理器</span></a></h3>
+    <div class="role"><span data-lang="en" lang="en">Summer 2026 · China College IC Innovation Competition · SoC team lead · Provincial second prize</span><span data-lang="zh" lang="zh">2026 年夏 · 集创赛 SoC 赛道 · 队长 · 省级二等奖</span></div>
+    <p><span data-lang="en" lang="en">I led the design of a six-stage RISC-V processor with dynamic branch prediction. I worked on the RTL, logic synthesis, and place and route.</span><span data-lang="zh" lang="zh">我带队设计了支持动态分支预测的六级 RISC-V 处理器，参与 RTL 设计、逻辑综合和布局布线。</span></p>
+    <p><span data-lang="en" lang="en">After the contest, I split instruction fetch into request and response stages. The seven-stage design passed all 23 test programs in RTL, post-synthesis and post-route simulations.</span><span data-lang="zh" lang="zh">赛后，我把取指请求和指令返回拆成两级。七级版本在 RTL、综合后和布线后仿真中均通过全部 23 组测试。</span></p>
+    <div class="project-links"><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU">GitHub<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/blob/main/seven/README.md#各阶段结果"><span data-lang="en" lang="en">Test results</span><span data-lang="zh" lang="zh">验证记录</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="expand plate-link" href="/figures/seven-exit.svg" data-src-zh="/figures/seven-exit.svg" data-src-en="/figures/seven-exit.svg" data-caption-en="CPU117 branch recovery" data-caption-zh="CPU117 分支纠错"><span data-lang="en" lang="en">Branch waveform</span><span data-lang="zh" lang="zh">分支波形</span><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a></div>
   </div>
 </article>
 <article id="distillation" class="project">
   <span id="distill" class="alias"></span>
   <div class="note">
-    <h3><a href="https://github.com/zhx-997/DermTriage"><span data-lang="en" lang="en">Grouped Multi-Teacher Distillation for Melanoma Classification</span><span data-lang="zh" lang="zh">基于多教师分组蒸馏的黑色素瘤图像分类</span></a><span class="when"><span data-lang="en" lang="en">Fall 2026</span><span data-lang="zh" lang="zh">2026 年秋</span></span></h3>
-    <div class="role"><span data-lang="en" lang="en">DermTriage · Student network design</span><span data-lang="zh" lang="zh">DermTriage · 学生网络设计</span></div>
-    <div class="project-links"><a href="https://github.com/zhx-997/DermTriage">GitHub<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="expand plate-link" href="/figures/distillation-en.svg" data-src-zh="/figures/distillation.svg" data-src-en="/figures/distillation-en.svg" data-caption-en="Grouped multi-teacher distillation" data-caption-zh="多教师分组蒸馏"><span data-lang="en" lang="en">Training diagram</span><span data-lang="zh" lang="zh">训练流程图</span><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a></div>
+    <h3><a href="https://github.com/zhx-997/DermTriage"><span data-lang="en" lang="en">DermTriage · Dermoscopic Image Classification</span><span data-lang="zh" lang="zh">DermTriage · 皮肤镜图像分类</span></a></h3>
+    <div class="role"><span data-lang="en" lang="en">Fall 2026 · AI in Medicine · Student network design</span><span data-lang="zh" lang="zh">2026 年秋 · AI + 医学赛道 · 学生网络设计</span></div>
+    <p><span data-lang="en" lang="en">I designed the lightweight student network and worked with a senior student to reproduce OrthKD’s two-teacher distillation method. Our competition entry used a single convolutional network.</span><span data-lang="zh" lang="zh">我负责设计轻量学生网络，和学长一起复现了 OrthKD 的双教师蒸馏方法。团队参赛时使用了单个卷积神经网络。</span></p>
+    <p><span data-lang="en" lang="en">After the competition, I built a three-teacher prototype and tested training and model export. Only the 4.2-million-parameter MobileNetV3-Large student runs at inference time.</span><span data-lang="zh" lang="zh">赛后，我实现了三教师分组蒸馏原型，完成了训练和模型导出的功能验证。推理时只运行约 420 万参数的 MobileNetV3-Large。</span></p>
+    <div class="project-links"><a href="https://github.com/zhx-997/DermTriage">GitHub<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/zhx-997/DermTriage/blob/main/docs/grouped.md"><span data-lang="en" lang="en">Distillation experiments</span><span data-lang="zh" lang="zh">分组蒸馏实验</span><svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="expand plate-link" href="/figures/distillation-en.svg" data-src-zh="/figures/distillation.svg" data-src-en="/figures/distillation-en.svg" data-caption-en="Grouped multi-teacher distillation" data-caption-zh="多教师分组蒸馏"><span data-lang="en" lang="en">Training diagram</span><span data-lang="zh" lang="zh">训练流程图</span><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a></div>
+  </div>
+</article>
+<article id="metasurface" class="project">
+  <span id="meta" class="alias"></span>
+  <div class="note">
+    <h3><span data-lang="en" lang="en">Inverse Design of Optical Metasurfaces</span><span data-lang="zh" lang="zh">光学超表面逆设计</span></h3>
+    <div class="role"><span data-lang="en" lang="en">Since December 2026 · In progress</span><span data-lang="zh" lang="zh">2026 年 12 月起 · 进行中</span></div>
+    <p><span data-lang="en" lang="en">I use conditional diffusion to generate unit-cell patterns and heights for target diffraction responses on MetaGen B2. I evaluate candidate designs with rigorous coupled-wave analysis (RCWA).</span><span data-lang="zh" lang="zh">我在 MetaGen B2 任务上使用条件扩散模型，根据目标衍射响应生成超表面单元的图案与高度，再用严格耦合波分析（RCWA）计算候选结构的衍射响应。</span></p>
+    
+    <div class="project-links"><span class="when"><span data-lang="en" lang="en">Code not public</span><span data-lang="zh" lang="zh">代码未公开</span></span></div>
   </div>
 </article>
 <article id="pet" class="project">
   
   <div class="note">
     <h3><a href="https://github.com/zhx-997/dsh-himari-pet"><span data-lang="en" lang="en">BA pet, a 3D Desktop Companion with MomoTalk</span><span data-lang="zh" lang="zh">BA pet · 3D 桌宠与桃信</span></a></h3>
-    <div class="role">Python · ModernGL · Three.js · PySide6</div>
+    <div class="role"><span data-lang="en" lang="en">Personal project · Windows</span><span data-lang="zh" lang="zh">个人项目 · Windows</span></div>
+    <p><span data-lang="en" lang="en">I built a 3D desktop companion with Python and ModernGL. The character’s hands follow keyboard and mouse input.</span><span data-lang="zh" lang="zh">我用 Python 和 ModernGL 开发了一个 3D 桌宠，让角色的手部动作跟随键盘和鼠标输入。</span></p>
+    
     <div class="project-links"><a href="https://github.com/zhx-997/dsh-himari-pet">GitHub<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
   </div>
 </article>
 <article id="modeling" class="project">
   <span id="model" class="alias"></span>
   <div class="note">
-    <h3><a href="https://github.com/zhx-997/CUMCM-2026-B"><span data-lang="en" lang="en">Radio Interference Localization and Search Planning for a Quadruped Robot</span><span data-lang="zh" lang="zh">无线电干扰源的快速自动定位与清除</span></a><span class="when"><span data-lang="en" lang="en">Fall 2026</span><span data-lang="zh" lang="zh">2026 年秋</span></span></h3>
-    <div class="role"><span data-lang="en" lang="en">Mathematical Contest in Modeling · Problem B · Provincial Second Prize</span><span data-lang="zh" lang="zh">全国大学生数学建模竞赛 · B 题 · 省级二等奖</span></div>
+    <h3><a href="https://github.com/zhx-997/CUMCM-2026-B"><span data-lang="en" lang="en">Radio Interference Localization and Search Planning for a Quadruped Robot</span><span data-lang="zh" lang="zh">无线电干扰源的快速自动定位与清除</span></a></h3>
+    <div class="role"><span data-lang="en" lang="en">September 2026 · China Undergraduate Mathematical Contest in Modeling · Provincial second prize</span><span data-lang="zh" lang="zh">2026 年 9 月 · 全国大学生数学建模竞赛 · 省级二等奖</span></div>
+    <p><span data-lang="en" lang="en">We planned where a quadruped robot should take bearings and how it should search for a radio source. Intersecting bearing regions narrowed the search area under ±1° of angular uncertainty.</span><span data-lang="zh" lang="zh">我们为四足机器人规划测向位置和搜索路径。在测向误差为 ±1° 的条件下，用多次测量的交集缩小干扰源的搜索范围。</span></p>
+    
     <div class="project-links"><a href="https://github.com/zhx-997/CUMCM-2026-B">GitHub<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a data-lang="en" lang="en" href="https://zhx-997.github.io/CUMCM-2026-B/?lang=en">Interactive demo<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a data-lang="zh" lang="zh" href="https://zhx-997.github.io/CUMCM-2026-B/?lang=zh">在线动画演示<svg class="icon external" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="expand plate-link" href="/figures/geometry-en.svg" data-src-zh="/figures/geometry.svg" data-src-en="/figures/geometry-en.svg" data-caption-en="Radio source localization" data-caption-zh="无线电干扰源定位"><span data-lang="en" lang="en">Search geometry</span><span data-lang="zh" lang="zh">定位几何图</span><svg class="icon zoom" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6m-6 0H3v-6"/></svg></a></div>
-  </div>
-</article>
-<article id="metasurface" class="project">
-  <span id="meta" class="alias"></span>
-  <div class="note">
-    <h3><span data-lang="en" lang="en">Inverse Design of Optical Metasurfaces with Conditional Diffusion</span><span data-lang="zh" lang="zh">基于条件扩散模型的光学超表面逆设计</span><span class="when"><span data-lang="en" lang="en">December 2026</span><span data-lang="zh" lang="zh">2026 年 12 月</span></span></h3>
-    <div class="role"><span data-lang="en" lang="en">MetaGen B2 · Diffusion and RCWA</span><span data-lang="zh" lang="zh">MetaGen B2 · 扩散模型与电磁仿真</span></div>
-    <div class="project-links"><span class="when"><span data-lang="en" lang="en">Code not public</span><span data-lang="zh" lang="zh">代码未公开</span></span></div>
   </div>
 </article></section>
     </main>

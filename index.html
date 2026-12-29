@@ -5,26 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf9f5">
 <title>Haoxuan Zeng 曾浩轩 · 同济大学</title>
-<meta name="description" content="曾浩轩，同济大学微电子科学与工程专业本科生。研究兴趣为数字集成电路设计和 AI 加速器。Haoxuan Zeng, Tongji University. Digital IC design and AI accelerators.">
+<meta name="description" content="曾浩轩，同济大学微电子科学与工程专业本科生。研究兴趣为数字集成电路设计、计算机体系结构和 AI 加速器。Haoxuan Zeng, Tongji University. Digital IC design and AI accelerators.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23161512'/%3E%3Cpath d='M12 16v32m0-16h15m0-16v32m8-32h17L35 48h17' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://zhx-997.github.io/">
 <meta property="og:title" content="Haoxuan Zeng · 曾浩轩">
 <meta property="og:image" content="https://zhx-997.github.io/haoxuan-zeng.webp">
 <link rel="stylesheet" href="journey/site.css?v=scroll4">
 <link rel="stylesheet" href="journey/prologue.css?v=scroll5">
-<link rel="preload" as="fetch" crossorigin="anonymous" href="journey/signal-0.mp4" fetchpriority="low">
+<link rel="stylesheet" href="journey/profile.css?v=academic1">
 </head>
 <body id="top">
 <a href="#main" class="sr" data-en="Skip to content">跳至正文</a>
 <header><div class="wrap mast">
-  <a class="name" href="#top"><b>Haoxuan Zeng</b><span data-en="Digital IC / AI · Tongji University">数字设计与 AI · 同济大学</span></a>
+  <a class="name" href="#top"><b>Haoxuan Zeng</b><span data-en="Tongji University">同济大学</span></a>
   <nav id="nav" aria-label="栏目 / Sections">
     <a href="#about" data-en="About">关于我</a>
-    <a href="#journey" data-en="Journey">历程</a>
-    <a href="#experience" data-en="Experience">经历</a>
     <a href="#projects" data-en="Projects">项目</a>
-    <a href="#courses" data-en="Courses">课程</a>
+    <a href="#experience" data-en="Research">科研</a>
+    <a href="#publications" data-en="Abstract">会议摘要</a>
     <a href="#honors" data-en="Honors">荣誉</a>
+    <a href="#journey" data-en="Journey">历程</a>
     <a href="https://zhx-997.github.io/likes/">Likes</a>
   </nav>
   <button id="lang" aria-label="Switch to English" lang="en">EN</button>
@@ -32,43 +32,69 @@
   <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu / 导航"><svg width="23" height="20" viewBox="0 0 23 20"><path d="M1 6h21M1 14h21" stroke="currentColor" stroke-width="1.5"/></svg></button>
 </div></header>
 <main id="main">
-<section id="about" class="wrap hero">
-  <div class="bio">
-    <div class="kicker" data-en="Digital IC design / AI accelerators">数字集成电路设计 / AI 加速器</div>
-    <h1>Haoxuan Zeng <span lang="zh-CN">曾浩轩</span></h1>
-    <p data-en="I’m a microelectronics undergraduate at Tongji University, interested in digital IC design and AI accelerators. I led the team that built CPU117, a six-stage RISC-V processor that won a provincial second prize in the SoC track of the China College IC Innovation Competition. After the contest, I split instruction fetch into two stages and took the seven-stage design through place and route.">我是同济大学微电子科学与工程专业的本科生，研究兴趣是数字集成电路设计与 AI 加速器。我带队设计了六级 RISC-V 处理器 CPU117，获得集创赛 SoC 赛道省级二等奖。赛后，我把取指拆成两级，完成了七级版本的布局布线。</p>
-    <dl class="profile-facts">
-      <div><dt data-en="Processor">处理器</dt><dd data-en="CPU117 · RISC-V · Seven-stage pipeline">CPU117 · RISC-V · 七级流水线</dd></div>
-      <div><dt data-en="Accelerator">加速器</dt><dd data-en="Hummingbird E203 · KWT-1 · 8 × 16 MAC array">蜂鸟 E203 · KWT-1 · 8 × 16 乘加阵列</dd></div>
-      <div><dt data-en="Tools">设计工具</dt><dd>VCS · Verdi · Design Compiler · Innovus</dd></div>
-      <div><dt data-en="Open flow">开源流程</dt><dd>SKY130 · Yosys · OpenROAD</dd></div>
-    </dl>
-    <div class="actions"><a href="#projects" class="button filled" data-en="Projects">项目</a><a href="#journey" class="button" data-en="Journey">个人历程</a></div>
-  </div>
+<section id="about" class="wrap hero" aria-labelledby="person">
   <figure class="portrait"><img src="haoxuan-zeng.webp" fetchpriority="high" alt="曾浩轩 Haoxuan Zeng" width="1447" height="1087"></figure>
+  <div class="bio">
+    <h1 id="person">Haoxuan Zeng <span lang="zh-CN">曾浩轩</span></h1>
+    <p class="affiliation" data-en="School of Electronic and Information Engineering, Tongji University">同济大学电子与信息工程学院</p>
+    <p data-en="I’m a third-year undergraduate in Microelectronics Science and Engineering. I’m looking for a research internship in digital IC design.">我是微电子科学与工程专业 2024 级本科生，目前在寻找数字集成电路设计方向的科研实习机会。</p>
+    <h2 data-en="Research interests">研究兴趣</h2>
+    <ul class="interests">
+      <li data-en="Digital IC design">数字集成电路设计</li>
+      <li data-en="Computer architecture">计算机体系结构</li>
+      <li data-en="AI accelerators">AI 加速器</li>
+    </ul>
+    <div class="refs intro-links">
+      <a href="https://github.com/zhx-997">GitHub ↗</a>
+      <button type="button" id="print-cv" data-en="Print / Save as PDF">打印简历 / 存为 PDF</button>
+      <a href="#courses" data-en="Coursework">相关课程</a>
+      <a href="#journey" data-en="My journey">个人历程</a>
+    </div>
+    <div class="print-contact"><a href="https://zhx-997.github.io/">zhx-997.github.io</a>　·　<a href="https://github.com/zhx-997">github.com/zhx-997</a></div>
+  </div>
 </section>
+<section class="chapter" id="projects"><div class="wrap">
+  <div class="heading"><h2 data-en="Selected Projects">代表项目</h2>
+    <div class="jump"><a href="#kwt">KWT-1</a><a href="#cpu">CPU117</a><a href="#distill">DermTriage</a></div>
+  </div>
+  <div id="work"></div>
+</div></section>
+<section class="chapter" id="experience"><div class="wrap">
+  <div class="heading"><h2 data-en="Research Experience">科研经历</h2></div>
+  <div id="history">
+    <article class="pathrow"><div class="dates" data-en="2026">2026 年</div><div>
+      <h3 data-en="Antenna design and computational electromagnetics · Tongji University">天线设计与计算电磁学 · 同济大学</h3>
+      <p data-en="I worked with Prof. Mei Song Tong on AI-assisted antenna design and contributed to manuscript preparation.">在童美松教授指导下，参与 AI 辅助天线设计与论文撰写。</p>
+    </div></article>
+    <article class="pathrow"><div class="dates" data-en="Spring 2026">2026 年春</div><div>
+      <h3 data-en="Research intern · Sino-German College, Tongji University">科研实习 · 同济大学中德学院</h3>
+      <p data-en="I worked on robot motion planning, using diffusion models to generate trajectories and reinforcement learning to train navigation policies.">参与机器人路径规划研究，使用扩散模型生成运动轨迹，用强化学习训练导航策略。</p>
+    </div></article>
+  </div>
+</div></section>
+<section class="chapter" id="publications"><div class="wrap">
+  <div class="heading"><h2 data-en="Conference Abstract">会议摘要</h2></div>
+  <article class="pathrow" id="pressure"><div class="dates">PIERS 2027<br><span data-en="Daejeon, South Korea">韩国大田</span></div>
+    <div><h3 lang="en">A Passive Dual-Mode Differential Pressure Sensor Based on a Micro-Pyramid PDMS Spacer</h3>
+    <p><strong>Hao Xuan Zeng</strong>, Mei Song Tong <span class="accept" data-en="Abstract accepted">摘要已接收</span></p></div>
+  </article>
+</div></section>
+<section class="chapter" id="honors"><div class="wrap">
+  <div class="heading"><h2 data-en="Honors &amp; Awards">荣誉与奖项</h2><a class="textlink" href="https://zhx-997.github.io/awards/" data-en="All awards ↗">奖项记录 ↗</a></div>
+  <div id="awards"></div>
+</div></section>
+<section class="chapter" id="other"><div class="wrap">
+  <div class="heading"><h2 data-en="Other Projects">其他项目</h2><a class="textlink" href="https://zhx-997.github.io/research/" data-en="Project index ↗">项目索引 ↗</a></div>
+  <div id="more-work"></div>
+</div></section>
 <section id="journey" aria-label="个人历程 / Journey">
   <div id="stage">
     <div id="frame" aria-hidden="true"><div id="macro"></div><div id="seek-image"></div></div>
-    <div id="tools"><a href="#experience" data-en="Skip">跳过</a></div>
+    <div id="tools"><a href="#top" data-en="Back to top">回到顶部</a></div>
     <div id="voice"><h2 data-en="Mechanical engineering">机械大类入学</h2><p data-en="Tongji University · School of Mechanical Engineering">同济大学机械与能源工程学院</p></div>
     <div id="period" data-en="September 2024">2024 年 9 月</div>
   </div>
 </section>
-<section class="chapter" id="experience"><div class="wrap">
-  <div class="heading"><h2 data-en="Experience">经历</h2></div>
-  <div id="history"></div>
-</div></section>
-<section class="chapter" id="projects"><div class="wrap">
-  <div class="heading"><h2 data-en="Projects">项目</h2><span class="kicker" data-en="Selected work">精选项目</span></div>
-  <div id="work"></div>
-  <div class="refs"><a href="https://github.com/zhx-997?tab=repositories" data-en="All GitHub repositories ↗">全部 GitHub 仓库 ↗</a></div>
-</div></section>
-
-<section class="chapter" id="honors"><div class="wrap">
-  <div class="heading"><h2 data-en="Honors">荣誉与奖项</h2><span class="kicker" data-en="Competitions &amp; scholarships">竞赛与奖学金</span></div>
-  <div id="awards"></div><div class="refs"><a href="https://zhx-997.github.io/awards/" data-en="Honors archive">奖项记录</a></div>
-</div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Haoxuan Zeng</span><a href="https://github.com/zhx-997">GitHub</a><a href="https://www.tongji.edu.cn/" data-en="Tongji University">同济大学</a><a href="#top" data-en="Back to top">回到顶部</a></div></footer>
 <template id="degree"><div class="planbody">
@@ -79,12 +105,12 @@
       <div class="refs"><a href="https://est.tongji.edu.cn/xgk/list.htm" data-en="Department overview">系所介绍</a><a href="https://see.tongji.edu.cn/__local/2/D0/E6/BC34E2580CEB504C545871D2858_9F312AF0_28BAE.pdf#page=4" data-en="Selected courses (PDF)">学院课程选列（PDF）</a></div>
     </div></template>
 <dialog id="viewer" aria-labelledby="modalTitle"><div class="modalTop"><span id="modalTitle"></span><button id="close" data-en="Close">关闭</button></div><div id="modalBody"></div></dialog>
-<script src="journey/projects.js?v=1228p-model-demo"></script>
+<script src="journey/projects.js?v=academic1"></script>
 <script src="journey/player.js?v=1228p"></script>
 <script src="journey/specimens.js?v=die1"></script>
 <script src="journey/gallery.js?v=die1"></script>
 <script src="journey/details.js?v=1228p"></script>
-<script src="journey/content.js?v=die2"></script>
+<script src="journey/content.js?v=academic1"></script>
 <script src="journey/signal.js?v=signal3"></script>
-<script src="journey/journey.js?v=scroll5"></script>
+<script src="journey/journey.js?v=academic1"></script>
 </body></html>

@@ -104,31 +104,26 @@ function preview(slug) {
   const intl = ['distillation','modeling'].includes(slug)?cn.replace('.svg','-en.svg'):cn;
   return `<a class="expand plate-link" href="${intl}" data-src-zh="${cn}" data-src-en="${intl}" data-caption-en="${esc(altEn)}" data-caption-zh="${esc(altZh)}">${text(en,zh)}${icon('zoom')}</a>`;
 }
-const dates = {
-  kwt:['Fall 2026','2026 年秋'],
-  riscv:['2026','2026'],
-  distillation:['Fall 2026','2026 年秋'],
-  modeling:['Fall 2026','2026 年秋'],
-  metasurface:['December 2026','2026 年 12 月']
-};
-function record({slug,id,repo,demo,title}) {
+function record({slug,id,repo,demo,title,meta,description,result,proof}) {
   const name = text(title[1],title[0]);
   const heading = repo ? `<a href="${repo}">${name}</a>` : name;
   const alias = slug === id ? '' : `<span id="${id}" class="alias"></span>`;
-  const date = dates[slug] ? `<span class="when">${pair(dates[slug])}</span>` : '';
   const demoLink = demo ? [['en','Interactive demo'],['zh','在线动画演示']].map(([lang,label])=>{
     const url = new URL(demo);
     url.searchParams.set('lang',lang);
     return `<a data-lang="${lang}" lang="${lang}" href="${url.href}">${label}${icon('external')}</a>`;
   }).join('') : '';
+  const recordLink = proof ? `<a href="${repo+proof[2]}">${text(proof[1],proof[0])}${icon('external')}</a>` : '';
   const links = repo
-    ? `<a href="${repo}">GitHub${icon('external')}</a>${demoLink}${preview(slug)}`
+    ? `<a href="${repo}">GitHub${icon('external')}</a>${recordLink}${demoLink}${preview(slug)}`
     : `<span class="when">${text('Code not public','代码未公开')}</span>`;
   return `<article id="${slug}" class="project">
   ${alias}
   <div class="note">
-    <h3>${heading}${date}</h3>
-    <div class="role">${pair(roles[slug] || title[2])}</div>
+    <h3>${heading}</h3>
+    <div class="role">${text(meta[1],meta[0])}</div>
+    <p>${text(description[1],description[0])}</p>
+    ${result?`<p>${text(result[1],result[0])}</p>`:''}
     <div class="project-links">${links}</div>
   </div>
 </article>`;
@@ -140,13 +135,6 @@ const awards = [
 ];
 const scholarships = `<ul class="bullets"><li>${text('CRRC Zhuzhou Locomotive Scholarship','中国中车株机奖学金')}</li><li>${text('Second-Class Undergraduate Scholarship, Tongji University','同济大学本科生二等奖学金')}</li></ul>`;
 const prizes=`<ul class="awards">${awards.map(([id,en,zh,a,b])=>`<li><time>2026</time><div><a href="${index[id].repo}">${text(en,zh)}</a><br><strong>${text(a,b)}</strong></div></li>`).join('')}</ul>`;
-const roles = {
-  kwt: ['ASIC team lead · Competition design on SMIC 40 nm HVT with VCS and DC · Stream72 redesign on Nangate45','ASIC 设计队长 · 参赛版采用 SMIC 40 nm HVT、VCS 和 DC · 赛后重构的 Stream72 采用 Nangate45'],
-  riscv: ['SoC team lead · Six stages on TSMC 65 nm LP with VCS, Verdi, DC and Innovus · Seven-stage redesign on SKY130 HD','SoC 设计队长 · 六级参赛版采用 TSMC 65 nm LP、VCS、Verdi、DC 和 Innovus · 七级重构版采用 SKY130 HD'],
-  metasurface: ['MetaGen B2 · Diffusion and RCWA','MetaGen B2 · 扩散模型与电磁仿真'],
-  distillation: ['DermTriage · Student network design','DermTriage · 学生网络设计'],
-  modeling:['Mathematical Contest in Modeling · Problem B · Provincial Second Prize','全国大学生数学建模竞赛 · B 题 · 省级二等奖']
-};
 // Keep the same project order and public links as the homepage.
 page('/research/',['Projects','项目记录'],`<h1>${text('Projects','项目记录')}</h1>
 <section class="group">${projects.map(record).join('\n')}</section>`,'Digital IC design, machine learning, software, mathematical modeling and optical metasurfaces by Haoxuan Zeng, Tongji University.');
@@ -187,5 +175,5 @@ for (const p of projects) {
   if (p.slug === 'pet') continue; // No legacy article.
   redirect(p.slug,p.repo || '/#'+p.id,p.title[1]);
 }
-redirect('pressure','/','Haoxuan Zeng');
-redirect('publications','/','Haoxuan Zeng');
+redirect('pressure','/#pressure','Haoxuan Zeng');
+redirect('publications','/#publications','Haoxuan Zeng');

@@ -11,10 +11,10 @@ const script=[
  [6.5,10.35,'navigation',2026,['春季','Spring'],['机器人路径规划','Robot navigation'],['中德学院实习 · 用扩散模型生成轨迹，用强化学习训练导航策略。','Internship at the Sino-German College. Diffusion for trajectory generation and reinforcement learning for navigation.']],
  [11,14.7,'cpu117',2026,['夏季','Summer'],['六级流水线 CPU117','Six-stage CPU117'],['带队设计 RISC-V 处理器，获集创赛 SoC 赛道省级二等奖。','Led the RISC-V team to a provincial second prize in the SoC track.']],
  [15.5,19.36,'modeling',2026,['9 月','September'],['无线电干扰源定位','Radio localization'],['五次测向将覆盖半径缩至 10.69 米。全国大学生数学建模竞赛省级二等奖。','Five bearings narrowed the radius to 10.69 m. Provincial second prize in mathematical modeling.']],
- [20,23.52,'distillation',2026,['秋季','Fall'],['皮肤镜图像分类','Dermoscopic images'],['用三个教师模型训练轻量分类器，获 AI + 医学赛道优胜奖。','Distilled three teacher models into a compact classifier. Merit award in AI and Medicine.']],
+ [20,23.52,'distillation',2026,['秋季','Fall'],['皮肤镜图像分类','Dermoscopic images'],['负责轻量学生网络设计。团队以单个卷积网络参赛，获 AI + 医学赛道优胜奖。','I designed the student network. Our single-CNN entry earned a merit award in AI in Medicine.']],
  [24,27.95,'stream72',2026,['11 月','November'],['KWT-1 加速器','KWT-1 accelerator'],['蜂鸟 E203 上的 12 项仿真全部通过，152,064 个写回字逐位一致。','All 12 Hummingbird E203 simulations passed. 152,064 output words matched bit for bit.']],
  [28.5,32.3,'antenna',2026,['',''],['天线设计','Antenna design'],['在童美松教授指导下参与 AI 辅助天线设计与论文撰写。图为半波振子方向图。','AI-assisted antenna design and writing with Prof. Mei Song Tong. A half-wave dipole pattern is shown.']],
- [33,37.28,'optics',2026,dec,['超表面逆设计','Metasurface design'],['两步去噪生成 64 × 64 图案，用 RCWA 复核 13 个候选结构。','Two denoising steps per 64 × 64 pattern. Checked 13 candidates with RCWA.']],
+ [33,37.28,'optics',2026,dec,['超表面逆设计','Metasurface design'],['用条件扩散模型生成候选图案，再用 RCWA 仿真计算衍射响应。','I generate candidate patterns with conditional diffusion and simulate their diffraction response with RCWA.']],
  [38,41.95,'metal',2026,dec,['Stream72 版图','Stream72 layout'],['重构 KWT-1 加速器，保留 72 块 SRAM 宏，完成整芯片布局布线。','Routed the redesigned KWT-1 accelerator with all 72 SRAM macros in place.']],
  [42.5,45.94,'placement',2026,dec,['CPU117 从六级到七级','From six stages to seven'],['将取指拆成两级，IF1 发出请求，IF2 接收指令。','CPU117 now fetches in two stages. IF1 sends the request and IF2 receives the instruction.']],
  [47,49.15,'layout',2026,dec,['七级 CPU117 版图','The CPU117 layout'],['23 组程序全部通过，版图通过 DRC 和 LVS 检查。图为版图渲染。','All 23 test programs passed. The layout shown here cleared both DRC and LVS.']],
@@ -179,6 +179,11 @@ addEventListener('hashchange',jump);
 document.addEventListener('visibilitychange',()=>{instant=true;request()});
 $('#viewer').addEventListener('close',request);
 motion.addEventListener?.('change',reflow);
+// Project details change the journey’s position without a window resize.
+if(window.ResizeObserver){
+ const layout=new ResizeObserver(measure);
+ document.querySelectorAll('#about,.chapter').forEach(el=>layout.observe(el))
+}
 measure();label(0);
 document.fonts.ready.then(reflow);
 if(location.hash)requestAnimationFrame(jump);
