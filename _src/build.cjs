@@ -114,7 +114,7 @@ function record({slug,id,repo,demo,title,meta,description,result,proof,movie}) {
     return `<a data-lang="${lang}" lang="${lang}" href="${url.href}">${label}${icon('external')}</a>`;
   }).join('') : '';
   const recordLink = proof ? `<a href="${repo+proof[2]}">${text(proof[1],proof[0])}${icon('external')}</a>` : '';
-  const movieLink = movie ? ['en','zh'].map(lang=>`<a data-lang="${lang}" lang="${lang}" href="/?lang=${lang}#${id}">${lang==='zh'?'观看动画':'View animation'}${icon('external')}</a>`).join('') : '';
+  const movieLink = movie ? ['en','zh'].map(lang=>`<a data-lang="${lang}" lang="${lang}" href="/?lang=${lang}&demo=${id}#${id}">${lang==='zh'?'观看动画':'View animation'}${icon('external')}</a>`).join('') : '';
   const links = repo
     ? `<a href="${repo}">GitHub${icon('external')}</a>${recordLink}${demoLink}${movieLink}${preview(slug)}`
     : movieLink;

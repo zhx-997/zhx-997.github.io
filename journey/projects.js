@@ -17,8 +17,8 @@ const projectCatalog = [
     ],
     selected: true,
     meta: ["2026 年秋 · 嵌入式大赛 ASIC 赛道 · 队长","Fall 2026 · Embedded Chip and System Design Contest · ASIC team lead"],
-    description: ["我们为蜂鸟 E203 设计了一款加速器，用于 KWT-1 前馈网络的第一个线性层。我参与乘加单元设计，使用 Design Compiler 完成逻辑综合，并分析不同工艺角下的时序。","Our team accelerated the first linear layer of KWT-1’s feed-forward network on the Hummingbird E203. I helped design the MAC unit, ran synthesis in Design Compiler and analyzed timing across process corners."],
-    result: ["赛后重构的 Stream72 采用分组预取，计算可以在数据全部装载前开始。在同一 4 × 16 阵列上仿真 24 项固定任务，吞吐量比全部装载后再取数提高了 48.19%。","In our post-contest Stream72 design, grouped prefetching improved simulated throughput by 48.19% over loading all data up front. Both runs used the same 4 × 16 array and 24 fixed tasks."],
+    description: ["我参与设计蜂鸟 E203 加速器的乘加单元，用 Design Compiler 完成综合，分析不同工艺角下的时序。","I helped design the multiply–accumulate unit for KWT-1 on the Hummingbird E203, ran synthesis in Design Compiler and analyzed critical paths across process corners."],
+    result: ["赛后在同一 4 × 16 阵列上仿真 24 项任务，分组预取比一次性装载的吞吐量高 48.19%。","After the contest, grouped prefetching increased simulated throughput by 48.19% over loading all data first, using the same 4 × 16 array and 24 tasks."],
     proof: ["吞吐量对照","Throughput comparison","/blob/main/analysis/stream72/README.md#固定任务的阵列对照"],
     movie: ["从语音输入到关键词识别","From speech input to keyword prediction"]
   },
@@ -37,8 +37,8 @@ const projectCatalog = [
     ],
     selected: true,
     meta: ["2026 年夏 · 集创赛 SoC 赛道 · 队长 · 省级二等奖","Summer 2026 · China College IC Innovation Competition · SoC team lead · Provincial second prize"],
-    description: ["我带队设计了支持动态分支预测的六级 RISC-V 处理器，参与 RTL 设计、逻辑综合和布局布线。","I led the design of a six-stage RISC-V processor with dynamic branch prediction. I worked on the RTL, logic synthesis, and place and route."],
-    result: ["赛后，我把取指请求和指令返回拆成两级。七级版本在 RTL、综合后和布线后仿真中均通过全部 23 组测试。","After the contest, I split instruction fetch into request and response stages. The seven-stage design passed all 23 test programs in RTL, post-synthesis and post-route simulations."],
+    description: ["我带队设计了支持动态分支预测的六级 RISC-V 处理器，参与 RTL 设计、综合和布局布线。","I led the design of a six-stage RISC-V processor with dynamic branch prediction and worked on RTL, synthesis, and place and route."],
+    result: ["赛后将取指拆为请求和返回两级。七级版本在 RTL、综合后和布线后仿真中均通过 23 组测试。","I then split instruction fetch into request and response stages. The seven-stage design passed all 23 tests in RTL, post-synthesis and post-route simulations."],
     proof: ["验证记录","Test results","/blob/main/seven/README.md#各阶段结果"],
     movie: ["一条加载指令从取指到写回","A load instruction from fetch to writeback"]
   },
@@ -56,8 +56,8 @@ const projectCatalog = [
     ],
     selected: true,
     meta: ["2026 年秋 · AI + 医学赛道 · 学生网络设计","Fall 2026 · AI in Medicine · Student network design"],
-    description: ["我负责设计轻量学生网络，和学长一起复现了 OrthKD 的双教师蒸馏方法。团队参赛时使用了单个卷积神经网络。","I designed the lightweight student network and worked with a senior student to reproduce OrthKD’s two-teacher distillation method. Our competition entry used a single convolutional network."],
-    result: ["赛后，我实现了三教师分组蒸馏原型，完成了训练和模型导出的功能验证。推理时只运行约 420 万参数的 MobileNetV3-Large。","After the competition, I built a three-teacher prototype and tested training and model export. Only the 4.2-million-parameter MobileNetV3-Large student runs at inference time."],
+    description: ["我负责轻量学生网络设计，和学长复现了 OrthKD 双教师蒸馏方法。参赛版本采用单个卷积网络。","I designed the student network and reproduced OrthKD with a senior student. Our competition entry used a single convolutional network."],
+    result: ["赛后实现的三教师蒸馏原型在推理时只运行约 420 万参数的 MobileNetV3-Large。","After the contest, I tested training and export for a three-teacher prototype. Only the 4.2-million-parameter MobileNetV3-Large student runs at inference."],
     proof: ["分组蒸馏实验","Distillation experiments","/blob/main/docs/grouped.md"],
     movie: ["皮肤镜工作站模拟与模型推理","Simulated dermoscopy workstation and inference"]
   },
@@ -72,8 +72,8 @@ const projectCatalog = [
       ["Screening","On all 10 development targets, the shortlist retained the best of 64 candidates as ranked by RCWA.","候选筛选","在 10 个开发目标上，筛选结果均保留了 64 个候选中 RCWA 误差最低的结构。"],
       ["Design error","The mean relative L1 error was 53.843% across the 10 development targets. None met the 10% threshold.","设计误差","10 个开发目标的平均相对 L1 误差为 53.843%，达到 10% 误差阈值的目标为 0 个。"]
     ],
-    meta: ["2026 年 12 月起 · 进行中","Since December 2026 · In progress"],
-    description: ["给定波长和 49 个衍射级次的目标透射功率，我用多锚点条件扩散模型生成 64 × 64 的二值图案和单元高度。正向网络从 64 个候选中筛出 13 个，再用严格耦合波分析（RCWA）逐一仿真。","Given a wavelength and target power in 49 diffraction orders, my diffusion model generates a 64 × 64 binary pattern and a unit-cell height. A forward model selects 13 of 64 candidates for RCWA simulation."],
+    meta: ["2026 年 12 月至今 · 进行中","Since December 2026 · In progress"],
+    description: ["给定波长和 49 个衍射级次的目标透射功率，我用条件扩散模型生成 64 × 64 二值图案和单元高度。正向网络从 64 个候选中选出 13 个，再用严格耦合波分析（RCWA）逐一仿真。","Given a wavelength and target power in 49 diffraction orders, my diffusion model generates a 64 × 64 binary pattern and a unit-cell height. A forward model selects 13 of 64 candidates for RCWA simulation."],
     selected: true,
     report: "/blob/main/docs/architecture.md",
     proof: ["评估结果","Evaluation","/blob/main/docs/evaluation.md"],
