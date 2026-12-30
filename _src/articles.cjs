@@ -110,7 +110,7 @@ module.exports = function article(p, {domain, text, esc}) {
       </figure>`;
   }
   const gallery=note.extras?`
-    <section class="layout-figures ${id}">
+    <section class="layout-figures ${id}"${id==='kwt'?' id="routing"':''}>
       <h2>${both(note.gallery)}</h2>
       <div class="sheets">
       ${note.extras.map(([file,w,h,zh,en])=>illustration('/figures/'+file,[zh,en],[zh,en],null,` width="${w}" height="${h}" loading="lazy" decoding="async"`)).join('\n      ')}
@@ -144,6 +144,15 @@ module.exports = function article(p, {domain, text, esc}) {
       ${animation(example[2],example.slice(3),id==='model'?{height:548,english:'coverage-motion-en.svg'}:{})}
     </section>`:'';
   const gestures=id==='pet'?`
+    <section id="desktop">
+      <h2>${text('Desktop roaming and reminders','桌面漫游与主动提醒')}</h2>
+      ${animation('himari-roam.webp',['小人移动到桌面另一侧，停下后弹出提醒。','The companion moves across the desktop and stops to show a reminder.'],{width:480,height:384})}
+    </section>
+    <section id="live">
+      <h2>${text('Keyboard, mouse and facial animation','直播工作台 · 键鼠联动与面捕')}</h2>
+      <p>${text('The desktop app sends keyboard and mouse events to the avatar. The camera tracker converts 478 facial landmarks into head pose, gaze and expression parameters for an OBS overlay. The example below uses the built-in test sequence and a sample editor scene.','直播工作台根据键鼠输入驱动手部动作，从摄像头画面的 478 个面部关键点估计头部姿态、视线和表情，再把角色叠加到 OBS 画面里。下图用工作台的预设动作演示这两种联动，背景为代码编辑示例。')}</p>
+      ${animation('himari-live.webp',['右下角的角色随输入敲键、移动鼠标、转头和眨眼。','The lower-right overlay shows typing, mouse use, head turns and blinking.'],{width:480,height:384})}
+    </section>
     <section class="gestures">
       <h2>${text('Desktop interaction','桌面交互')}</h2>
       <div class="sheets">
@@ -153,12 +162,27 @@ module.exports = function article(p, {domain, text, esc}) {
       <button type="button" id="pause-gestures" class="toggle-motion" hidden></button>
     </section>`:'';
   const process = id==='meta'?`
+    <section id="structure">
+      <h2>${text('How the unit-cell pattern changes','单元图案如何变化')}</h2>
+      <p>${text('The animation follows anchor 38 at 800 nm. Each of the 4,096 pixels has a continuous value during denoising. At a threshold of 0.5, the first update changes 307 pixels and the second changes 1,251. The final mask assigns 2,006 pixels to silica and leaves the rest as air.','以 800 nm 入射光下的 38 号锚点为例。去噪时，64 × 64 个像素各有一个连续值。以 0.5 为阈值对比相邻两帧，第一次去噪改变了 307 格，第二次改变了 1,251 格。最终有 2,006 格达到阈值，对应二氧化硅，其余位置为空气。')}</p>
+      ${animation('meta-pattern.svg',['深色表示材料区域，h 为网络预测的单元高度。','Dark pixels indicate silica in the final mask. The height channel gives h.'],{width:960,height:540,english:'meta-pattern-en.svg'})}
+    </section>
+    <section id="relief">
+      <h2>${text('From a mask to a periodic array','从二值图案到周期阵列')}</h2>
+      <p>${text('The pattern determines where silica is present. The height channel sets one thickness for all the material in a cell. For this design the thickness is 1.0105 μm and the period is 2.86 μm. The animation repeats the same cell in both directions to show a 3 × 3 section of the array.','二值图案决定哪里有二氧化硅，高度通道决定这一单元内所有材料区域的统一厚度。这个样本的结构高度为 1.0105 μm，周期为 2.86 μm。动图沿两个方向重复同一个单元，展示周期阵列中的 3 × 3 个单元。')}</p>
+      ${animation('meta-relief.webp',['蓝色结构由 38 号候选的二值图案和高度重建，虚线标出一个周期。','The blue relief uses the mask and height of candidate 38. The dashed outline marks one period.'],{width:864,height:486})}
+    </section>
     <section id="architecture">
-      <h2>${text('Two-step generation from geometric anchors','从几何锚点到两步生成')}</h2>
-      <p>${text('I kept the SongUNet backbone from MetaGen and changed how sampling starts. K-means supplies the starting patterns. During training I align each pattern with its nearest anchor under periodic shifts and use both geometry and RCWA feedback to update the generator.','我沿用 MetaGen 的 SongUNet 主干，重新设计了采样起点和去噪流程。训练时，先对图案做周期平移，找到最匹配的几何锚点，再用几何监督和 RCWA 仿真反馈更新同一个生成器。')}</p>
-      ${illustration('/figures/b2-system.svg',['多锚点条件扩散架构，实线表示数据流，虚线表示参数更新。','Multi-anchor conditional diffusion. Solid arrows track data, dashed arrows track parameter updates.'],['推理时固定网络参数，64 个锚点共用同一个生成器。','At inference, all 64 anchors share one frozen generator.'],'b2-system-en.svg')}
+      <h2>${text('Multi-anchor truncated diffusion','多锚点截断扩散')}</h2>
+      <p>${text('I kept MetaGen’s SongUNet backbone and adapted the multi-anchor truncated diffusion method from DiffusionDrive. At inference, I add Gaussian noise with a standard deviation of 0.5 to each anchor to retain its overall shape. The network denoises once at each of two noise levels (σ = 0.5 and 0.25), conditioned on the incident wavelength and target transmitted power in 49 diffraction orders.','我沿用 MetaGen 的 SongUNet 主干，借鉴 DiffusionDrive 的多锚点截断扩散方法。推理时，我给每个几何锚点加入标准差为 0.5 的高斯噪声，保留原有的轮廓信息。模型以入射波长和 49 个衍射级次的目标透射功率为条件，在两个噪声等级（σ = 0.5、0.25）下各去噪一次。')}</p>
+      <p>${text('During training, I matched each pattern to its nearest geometric anchor under periodic shifts and updated the generator using geometric supervision and feedback from RCWA simulations.','训练时，我通过周期平移为每个图案匹配最接近的几何锚点，再用几何监督和 RCWA 仿真反馈更新生成器。')}</p>
+      ${illustration('/figures/b2-system.svg',['多锚点截断扩散架构，实线表示数据流，虚线表示参数更新。','Multi-anchor truncated diffusion. Solid arrows track data, dashed arrows track parameter updates.'],['推理时固定网络参数，64 个锚点共用同一个生成器。','At inference, all 64 anchors share one frozen generator.'],'b2-system-en.svg')}
       ${animation('meta-system.gif',['从几何监督到电磁反馈，再到候选筛选。','Training with geometry and electromagnetic feedback, followed by candidate screening.'],{width:1280,height:720})}
       ${animation('meta-denoising.gif',['38 号锚点经过两次去噪，得到单元图案和高度。','Two denoising steps turn anchor 38 into a unit-cell pattern and height.'],{width:1152,height:488})}
+    </section>`:id==='cpu'?`
+    <section id="eda">
+      <h2>${text('Six-stage competition design · TSMC 65 nm LP','六级参赛版 · 台积电 65 nm LP')}</h2>
+      ${animation('cpu-flow.svg',['从 Verilog 设计、仿真调试、逻辑综合到布局布线和时序检查。','The competition flow from Verilog to physical design and timing checks.'],{width:960,height:960,english:'cpu-flow-en.svg'})}
     </section>`:id==='distill'?`
     <section id="architecture">
       <h2>${text('Two teachers and one student','两个教师，一个学生')}</h2>
@@ -168,7 +192,7 @@ module.exports = function article(p, {domain, text, esc}) {
     <section id="momotalk">
       <h2>${text('From a desktop bubble to a conversation','从桌面气泡到桃信对话')}</h2>
       <p>${text('The character moves on her own. Drag to move her, click to hear a line if a local voice pack is installed, or double-click to continue in MomoTalk. With proactive messages enabled, Codex can suggest a follow-up to a recent task. Unread suggestions shrink into an envelope after 45 seconds.','小人会在桌面上自动移动，也可以用鼠标拖到别处。单击会弹出台词，装上本地语音包后还会播放配音。开启 Codex 主动消息后，她会根据近期任务给出建议。气泡停留 45 秒后收成信封，点开就能继续聊。')}</p>
-      ${illustration('/figures/momotalk.png',['桃信聊天窗口示例','MomoTalk conversation example'],['点击消息气泡或双击桌宠打开桃信。千问和 Codex 各自保留对话与草稿。','Open MomoTalk from a message or by double-clicking the companion. Each model has its own history and draft.'])}
+      ${animation('momotalk-chat.svg',['桃信对话示例。输入「你好」并发送，随后收到回复。','A sample conversation in MomoTalk. The user types and sends a greeting and receives a reply.'],{width:480,height:384})}
     </section>`:'';
   const viewer=`<dialog id="figure-view" aria-labelledby="figure-caption">
     <div class="modalTop">

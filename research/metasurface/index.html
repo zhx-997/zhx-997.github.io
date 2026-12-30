@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-en="MetaGen B2 · Optical Metasurface Inverse Design · Haoxuan Zeng">MetaGen B2 · 光学超表面逆设计 · 曾浩轩</title>
-<meta name="description" content="I designed a two-step conditional diffusion architecture for optical metasurface inverse design. Across 10 development targets, it generated 64 candidates per target with a median speedup of 46.03× over a 100-step MetaGen baseline trained from scratch. I used K-means to extract 64 geometric anchors from existing patterns. Starting from each anchor, the model predicts a pattern and height in two denoising steps, conditioned on the wavelength and target power distribution. Including candidate screening and electromagnetic simulation, the median end-to-end speedup was 5.06×.">
+<meta name="description" content="I designed a multi-anchor truncated diffusion model for optical metasurface inverse design. I clustered existing unit-cell patterns by shape with K-means and used the 64 cluster centers as geometric anchors. Given an incident wavelength and a target power distribution, the model starts from the noisy anchors and generates 64 candidate patterns and their heights in two denoising steps. Across 10 design targets, the median speedup over a 100-step MetaGen baseline I trained from scratch was 46.03× for generation and 5.06× including screening and electromagnetic simulation.">
 <link rel="canonical" href="https://zhx-997.github.io/research/metasurface/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/journey/profile.css?v=figures4">
@@ -21,16 +21,37 @@
   <article>
     <h1><span data-lang="en" lang="en">MetaGen B2 · Optical Metasurface Inverse Design</span><span data-lang="zh" lang="zh">MetaGen B2 · 光学超表面逆设计</span></h1>
     <p class="credit"><span data-lang="en" lang="en">Since December 2026 · In progress</span><span data-lang="zh" lang="zh">2026 年 12 月至今 · 进行中</span></p>
-    <p class="lead"><span data-lang="en" lang="en">I designed a two-step conditional diffusion architecture for optical metasurface inverse design. Across 10 development targets, it generated 64 candidates per target with a median speedup of 46.03× over a 100-step MetaGen baseline trained from scratch. I used K-means to extract 64 geometric anchors from existing patterns. Starting from each anchor, the model predicts a pattern and height in two denoising steps, conditioned on the wavelength and target power distribution. Including candidate screening and electromagnetic simulation, the median end-to-end speedup was 5.06×.</span><span data-lang="zh" lang="zh">我设计了一套基于几何锚点的两步条件扩散架构，用于光学超表面逆设计。与自行训练的百步 MetaGen 基线相比，模型生成 64 个候选结构的中位加速比为 46.03 倍。我用 K-means 从已有图案中提取 64 个几何锚点。模型根据波长和目标分光比例，从各个锚点出发，经过两步去噪生成单元图案和高度。在 10 组分光目标上，计入候选筛选和电磁仿真后，全流程的中位加速比为 5.06 倍。</span></p>
+    <p class="lead"><span data-lang="en" lang="en">I designed a multi-anchor truncated diffusion model for optical metasurface inverse design. I clustered existing unit-cell patterns by shape with K-means and used the 64 cluster centers as geometric anchors. Given an incident wavelength and a target power distribution, the model starts from the noisy anchors and generates 64 candidate patterns and their heights in two denoising steps. Across 10 design targets, the median speedup over a 100-step MetaGen baseline I trained from scratch was 46.03× for generation and 5.06× including screening and electromagnetic simulation.</span><span data-lang="zh" lang="zh">我设计了一套用于光学超表面逆设计的多锚点截断扩散模型。通过 K-means 对已有单元图案进行聚类，我选取了 64 个聚类中心作为几何锚点。给定入射波长和目标分光比例，模型从加噪后的锚点出发，经两步去噪生成 64 组候选图案及其高度。在 10 组分光目标上，相比自行训练的百步 MetaGen 基线，候选生成的中位加速比为 46.03 倍，计入筛选和电磁仿真后，全流程的中位加速比为 5.06 倍。</span></p>
     <div class="refs"><a href="https://github.com/zhx-997/metasurface-anchor-diffusion"><span data-lang="en" lang="en">Code</span><span data-lang="zh" lang="zh">源码</span></a>
       <a href="https://github.com/zhx-997/metasurface-anchor-diffusion/blob/main/docs/evaluation.md"><span data-lang="en" lang="en">Evaluation</span><span data-lang="zh" lang="zh">评估结果</span></a>
       <a href="https://github.com/zhx-997/metasurface-anchor-diffusion/blob/main/docs/architecture.md"><span data-lang="en" lang="en">Architecture</span><span data-lang="zh" lang="zh">架构</span></a>
       <a href="#film"><span data-lang="en" lang="en">Animation</span><span data-lang="zh" lang="zh">演示动图</span></a></div>
+    <section id="structure">
+      <h2><span data-lang="en" lang="en">How the unit-cell pattern changes</span><span data-lang="zh" lang="zh">单元图案如何变化</span></h2>
+      <p><span data-lang="en" lang="en">The animation follows anchor 38 at 800 nm. Each of the 4,096 pixels has a continuous value during denoising. At a threshold of 0.5, the first update changes 307 pixels and the second changes 1,251. The final mask assigns 2,006 pixels to silica and leaves the rest as air.</span><span data-lang="zh" lang="zh">以 800 nm 入射光下的 38 号锚点为例。去噪时，64 × 64 个像素各有一个连续值。以 0.5 为阈值对比相邻两帧，第一次去噪改变了 307 格，第二次改变了 1,251 格。最终有 2,006 格达到阈值，对应二氧化硅，其余位置为空气。</span></p>
+      <figure class="motion">
+      <button type="button" class="enlarge" aria-haspopup="dialog">
+        <img src="/figures/meta-pattern.svg" data-english="/figures/meta-pattern-en.svg" loading="lazy" width="960" height="540" alt="深色表示材料区域，h 为网络预测的单元高度。" data-en="Dark pixels indicate silica in the final mask. The height channel gives h.">
+      </button>
+      <figcaption><span class="motion-label"><span data-lang="en" lang="en">Dark pixels indicate silica in the final mask. The height channel gives h.</span><span data-lang="zh" lang="zh">深色表示材料区域，h 为网络预测的单元高度。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
+    </figure>
+    </section>
+    <section id="relief">
+      <h2><span data-lang="en" lang="en">From a mask to a periodic array</span><span data-lang="zh" lang="zh">从二值图案到周期阵列</span></h2>
+      <p><span data-lang="en" lang="en">The pattern determines where silica is present. The height channel sets one thickness for all the material in a cell. For this design the thickness is 1.0105 μm and the period is 2.86 μm. The animation repeats the same cell in both directions to show a 3 × 3 section of the array.</span><span data-lang="zh" lang="zh">二值图案决定哪里有二氧化硅，高度通道决定这一单元内所有材料区域的统一厚度。这个样本的结构高度为 1.0105 μm，周期为 2.86 μm。动图沿两个方向重复同一个单元，展示周期阵列中的 3 × 3 个单元。</span></p>
+      <figure class="motion">
+      <button type="button" class="enlarge" aria-haspopup="dialog">
+        <img src="/figures/meta-relief.webp" loading="lazy" width="864" height="486" alt="蓝色结构由 38 号候选的二值图案和高度重建，虚线标出一个周期。" data-en="The blue relief uses the mask and height of candidate 38. The dashed outline marks one period.">
+      </button>
+      <figcaption><span class="motion-label"><span data-lang="en" lang="en">The blue relief uses the mask and height of candidate 38. The dashed outline marks one period.</span><span data-lang="zh" lang="zh">蓝色结构由 38 号候选的二值图案和高度重建，虚线标出一个周期。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
+    </figure>
+    </section>
     <section id="architecture">
-      <h2><span data-lang="en" lang="en">Two-step generation from geometric anchors</span><span data-lang="zh" lang="zh">从几何锚点到两步生成</span></h2>
-      <p><span data-lang="en" lang="en">I kept the SongUNet backbone from MetaGen and changed how sampling starts. K-means supplies the starting patterns. During training I align each pattern with its nearest anchor under periodic shifts and use both geometry and RCWA feedback to update the generator.</span><span data-lang="zh" lang="zh">我沿用 MetaGen 的 SongUNet 主干，重新设计了采样起点和去噪流程。训练时，先对图案做周期平移，找到最匹配的几何锚点，再用几何监督和 RCWA 仿真反馈更新同一个生成器。</span></p>
+      <h2><span data-lang="en" lang="en">Multi-anchor truncated diffusion</span><span data-lang="zh" lang="zh">多锚点截断扩散</span></h2>
+      <p><span data-lang="en" lang="en">I kept MetaGen’s SongUNet backbone and adapted the multi-anchor truncated diffusion method from DiffusionDrive. At inference, I add Gaussian noise with a standard deviation of 0.5 to each anchor to retain its overall shape. The network denoises once at each of two noise levels (σ = 0.5 and 0.25), conditioned on the incident wavelength and target transmitted power in 49 diffraction orders.</span><span data-lang="zh" lang="zh">我沿用 MetaGen 的 SongUNet 主干，借鉴 DiffusionDrive 的多锚点截断扩散方法。推理时，我给每个几何锚点加入标准差为 0.5 的高斯噪声，保留原有的轮廓信息。模型以入射波长和 49 个衍射级次的目标透射功率为条件，在两个噪声等级（σ = 0.5、0.25）下各去噪一次。</span></p>
+      <p><span data-lang="en" lang="en">During training, I matched each pattern to its nearest geometric anchor under periodic shifts and updated the generator using geometric supervision and feedback from RCWA simulations.</span><span data-lang="zh" lang="zh">训练时，我通过周期平移为每个图案匹配最接近的几何锚点，再用几何监督和 RCWA 仿真反馈更新生成器。</span></p>
       <figure class="evidence">
-        <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/b2-system.svg" alt="多锚点条件扩散架构，实线表示数据流，虚线表示参数更新。" data-en="Multi-anchor conditional diffusion. Solid arrows track data, dashed arrows track parameter updates." data-english="/figures/b2-system-en.svg"></button>
+        <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/b2-system.svg" alt="多锚点截断扩散架构，实线表示数据流，虚线表示参数更新。" data-en="Multi-anchor truncated diffusion. Solid arrows track data, dashed arrows track parameter updates." data-english="/figures/b2-system-en.svg"></button>
         <figcaption><span data-lang="en" lang="en">At inference, all 64 anchors share one frozen generator.</span><span data-lang="zh" lang="zh">推理时固定网络参数，64 个锚点共用同一个生成器。</span></figcaption>
       </figure>
       <figure class="motion">
@@ -64,7 +85,7 @@
     <section class="technical">
       <h2><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></h2>
       <dl class="spec"><div><dt><span data-lang="en" lang="en">Task</span><span data-lang="zh" lang="zh">输入与输出</span></dt><dd><span data-lang="en" lang="en">Wavelength and 49 power targets → 64 × 64 binary pattern and unit-cell height</span><span data-lang="zh" lang="zh">根据波长和 49 个衍射级次的目标透射功率，生成 64 × 64 二值图案和单元高度。</span></dd></div>
-<div><dt><span data-lang="en" lang="en">Generation</span><span data-lang="zh" lang="zh">生成过程</span></dt><dd><span data-lang="en" lang="en">64 geometric anchors · Two denoising steps</span><span data-lang="zh" lang="zh">64 个几何锚点 · 两步去噪</span></dd></div>
+<div><dt><span data-lang="en" lang="en">Generation</span><span data-lang="zh" lang="zh">生成过程</span></dt><dd><span data-lang="en" lang="en">Truncated diffusion · 64 geometric anchors · Two denoising steps</span><span data-lang="zh" lang="zh">多锚点截断扩散 · 64 个几何锚点 · 两步去噪</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Screening</span><span data-lang="zh" lang="zh">候选筛选</span></dt><dd><span data-lang="en" lang="en">On all 10 development targets, the shortlist retained the best of 64 candidates as ranked by RCWA.</span><span data-lang="zh" lang="zh">在 10 个开发目标上，筛选结果均保留了 64 个候选中 RCWA 误差最低的结构。</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Generation time</span><span data-lang="zh" lang="zh">候选生成耗时</span></dt><dd><span data-lang="en" lang="en">48.328 s → 1.048 s for 64 candidates · Median time across 10 targets</span><span data-lang="zh" lang="zh">生成 64 个候选的耗时中位数从 48.328 秒降至 1.048 秒。</span></dd></div>
 <div><dt><span data-lang="en" lang="en">End-to-end time</span><span data-lang="zh" lang="zh">全流程耗时</span></dt><dd><span data-lang="en" lang="en">65.138 s → 14.162 s including screening and RCWA · Median time across 10 targets</span><span data-lang="zh" lang="zh">含筛选与 RCWA 仿真，耗时中位数从 65.138 秒降至 14.162 秒。</span></dd></div>

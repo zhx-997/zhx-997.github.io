@@ -55,16 +55,26 @@ motionPreference.addEventListener?.('change',()=>{motion=allowMotion();syncPrevi
 // Each project pairs an artifact with a view of how it works.
 function visuals(id,url){
  const choices={
-   kwt:[['routing.png','Stream72 · 整机布线','Stream72 · SoC routing'],['kwt-array.gif','4 × 16 乘加阵列','4 × 16 MAC array',1]],
-   cpu:[['cpu117-wiring.svg','七级版 · 五层金属互连','Seven-stage core · Metal stack'],['cpu-system.gif','同一条加载指令的两条路径','A load through both pipelines',1,'#instruction']],
+   kwt:[[tr('kwt-map.svg','kwt-map-en.svg'),'Stream72 · 整机布线与模块分布','Stream72 · SoC floorplan',1,'#routing'],['kwt-array.gif','4 × 16 乘加阵列','4 × 16 MAC array',1]],
+   cpu:[[tr('cpu-flow.svg','cpu-flow-en.svg'),'六级参赛版 · 从 RTL 到时序检查','Six-stage competition core · RTL to timing checks',1,'#eda'],['cpu-system.gif','同一条加载指令的两条路径','A load through both pipelines',1,'#instruction']],
    distill:[['motion/distill-thumb.webp','皮肤镜工作站仿真','Simulated dermoscopy workstation',1,'#film'],['derm-system.svg','学生网络与三教师蒸馏','Student and three teachers',1,'#architecture']],
-   meta:[['motion/meta-thumb.webp','800 nm 分光仿真','Diffraction at 800 nm',1,'#film'],['meta-system.gif','多锚点条件扩散架构','Multi-anchor diffusion',1,'#architecture']],
-   pet:[['pet.webp','桌宠与待机动作','Desktop companion',1],['momotalk.png','桃信 · 对话示例','MomoTalk · Example conversation',0,'#momotalk']],
+   meta:[
+     [tr('meta-pattern.svg','meta-pattern-en.svg'),'38 号锚点 · 两步去噪与二值化','Anchor 38 · Denoising and thresholding',1,'#structure'],
+     ['meta-relief.webp','二氧化硅结构 · 高度与周期阵列','Silica relief · Height and periodic tiling',1,'#relief'],
+     ['motion/meta-thumb.webp','800 nm 分光仿真','Diffraction at 800 nm',1,'#film'],
+     ['meta-system.gif','多锚点截断扩散架构','Multi-anchor truncated diffusion',1,'#architecture']
+   ],
+   pet:[
+     ['himari-roam.webp','桌面漫游与气泡提醒','Roaming and reminders',1,'#desktop'],
+     ['momotalk-chat.svg','桃信 · 收发消息示例','MomoTalk · Sample exchange',1,'#momotalk'],
+     ['himari-live.webp','直播 · 键鼠联动与面捕（预设动作）','Stream · Input and face tracking (preset)',1,'#live']
+   ],
    model:[[tr('geometry.svg','geometry-en.svg'),'探测点的选择','Choosing an observation point'],[tr('coverage-motion.svg','coverage-motion-en.svg'),'七站巡测路线','Seven-station coverage',1]]
  };
  return '<div class="project-visuals">'+choices[id].map(([src,zh,eng,motion,hash])=>{
   const label=tr(zh,eng);
-  return '<figure><a class="showcase" href="'+url+(hash||'')+'" aria-label="'+label+'"><img class="'+(motion?'animation':'drawing')+'" src="/figures/'+src+'" loading="lazy" decoding="async" alt="'+label+'">'+(motion?'<canvas hidden aria-hidden="true"></canvas>':'')+'</a><figcaption>'+label+'</figcaption></figure>'
+  const underlay=src.startsWith('kwt-map')?'<img class="drawing" src="/figures/routing.png" loading="lazy" alt="">':'';
+  return '<figure><a class="showcase" href="'+url+(hash||'')+'" aria-label="'+label+'">'+underlay+'<img class="'+(motion?'animation':'drawing')+'" src="/figures/'+src+'" loading="lazy" decoding="async" alt="'+label+'">'+(motion?'<canvas hidden aria-hidden="true"></canvas>':'')+'</a><figcaption>'+label+'</figcaption></figure>'
  }).join('')+'</div>'
 }
 function renderProject(p){
@@ -113,7 +123,7 @@ $('#lang').onclick=()=>{
  fillPage();
  if(at){const next=document.getElementById(at.id);if(next)scrollBy(0,next.getBoundingClientRect().top-dy)}
 };
-const oldAnchors={journey:'experience',mechanical:'about',transfer:'about',navigation:'experience',cpu117:'cpu',modeling:'model',distillation:'distill',stream72:'kwt',antenna:'publications',optics:'meta',metal:'kwt',placement:'cpu',layout:'cpu',wiring:'cpu',gate:'cpu',waves:'meta',compute:'cpu',inverter:'about',transistor:'cpu',award:'honors'};
+const oldAnchors={journey:'experience',mechanical:'about',transfer:'about',navigation:'robot',cpu117:'cpu',modeling:'model',distillation:'distill',stream72:'kwt',optics:'meta',metal:'kwt',placement:'cpu',layout:'cpu',wiring:'cpu',gate:'cpu',waves:'meta',compute:'cpu',inverter:'about',transistor:'cpu',award:'honors'};
 function jump(){
  const key=location.hash.slice(1);
  if(key)document.getElementById(Object.hasOwn(oldAnchors,key)?oldAnchors[key]:key)?.scrollIntoView();

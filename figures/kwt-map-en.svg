@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1568 1568" lang="en" role="img">
+  <title>Stream72 layout · accelerator, MAC columns and memory banks</title>
+  <!-- kwt/docs/stream72/animation/geometry/{kwt_e203_soc_top,fc1_bridge}.tsv
+       views.py viewport in micrometres (-38, -38) to (3518, 3518).
+       Screen corners = (x+38, 3518-y) * 1568/3556. -->
+  <style>
+    .stage{opacity:0;animation:show 12s linear infinite}
+    #fc1{opacity:1}
+    #mac{animation-delay:-9.6s}
+    #shared{animation-delay:-7.2s}
+    #itcm{animation-delay:-4.8s}
+    #dtcm{animation-delay:-2.4s}
+    @keyframes show{0%,18%,100%{opacity:1}20%,98%{opacity:0}}
+    .shade{fill:#050e18;fill-opacity:.66;fill-rule:evenodd}
+    .edge{fill:#ffe196;fill-opacity:.075;stroke:#ffe59e;stroke-width:8}
+    #mac .edge{stroke-width:6}
+    .leader{stroke:#ffe59e;stroke-width:6;fill:none}
+    .pin{fill:#ffe59e}
+    .box{fill:#0b141f;fill-opacity:.97;stroke:#71808b;stroke-width:2}
+    text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;text-anchor:middle}
+    .heading{font-size:75px;font-weight:600;fill:#fff}
+    .note{font-size:62px;font-weight:400;fill:#eef2f6}
+  </style>
+  <g class="stage" id="fc1">
+    <path class="shade" d="M0 0H1568V1568H0Z M823.72 457.63H1476.32V1110.23H823.72Z"/>
+    <path class="edge" d="M823.72 457.63H1476.32V1110.23H823.72Z"/>
+    <path class="leader" d="M708 784H823.72"/>
+    <circle class="pin" cx="823.72" cy="784" r="13"/>
+    <rect class="box" x="49" y="651" width="659" height="266" rx="7"/>
+    <text class="heading" x="378.5" y="762">FC1 accelerator</text>
+    <text class="note" x="378.5" y="858">72 local SRAMs</text>
+  </g>
+  <g class="stage" id="mac">
+    <path class="shade" d="M0 0H1568V1568H0Z M955.21 516.32H1042.42V603.53H955.21Z M1087.44 516.32H1174.65V603.53H1087.44Z M1219.79 516.32H1307V603.53H1219.79Z M1352.03 516.32H1439.24V603.53H1352.03Z M955.21 668.43H1042.42V755.64H955.21Z M1087.44 668.43H1174.65V755.64H1087.44Z M1219.79 668.43H1307V755.64H1219.79Z M1352.03 668.43H1439.24V755.64H1352.03Z M955.21 820.54H1042.42V907.75H955.21Z M1087.44 820.54H1174.65V907.75H1087.44Z M1219.79 820.54H1307V907.75H1219.79Z M1352.03 820.54H1439.24V907.75H1352.03Z M955.21 972.65H1042.42V1059.86H955.21Z M1087.44 972.65H1174.65V1059.86H1087.44Z M1219.79 972.65H1307V1059.86H1219.79Z M1352.03 972.65H1439.24V1059.86H1352.03Z"/>
+    <path class="edge" d="M955.21 516.32H1042.42V603.53H955.21Z M1087.44 516.32H1174.65V603.53H1087.44Z M1219.79 516.32H1307V603.53H1219.79Z M1352.03 516.32H1439.24V603.53H1352.03Z M955.21 668.43H1042.42V755.64H955.21Z M1087.44 668.43H1174.65V755.64H1087.44Z M1219.79 668.43H1307V755.64H1219.79Z M1352.03 668.43H1439.24V755.64H1352.03Z M955.21 820.54H1042.42V907.75H955.21Z M1087.44 820.54H1174.65V907.75H1087.44Z M1219.79 820.54H1307V907.75H1219.79Z M1352.03 820.54H1439.24V907.75H1352.03Z M955.21 972.65H1042.42V1059.86H955.21Z M1087.44 972.65H1174.65V1059.86H1087.44Z M1219.79 972.65H1307V1059.86H1219.79Z M1352.03 972.65H1439.24V1059.86H1352.03Z"/>
+    <path class="leader" d="M740 712.04H955.21"/>
+    <circle class="pin" cx="955.21" cy="712.04" r="13"/>
+    <rect class="box" x="49" y="579.04" width="691" height="266" rx="7"/>
+    <text class="heading" x="394.5" y="690.04">16 MAC columns</text>
+    <text class="note" x="394.5" y="786.04">4 MACs per column</text>
+  </g>
+  <g class="stage" id="shared">
+    <path class="shade" d="M0 0H1568V1568H0Z M51.15 46.81H1513.85V276.89H51.15Z M51.15 1296.89H1513.85V1526.97H51.15Z"/>
+    <path class="edge" d="M51.15 46.81H1513.85V276.89H51.15Z M51.15 1296.89H1513.85V1526.97H51.15Z"/>
+    <path class="leader" d="M784 276.89V651M784 917V1296.89"/>
+    <circle class="pin" cx="784" cy="276.89" r="13"/>
+    <circle class="pin" cx="784" cy="1296.89" r="13"/>
+    <rect class="box" x="415" y="651" width="738" height="266" rx="7"/>
+    <text class="heading" x="784" y="762">Shared SRAM</text>
+    <text class="note" x="784" y="858">128 banks · 512 KiB</text>
+  </g>
+  <g class="stage" id="itcm">
+    <path class="shade" d="M0 0H1568V1568H0Z M56.44 300.78H731.61V761.92H56.44Z"/>
+    <path class="edge" d="M56.44 300.78H731.61V761.92H56.44Z"/>
+    <path class="leader" d="M731.61 531.35H878"/>
+    <circle class="pin" cx="731.61" cy="531.35" r="13"/>
+    <rect class="box" x="878" y="398.35" width="641" height="266" rx="7"/>
+    <text class="heading" x="1198.5" y="509.35">Instruction RAM</text>
+    <text class="note" x="1198.5" y="605.35">ITCM · 256 KiB</text>
+  </g>
+  <g class="stage" id="dtcm">
+    <path class="shade" d="M0 0H1568V1568H0Z M56.44 812.29H731.61V1273.43H56.44Z"/>
+    <path class="edge" d="M56.44 812.29H731.61V1273.43H56.44Z"/>
+    <path class="leader" d="M731.61 1042.86H878"/>
+    <circle class="pin" cx="731.61" cy="1042.86" r="13"/>
+    <rect class="box" x="878" y="909.86" width="641" height="266" rx="7"/>
+    <text class="heading" x="1198.5" y="1020.86">Data RAM</text>
+    <text class="note" x="1198.5" y="1116.86">DTCM · 256 KiB</text>
+  </g>
+</svg>

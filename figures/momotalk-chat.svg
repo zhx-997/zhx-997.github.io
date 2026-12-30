@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="384" viewBox="0 0 480 384" role="img">
+<title>桃信 · 发送「你好」并收到回复</title>
+<style>
+ text{fill:#372d3b;font:23px "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+ .heading{font-size:26px;fill:#703952;font-weight:700}
+ .control{font-size:21px;text-anchor:middle}
+ .prompt{fill:#9d97a0}
+ .send{fill:white}
+ .cursor,.dots,.input{opacity:0}
+ @keyframes fadeIn{0%,24%{opacity:0;transform:translateY(4px)}28%,94%{opacity:1;transform:none}99%,100%{opacity:0}}
+ @keyframes greeting{0%,41%{opacity:0;transform:translateY(4px)}45%,94%{opacity:1;transform:none}99%,100%{opacity:0}}
+ @keyframes response{0%,60%{opacity:0;transform:translateY(4px)}64%,94%{opacity:1;transform:none}99%,100%{opacity:0}}
+ @keyframes wait{0%,29%,41%,100%{opacity:0}32%,39%{opacity:1}}
+ @keyframes hint{0%,24%{opacity:0}25%,100%{opacity:1}}
+ @keyframes first{0%,6%,24%,100%{opacity:0}7%,23.99%{opacity:1}}
+ @keyframes second{0%,13%,24%,100%{opacity:0}14%,23.99%{opacity:1}}
+ @keyframes type{0%,6.99%{opacity:1;transform:none}7%,13.99%{opacity:1;transform:translateX(23px)}14%,23.99%{opacity:1;transform:translateX(46px)}24%,100%{opacity:0}}
+ @keyframes press{0%,20%,25%,100%{fill:#8a4966}22%,24%{fill:#5f2c45}}
+ @keyframes dot{0%,100%{opacity:.34}50%{opacity:1}}
+ @media (prefers-reduced-motion:no-preference){
+ .out,.hi,.tea,.cursor,.one,.two,.prompt,.dots,.btn{animation:fadeIn 7.2s ease infinite}
+ .hi{animation-name:greeting}.tea{animation-name:response}
+ .dots{animation-name:wait}.dots circle{animation:dot .6s ease infinite}
+ .dots circle:nth-of-type(2){animation-delay:.14s}.dots circle:nth-of-type(3){animation-delay:.28s}
+ .prompt{animation-name:hint}.one{animation-name:first}.two{animation-name:second}
+ .cursor{animation:type 7.2s step-end infinite}.btn{animation-name:press}
+ }
+</style>
+<rect x="1" y="1" width="478" height="382" fill="#fff9fc" stroke="#d6b2c3" stroke-width="2"/>
+<text class="heading" x="18" y="46">桃信 · 千问</text>
+<g fill="#f3e5ec"><rect x="306" y="16" rx="10" width="73" height="43"/><rect x="390" y="16" rx="10" width="73" height="43"/></g>
+<text class="control" x="342" y="46">放大</text>
+<text class="control" x="426" y="46">关闭</text>
+<g class="out"><rect x="378" y="79" width="78" height="49" rx="14" fill="#e6edf9"/><text x="394" y="112">你好</text></g>
+<g class="dots" fill="#94667b"><rect x="21" y="139" width="81" height="46" rx="14" fill="#f5e8ef"/><circle cx="45" cy="162" r="4"/><circle cx="61" cy="162" r="4"/><circle cx="77" cy="162" r="4"/></g>
+<g class="hi"><rect x="21" y="139" width="192" height="49" rx="14" fill="#f5e8ef"/><text x="36" y="172">老师，你好呀！</text></g>
+<g class="tea"><rect x="21" y="199" width="326" height="49" rx="14" fill="#f5e8ef"/><text x="36" y="232">我刚泡好茶，要来一杯吗？</text></g>
+<rect x="18" y="310" width="362" height="56" rx="10" stroke-width="1.8" stroke="#d6b2c3" fill="white"/>
+<text x="32" y="347" class="prompt">给日鞠发消息</text>
+<text class="input one" x="32" y="347">你</text>
+<text class="input two" x="55" y="347">好</text>
+<path d="M32 325v26" stroke="#793753" stroke-width="2" class="cursor"/>
+<rect x="391" y="316" rx="10" width="72" height="44" class="btn" fill="#8a4966"/>
+<text x="427" y="346" class="send control">发送</text>
+</svg>

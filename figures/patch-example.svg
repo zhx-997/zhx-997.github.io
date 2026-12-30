@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="200" viewBox="0 0 560 200" role="img">
+<title>Inset-fed patch antenna · schematic</title>
+<desc>Plan and oblique views of an illustrative microstrip patch with a feed line, substrate and ground plane.</desc>
+<defs>
+  <pattern id="hatch" width="8" height="8" patternTransform="rotate(40)" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f3f5f9"/><path d="M0 0V8" stroke="#d5dce6" stroke-width="1.1"/></pattern>
+  <g id="top" stroke-width="1.85" stroke-linejoin="round">
+    <rect x="0" y="0" width="220" height="172" fill="url(#hatch)" stroke="#495972"/>
+    <path d="M35 21H185V130H127V98H118V172H102V98H93V130H35Z" stroke="#294e9e" fill="#d2dff6"/>
+    <path d="M102 172V98H118V172" fill="#4166b4" stroke="#294e9e"/>
+    <path d="M35 21H185" stroke-width="4" stroke="#294e9e"/>
+  </g>
+</defs>
+<use href="#top" x="15" y="14"/>
+<path d="M263 21V179" stroke="#cdd2db" stroke-width="1.2"/>
+<g stroke="#495972" stroke-width="1.55" stroke-linejoin="round">
+ <path d="M287 88L406.68 157.32L551.16 99.7V120.7L406.68 178.32L287 109Z" fill="#384d6b"/>
+ <path d="M287 88L406.68 157.32V174.32L287 105Z" fill="#d5deeb"/>
+ <path d="M406.68 157.32L551.16 99.7V116.7L406.68 174.32Z" fill="#a5b4ca"/>
+</g>
+<use href="#top" transform="matrix(.656727 -.261909 .695814 .403023 287 88)"/>
+</svg>

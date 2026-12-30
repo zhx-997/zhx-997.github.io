@@ -27,10 +27,12 @@
     <section id="momotalk">
       <h2><span data-lang="en" lang="en">From a desktop bubble to a conversation</span><span data-lang="zh" lang="zh">从桌面气泡到桃信对话</span></h2>
       <p><span data-lang="en" lang="en">The character moves on her own. Drag to move her, click to hear a line if a local voice pack is installed, or double-click to continue in MomoTalk. With proactive messages enabled, Codex can suggest a follow-up to a recent task. Unread suggestions shrink into an envelope after 45 seconds.</span><span data-lang="zh" lang="zh">小人会在桌面上自动移动，也可以用鼠标拖到别处。单击会弹出台词，装上本地语音包后还会播放配音。开启 Codex 主动消息后，她会根据近期任务给出建议。气泡停留 45 秒后收成信封，点开就能继续聊。</span></p>
-      <figure class="evidence">
-        <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/momotalk.png" alt="桃信聊天窗口示例" data-en="MomoTalk conversation example"></button>
-        <figcaption><span data-lang="en" lang="en">Open MomoTalk from a message or by double-clicking the companion. Each model has its own history and draft.</span><span data-lang="zh" lang="zh">点击消息气泡或双击桌宠打开桃信。千问和 Codex 各自保留对话与草稿。</span></figcaption>
-      </figure>
+      <figure class="motion">
+      <button type="button" class="enlarge" aria-haspopup="dialog">
+        <img src="/figures/momotalk-chat.svg" loading="lazy" width="480" height="384" alt="桃信对话示例。输入「你好」并发送，随后收到回复。" data-en="A sample conversation in MomoTalk. The user types and sends a greeting and receives a reply.">
+      </button>
+      <figcaption><span class="motion-label"><span data-lang="en" lang="en">A sample conversation in MomoTalk. The user types and sends a greeting and receives a reply.</span><span data-lang="zh" lang="zh">桃信对话示例。输入「你好」并发送，随后收到回复。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
+    </figure>
     </section>
     <section>
       <h2><span data-lang="en" lang="en">The MomoTalk chat window</span><span data-lang="zh" lang="zh">桃信聊天窗口</span></h2>
@@ -40,6 +42,25 @@
         <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/momotalk.svg" alt="桃信聊天窗口的两种本地通信路径" data-en="Two local communication paths for the MomoTalk chat window" data-english="/figures/momotalk-en.svg"></button>
         <figcaption><span data-lang="en" lang="en">Dashed red arrows trace each reply back to the chat window.</span><span data-lang="zh" lang="zh">红色虚线标出回复返回聊天窗口的路径。</span></figcaption>
       </figure>
+    </section>
+    <section id="desktop">
+      <h2><span data-lang="en" lang="en">Desktop roaming and reminders</span><span data-lang="zh" lang="zh">桌面漫游与主动提醒</span></h2>
+      <figure class="motion">
+      <button type="button" class="enlarge" aria-haspopup="dialog">
+        <img src="/figures/himari-roam.webp" loading="lazy" width="480" height="384" alt="小人移动到桌面另一侧，停下后弹出提醒。" data-en="The companion moves across the desktop and stops to show a reminder.">
+      </button>
+      <figcaption><span class="motion-label"><span data-lang="en" lang="en">The companion moves across the desktop and stops to show a reminder.</span><span data-lang="zh" lang="zh">小人移动到桌面另一侧，停下后弹出提醒。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
+    </figure>
+    </section>
+    <section id="live">
+      <h2><span data-lang="en" lang="en">Keyboard, mouse and facial animation</span><span data-lang="zh" lang="zh">直播工作台 · 键鼠联动与面捕</span></h2>
+      <p><span data-lang="en" lang="en">The desktop app sends keyboard and mouse events to the avatar. The camera tracker converts 478 facial landmarks into head pose, gaze and expression parameters for an OBS overlay. The example below uses the built-in test sequence and a sample editor scene.</span><span data-lang="zh" lang="zh">直播工作台根据键鼠输入驱动手部动作，从摄像头画面的 478 个面部关键点估计头部姿态、视线和表情，再把角色叠加到 OBS 画面里。下图用工作台的预设动作演示这两种联动，背景为代码编辑示例。</span></p>
+      <figure class="motion">
+      <button type="button" class="enlarge" aria-haspopup="dialog">
+        <img src="/figures/himari-live.webp" loading="lazy" width="480" height="384" alt="右下角的角色随输入敲键、移动鼠标、转头和眨眼。" data-en="The lower-right overlay shows typing, mouse use, head turns and blinking.">
+      </button>
+      <figcaption><span class="motion-label"><span data-lang="en" lang="en">The lower-right overlay shows typing, mouse use, head turns and blinking.</span><span data-lang="zh" lang="zh">右下角的角色随输入敲键、移动鼠标、转头和眨眼。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
+    </figure>
     </section>
     <section class="gestures">
       <h2><span data-lang="en" lang="en">Desktop interaction</span><span data-lang="zh" lang="zh">桌面交互</span></h2>

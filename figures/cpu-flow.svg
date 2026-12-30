@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960" role="img" aria-labelledby="title description">
+<title id="title">CPU117 · 六级参赛版 · TSMC 65 nm LP</title>
+<desc id="description">RTL 设计 · Verilog → 仿真与调试 · VCS + Verdi → 逻辑综合 · Design Compiler → 布局布线 · Innovus → 时序检查与优化 · DC + Innovus</desc>
+<style>
+ text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#171d26}
+ .head{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:65px;letter-spacing:-2px}
+ .meta{font-size:39px;fill:#35455e}
+ .name{font-size:49px;font-weight:600;letter-spacing:-.9px}
+ .detail{font-size:40px;fill:#485669}
+ .number{font:38px Arial,sans-serif;fill:#26374e;text-anchor:middle}
+ .track,.rule{stroke:#c1c9d5;stroke-width:2}
+ .rule{stroke-width:1.5}
+ .ring{fill:#fff;stroke:#9caabc;stroke-width:2}
+ .wire,.guide,.layout,.fine,.live,.cursor{fill:none;stroke:#344358;stroke-width:4;stroke-linejoin:round}
+ .guide{stroke:#a0adbf;stroke-width:2;stroke-dasharray:6 5}
+ .layout{fill:#f2f5f9;stroke:#acb9cb;stroke-width:2}
+ .fine{stroke:#68798e;stroke-width:3}
+ .live,.cursor{stroke:#1b4799;stroke-width:5;stroke-linecap:round}
+ .cursor{stroke-width:2.7}
+ .via{fill:#153d89}
+ @keyframes select{0%,17%{fill:#1b4699;stroke:#1b4699}20%,97%{fill:#fff;stroke:#9caabc}100%{fill:#1b4699;stroke:#1b4699}}
+ @keyframes number{0%,17%,100%{fill:#fff}20%,97%{fill:#26374e}}
+ @keyframes title{0%,17%,100%{fill:#143f91}20%,97%{fill:#171d26}}
+ @keyframes draw{0%{stroke-dashoffset:520;opacity:1}16%{stroke-dashoffset:0;opacity:1}20%,100%{stroke-dashoffset:0;opacity:0}}
+ @media(prefers-reduced-motion:no-preference){
+ .ring,.number,.name,.trace{animation-duration:10s;animation-timing-function:linear;animation-delay:var(--delay);animation-iteration-count:infinite}
+ .ring{animation-name:select}.number{animation-name:number}.name{animation-name:title}
+ .trace{stroke:#214d9e;stroke-width:3;stroke-dasharray:520;animation-name:draw}
+ }
+</style>
+<rect width="960" height="960" fill="#fff"/>
+<text class="head" x="10" y="69">CPU117</text>
+<text class="meta" x="280" y="66">六级参赛版</text>
+<text class="meta" x="950" y="66" text-anchor="end">TSMC 65 nm LP</text>
+<path stroke="#20314c" stroke-width="3" d="M10 104H950"/>
+<path class="track" d="M55 188V852"/>
+<g transform="translate(0 188)" style="--delay:-10.3s">
+ <circle class="ring" cx="55" r="40"/>
+ <text class="number" x="55" y="14">01</text>
+ <g transform="translate(142 -58)"><path class="wire" d="M2 26H41M2 84H41M41 9L90 28V82L41 101ZM90 55H136M64 92V114H4M136 16H204V94H136ZM136 72L149 81L136 90M204 55H238M174 112V94"/>
+   <path class="live" d="M2 26H41L90 55H136M204 55H238"/>
+   <path d="M157 33V73H168A20 20 0 0 0 168 33Z" class="fine"/></g>
+ <text x="431" y="-7" class="name">RTL 设计</text>
+ <text x="431" y="48" class="detail">Verilog</text>
+ <path class="rule" d="M431 83H950"/><path class="trace" d="M431 83H950"/>
+</g>
+<g transform="translate(0 354)" style="--delay:-8.3s">
+ <circle class="ring" cx="55" r="40"/>
+ <text class="number" x="55" y="14">02</text>
+ <g transform="translate(142 -58)"><path class="guide" d="M32 0V116M92 0V116M152 0V116M212 0V116"/>
+   <path class="wire" d="M0 27H32V5H62V27H92V5H122V27H152V5H182V27H212V5H238M0 68H19V46H110V68H169V46H238"/>
+   <path class="live" d="M0 110H37V88H157V110H217V88H238"/>
+   <path class="cursor" d="M92 0V116"/></g>
+ <text x="431" y="-7" class="name">仿真与调试</text>
+ <text x="431" y="48" class="detail">VCS + Verdi</text>
+ <path class="rule" d="M431 83H950"/><path class="trace" d="M431 83H950"/>
+</g>
+<g transform="translate(0 520)" style="--delay:-6.300000000000001s">
+ <circle class="ring" cx="55" r="40"/>
+ <text class="number" x="55" y="14">03</text>
+ <g transform="translate(142 -58)"><path class="wire" d="M2 17H40M2 39H40M40 6H67A22 22 0 0 1 67 50H40ZM2 87H40M40 66L80 87L40 108ZM89 28H118V47H154M92 87H118V71H154M154 34H178A25 25 0 0 1 178 84H154ZM203 59H238"/>
+   <circle cx="86" cy="87" r="6" class="wire"/>
+   <path class="live" d="M2 17H40M89 28H118V47H154M203 59H238"/></g>
+ <text x="431" y="-7" class="name">逻辑综合</text>
+ <text x="431" y="48" class="detail">Design Compiler</text>
+ <path class="rule" d="M431 83H950"/><path class="trace" d="M431 83H950"/>
+</g>
+<g transform="translate(0 686)" style="--delay:-4.300000000000001s">
+ <circle class="ring" cx="55" r="40"/>
+ <text class="number" x="55" y="14">04</text>
+ <g transform="translate(142 -58)"><path class="layout" d="M0 6H238V32H0ZM0 45H238V71H0ZM0 84H238V110H0ZM48 6V32M86 6V32M162 6V32M210 6V32M71 45V71M115 45V71M143 45V71M179 45V71M25 84V110M110 84V110M170 84V110M204 84V110"/>
+   <path class="fine" d="M12 16H56V60H105M9 99H85V54H107M127 58H155V28H198M181 65H217V98"/>
+   <path class="live" d="M22 58H34V20H128V97H191"/>
+   <path class="via" d="M28 14H40V26H28ZM122 14H134V26H122ZM122 91H134V103H122Z"/></g>
+ <text x="431" y="-7" class="name">布局布线</text>
+ <text x="431" y="48" class="detail">Innovus</text>
+ <path class="rule" d="M431 83H950"/><path class="trace" d="M431 83H950"/>
+</g>
+<g transform="translate(0 852)" style="--delay:-2.3000000000000007s">
+ <circle class="ring" cx="55" r="40"/>
+ <text class="number" x="55" y="14">05</text>
+ <g transform="translate(142 -58)"><path class="guide" d="M119 4V114M187 4V114"/>
+   <path class="wire" d="M0 35H43V7H115V35H187V7H238M0 84H109L129 111H238M0 111H109L129 84H238"/>
+   <path class="live" d="M119 60H187M134 52L119 60L134 68M172 52L187 60L172 68"/>
+   <path class="cursor" d="M187 0V116"/></g>
+ <text x="431" y="-7" class="name">时序检查与优化</text>
+ <text x="431" y="48" class="detail">DC + Innovus</text>
+ <path class="rule" d="M431 83H950"/><path class="trace" d="M431 83H950"/>
+</g>
+</svg>

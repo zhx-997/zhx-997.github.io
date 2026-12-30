@@ -28,6 +28,15 @@
       <a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/blob/main/seven/README.md#各阶段结果"><span data-lang="en" lang="en">Test results</span><span data-lang="zh" lang="zh">验证记录</span></a>
       <a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/blob/main/docs/CPU117-seven-stage.tex"><span data-lang="en" lang="en">Documentation</span><span data-lang="zh" lang="zh">技术文档</span></a>
       <a href="#film"><span data-lang="en" lang="en">Animation</span><span data-lang="zh" lang="zh">演示动图</span></a></div>
+    <section id="eda">
+      <h2><span data-lang="en" lang="en">Six-stage competition design · TSMC 65 nm LP</span><span data-lang="zh" lang="zh">六级参赛版 · 台积电 65 nm LP</span></h2>
+      <figure class="motion">
+      <button type="button" class="enlarge" aria-haspopup="dialog">
+        <img src="/figures/cpu-flow.svg" data-english="/figures/cpu-flow-en.svg" loading="lazy" width="960" height="960" alt="从 Verilog 设计、仿真调试、逻辑综合到布局布线和时序检查。" data-en="The competition flow from Verilog to physical design and timing checks.">
+      </button>
+      <figcaption><span class="motion-label"><span data-lang="en" lang="en">The competition flow from Verilog to physical design and timing checks.</span><span data-lang="zh" lang="zh">从 Verilog 设计、仿真调试、逻辑综合到布局布线和时序检查。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
+    </figure>
+    </section>
     <section>
       <h2><span data-lang="en" lang="en">A branch that depends on a load</span><span data-lang="zh" lang="zh">加载指令后的分支判断</span></h2>
       <p><span data-lang="en" lang="en">A branch immediately after a load needs the value being read from memory. The pipeline stalls for one cycle, then forwards the result to the branch comparator one cycle before writeback.</span><span data-lang="zh" lang="zh">分支指令紧跟在加载指令后面，需要用到刚从内存读出的数。流水线停顿一拍，随后把访存结果直接送到分支比较器，提前一拍完成比较。</span></p>
