@@ -26,7 +26,7 @@ const icon = name => `<svg class="icon ${name}" width="18" height="18" viewBox="
 const profile = `<aside>
   <a href="/" class="portrait"><img src="/haoxuan-zeng.webp" width="175" height="217" alt="Haoxuan Zeng 曾浩轩"></a>
   <div class="person"><h2>${text('Haoxuan Zeng','曾浩轩')}</h2>
-    <p>${text('Undergraduate student<br>Microelectronics Science<br>and Engineering','微电子科学与工程专业<br>2024 级本科生')}</p>
+    <p>${text('Undergraduate student<br>Microelectronics Science<br>and Engineering','微电子科学与工程专业<br>本科生')}</p>
     <ul>
       <li>${icon('pin')}${text('Shanghai, China','中国，上海')}</li>
       <li><a href="https://www.tongji.edu.cn/">${icon('school')}${text('Tongji University','同济大学')}</a></li>
