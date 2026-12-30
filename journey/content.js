@@ -23,6 +23,7 @@ const observer='IntersectionObserver' in window?new IntersectionObserver(entries
 },{threshold:[0,.18]}):null;
 function syncPreviews(){
  const run=motion&&!document.hidden&&!document.querySelector('dialog[open]');
+ document.dispatchEvent(new CustomEvent('research-motion',{detail:{motion,en,visible:!document.hidden&&!document.querySelector('dialog[open]')}}));
  const toggle=$('#motion');
  toggle.hidden=!observer;
  toggle.textContent=motion?tr('暂停动图','Pause previews'):tr('播放动图','Play previews');

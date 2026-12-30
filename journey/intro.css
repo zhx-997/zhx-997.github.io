@@ -270,3 +270,37 @@
 @media screen and (max-aspect-ratio:1/1){
  .stage[data-scene="2"] .die-still{object-fit:contain;width:117%;left:-8.5%;top:-9%}
 }
+
+/* Research experiments follow the project spreads on screen. */
+@media screen{
+ #history .research-entry{grid-template-columns:minmax(0,1fr) auto;gap:21px 25px;align-items:baseline;padding:32px 0 9px}
+ #history .research-entry .position{grid-area:1/1;min-width:0}
+ #history .research-entry .dates{grid-area:1/2;white-space:nowrap}
+ #history .research-entry .study{max-width:53em}
+ #history .research-entry .study-print{display:none}
+ #history .research-entry h3{font-size:1.38rem;letter-spacing:-.015em}
+ .research-media{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,48px)}
+ .research-media figure{min-width:0;margin:0}
+ .research-media canvas{display:block;width:100%;height:auto;aspect-ratio:3/2}
+ .research-media figcaption{font-size:.85rem;font-weight:420;color:var(--meta);line-height:1.58}
+ .research-media figcaption strong{font-size:.93rem;font-weight:590;color:var(--ink);display:block;margin:0 0 3px}
+ .research-media figcaption a{white-space:nowrap;text-decoration:underline;text-decoration-color:#b9c6ce}
+ .research-tools{--tone:#225d88;display:flex;align-items:center;gap:12px;min-height:43px;margin:4px 0 11px;border-bottom:1px solid var(--rule);padding:0 0 5px}
+ #antenna .research-tools{--tone:#9d4821}
+ .research-tools input{display:block;margin:0;flex:1;min-width:0;width:100%;cursor:ew-resize;accent-color:var(--tone);height:32px}
+ .research-tools button{width:36px;height:36px;flex-shrink:0;display:grid;place-items:center;color:var(--tone)}
+ .research-tools button::before{content:"";width:0;height:0;border:solid transparent;border-width:7px 0 7px 11px;border-left-color:currentColor}
+ .research-tools button[data-playing="true"]::before{width:5px;height:14px;border-width:0 3px;border-color:currentColor}
+ .research-tools button:hover{background:#f4f3f0;border-radius:50%}
+ .research-tools input:focus-visible{outline:2px solid var(--tone);outline-offset:2px}
+}
+@media screen and (max-width:820px){
+ #history .research-entry{display:block;padding-top:22px}
+ #history .research-entry .dates{font-size:.84rem;margin:0 0 4px}
+ #history .research-entry h3{font-size:1.14rem}
+ .research-media{margin:17px 0 0;grid-template-columns:1fr;gap:27px}
+ .research-media figure{width:100%;max-width:580px;margin:auto}
+}
+@media print{
+ #history .research-media,#history .study-screen{display:none!important}
+}

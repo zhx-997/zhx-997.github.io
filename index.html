@@ -11,7 +11,7 @@
 <meta property="og:title" content="Haoxuan Zeng · 曾浩轩">
 <meta property="og:image" content="https://zhx-997.github.io/haoxuan-zeng.webp">
 <link rel="stylesheet" href="journey/profile.css?v=dive4">
-<link rel="stylesheet" href="/journey/intro.css?v=research11">
+<link rel="stylesheet" href="/journey/intro.css?v=research12">
 <script src="/journey/forge.js" defer></script>
 <script src="/journey/die-geometry.js?v=silicon9" defer></script>
 <script src="/journey/die-light.js?v=silicon9" defer></script>
@@ -101,9 +101,28 @@
     <article class="pathrow research-entry" id="antenna">
       <div class="dates" data-en="2026">2026 年</div>
       <div class="position">
-        <h3 data-en="AI-Assisted Antenna Design">AI 辅助天线设计</h3>
+        <h3 data-en="AI-Assisted Antenna Design and Microwave Sensing">AI 辅助天线设计与微波传感</h3>
         <p data-en="Prof. Mei Song Tong’s group · Tongji University">同济大学 · 童美松教授课题组</p>
-        <p class="study" data-en="Under the guidance of Dr. Lu Yi Liu, I studied antenna design and used HFSS to simulate and analyze antenna performance.">在刘路易博士的指导下，我学习了天线设计，并使用 HFSS 仿真分析天线性能。</p>
+        <p class="study study-print" data-en="Under the guidance of Dr. Lu Yi Liu, I studied antenna design and used HFSS to simulate and analyze antenna performance.">在刘路易博士的指导下，我学习了天线设计，并使用 HFSS 仿真分析天线性能。</p>
+        <p class="study study-screen" data-en="Under the guidance of Dr. Lu Yi Liu, I studied antenna design and electromagnetic simulation in HFSS. I examined how a feed loop couples to a split-ring resonator and studied how Zeng et al. used shifts in resonance to measure displacement.">在刘路易博士的指导下，我学习了天线设计和 HFSS 电磁仿真。我以开口环谐振器为例，分析了馈电环与谐振环的耦合，并结合曾心凌等人的研究，学习如何通过谐振频率的变化测量位移。</p>
+      </div>
+      <div class="research-media">
+        <figure data-lab="board" hidden>
+          <canvas role="img" width="1200" height="800"></canvas>
+          <div class="research-tools">
+            <button type="button"></button>
+            <input type="range" min="0" max="100" step="1" value="0">
+          </div>
+          <figcaption><strong data-en="HFSS model · Front and back">HFSS 工程 · 双面结构</strong><span data-en="Separate the two metal patterns to inspect the split ring, the substrate and the feed loop on the back.">开口环和馈电环分布在基板两面。拖动滑块可将两层分别展开。</span></figcaption>
+        </figure>
+        <figure data-lab="displacement" hidden>
+          <canvas role="img" width="1200" height="800"></canvas>
+          <div class="research-tools">
+            <button type="button"></button>
+            <input type="range" min="0" max="7" step="1" value="0">
+          </div>
+          <figcaption><strong data-en="Paper data · Displacement and resonance">论文数据 · 位移与谐振频率</strong><span data-en="The upper ring slides along the y-axis. The eight resonance values are from simulations reported by Zeng et al.">上层开口环沿 y 轴滑动，谐振频率随位移增大而降低。图中 8 个频点取自曾心凌等人的仿真结果。</span> <a href="https://doi.org/10.1109/AP-S/USNC-URSI60190.2026.11675639" data-en="Paper ↗">原文 ↗</a></figcaption>
+        </figure>
       </div>
     </article>
     <article class="pathrow research-entry" id="robot">
@@ -111,7 +130,26 @@
       <div class="position">
         <h3 data-en="Robot Motion Planning">机器人路径规划</h3>
         <p data-en="Research Intern · Sino-German College, Tongji University">科研实习 · 同济大学中德学院</p>
-        <p class="study" data-en="Under the supervision of Wenrui Jin, I learned to generate robot trajectories with diffusion models and train navigation policies with reinforcement learning.">在靳文瑞老师的指导下，我学习了如何用扩散模型生成机器人的运动轨迹，并用强化学习训练导航策略。</p>
+        <p class="study study-print" data-en="Under the supervision of Wenrui Jin, I learned to generate robot trajectories with diffusion models and train navigation policies with reinforcement learning.">在靳文瑞老师的指导下，我学习了如何用扩散模型生成机器人的运动轨迹，并用强化学习训练导航策略。</p>
+        <p class="study study-screen" data-en="Under Wenrui Jin’s supervision, I studied diffusion models for trajectory generation and reinforcement learning for navigation. In a separate simulation I planned a global route with A* and compared two timed elastic band (TEB) planners in a narrow passage. One kept its weights fixed, while the other tuned five cost weights online using Bayesian optimization.">在靳文瑞老师的指导下，我学习了用扩散模型生成运动轨迹、用强化学习训练导航策略。在移动机器人避障仿真中，我用 A* 规划全局路径，再用贝叶斯优化在线调整局部规划器 TEB 的五项代价权重，对比两种权重设置下机器人穿过窄通道的轨迹。</p>
+      </div>
+      <div class="research-media">
+        <figure data-lab="compare" hidden>
+          <canvas role="img" width="1200" height="800"></canvas>
+          <div class="research-tools">
+            <button type="button"></button>
+            <input type="range" min="0" max="100" step="1" value="0">
+          </div>
+          <figcaption><strong data-en="Path planning · Fixed and adaptive weights">路径规划 · 固定权重与自适应权重</strong><span data-en="The traces follow the paths in the comparison plot, aligned by distance along each route. The inset shows the turn into the passage.">两条仿真轨迹按各自行程的比例回放，右侧放大窄通道入口。</span></figcaption>
+        </figure>
+        <figure data-lab="replay" hidden>
+          <canvas role="img" width="1200" height="800"></canvas>
+          <div class="research-tools">
+            <button type="button"></button>
+            <input type="range" min="0" max="22" step="1" value="0">
+          </div>
+          <figcaption><strong data-en="Obstacle avoidance · Adaptive TEB">动态避障 · 自适应 TEB</strong><span data-en="Positions were extracted from 23 simulation frames. Drag the slider to inspect the relative positions as the robot passes the moving obstacle.">从仿真动图中提取了 23 帧位置。拖动滑块，逐帧查看机器人与移动障碍物的相对位置。</span></figcaption>
+        </figure>
       </div>
     </article>
     <p class="innovation" data-en="Participated in three Shanghai municipal undergraduate innovation projects.">参与市级大创项目 3 项</p>
@@ -135,6 +173,9 @@
 </main>
 <footer><div class="wrap"><span>© 2026 Haoxuan Zeng</span><a href="https://github.com/zhx-997">GitHub</a><a href="https://zhx-997.github.io/likes/">Likes</a><a href="#top" data-en="Back to top">回到顶部</a></div></footer>
 <script src="journey/projects.js?v=silicon9"></script>
-<script src="journey/content.js?v=silicon9"></script>
+<script src="journey/resonator.js?v=research12"></script>
+<script src="journey/robot.js?v=research12"></script>
+<script src="journey/research-motion.js?v=research12"></script>
+<script src="journey/content.js?v=research12"></script>
 <script src="/journey/sensor.js?v=silicon9"></script>
 </body></html>
