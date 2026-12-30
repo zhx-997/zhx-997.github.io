@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="/journey/profile.css?v=figures4">
 <link rel="stylesheet" href="/journey/article.css?v=figures4">
 <script src="/journey/article.js?v=figures4"></script>
+<link rel="stylesheet" href="/journey/stack.css?v=stack1">
+<script src="/journey/stack.js?v=stack1" defer></script>
 </head>
 <body class="paper">
 <header class="mast">
@@ -40,10 +42,7 @@
         <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/seven-placement.svg" alt="七级版采用 SKY130 HD 标准单元库，核心区利用率为 45.75%。" data-en="The seven-stage core uses SKY130 HD standard cells with 45.75% core utilization." width="1320" height="605" loading="lazy" decoding="async"></button>
         <figcaption><span data-lang="en" lang="en">The seven-stage core uses SKY130 HD standard cells with 45.75% core utilization.</span><span data-lang="zh" lang="zh">七级版采用 SKY130 HD 标准单元库，核心区利用率为 45.75%。</span></figcaption>
       </figure>
-      <figure class="evidence">
-        <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/cpu117-wiring.svg" alt="反相器 _6091_ 周围 50 × 50 µm 区域的五层金属互连。图中拉开了层间距，便于查看各层走线。" data-en="Metal layers M1 through M5 in a 50 × 50 µm window around inverter _6091_. Vertical spacing is exaggerated to show the routing." width="1240" height="1040" loading="lazy" decoding="async"></button>
-        <figcaption><span data-lang="en" lang="en">Metal layers M1 through M5 in a 50 × 50 µm window around inverter _6091_. Vertical spacing is exaggerated to show the routing.</span><span data-lang="zh" lang="zh">反相器 _6091_ 周围 50 × 50 µm 区域的五层金属互连。图中拉开了层间距，便于查看各层走线。</span></figcaption>
-      </figure>
+      <figure class="interactive-stack"><cpu-stack><img class="backup" src="/figures/cpu117-wiring.svg" alt="CPU117 · M1–M5 · 50 × 50 µm" width="1240" height="1040"></cpu-stack><figcaption><span data-lang="en" lang="en">Metal layers M1 through M5 in a 50 × 50 µm window around inverter _6091_. Vertical spacing is exaggerated to show the routing.</span><span data-lang="zh" lang="zh">反相器 _6091_ 周围 50 × 50 µm 区域的五层金属互连。图中拉开了层间距，便于查看各层走线。</span></figcaption></figure>
       </div>
     </section>
     <figure id="film">

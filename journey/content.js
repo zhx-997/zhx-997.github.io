@@ -38,10 +38,20 @@ const observer='IntersectionObserver' in window?new IntersectionObserver(entries
  syncPreviews();
 },{threshold:[0,.18]}):null;
 function syncPreviews(){
- const run=motion&&!document.hidden&&!$('#viewer').open;
+ const run=motion&&!document.hidden&&!document.querySelector('dialog[open]');
  const toggle=$('#motion');
  toggle.hidden=!observer;
  toggle.textContent=motion?tr('暂停动图','Pause previews'):tr('播放动图','Play previews');
+ for(const img of $$('.showcase img.animation')){
+  const playing=run&&inView.has(img.parentElement);
+  if(!img.complete||!img.naturalWidth)continue;
+  const still=img.nextElementSibling;
+  if(!playing&&still.hidden){
+   still.width=img.naturalWidth;still.height=img.naturalHeight;
+   still.getContext('2d').drawImage(img,0,0);
+  }
+  img.hidden=!playing;still.hidden=playing;
+ }
  for(const v of $$('#work video')){
   if(!run||!inView.has(v)){v.pause();continue}
   if(!v.hasAttribute('src'))v.src=v.dataset.clip;
@@ -50,6 +60,10 @@ function syncPreviews(){
 }
 function bindPreviews(){
  observer?.disconnect();inView.clear();
+ for(const img of $$('.showcase img.animation')){
+  observer?.observe(img.parentElement);
+  img.onload=syncPreviews;
+ }
  for(const v of $$('#work video')){
   observer?.observe(v);
   v.addEventListener('error',()=>{v.hidden=true;v.previousElementSibling.hidden=false},{once:true});
@@ -58,10 +72,11 @@ function bindPreviews(){
 }
 $('#motion').onclick=()=>{motion=!motion;try{sessionStorage.setItem('previewsPaused',motion?'no':'yes')}catch{}syncPreviews()};
 document.addEventListener('visibilitychange',syncPreviews);
+document.addEventListener('stackmode',syncPreviews);
 window.addEventListener('pageshow',syncPreviews);
 motionPreference.addEventListener?.('change',()=>{motion=allowMotion();syncPreviews()});
 function renderProject(p){
- const {id,repo,demo,title,meta,description,result,movie,selected}=p;
+ const {id,repo,demo,title,meta,description,result,movie}=p;
  const [date,...more]=pair(meta).split(' · ');
  const url=projectLink(p);
  const links=[href(url,tr('项目简介','Project page'))];
@@ -69,15 +84,17 @@ function renderProject(p){
  if(demo)links.push(href(demo+'?lang='+tr('zh','en'),tr('演示','Demo')));
  links.push(href(repo,tr('源码','Code')));
  const head='<h3>'+href(url,pair(title))+'</h3>';
- if(!selected)return '<article class="minor" id="'+id+'">'+head+'<div class="refs">'+links.join('')+'</div></article>';
  const clip='journey/preview/'+id;
+ // Exact animations from each project repository, served locally.
+ const source={cpu:'cpu-system.gif',kwt:'kwt-array.gif',pet:'hands.webp',model:tr('coverage-motion.svg','coverage-motion-en.svg')}[id];
+ const animation=source?'<img class="animation" loading="lazy" alt="" src="/figures/'+source+'"><canvas hidden aria-hidden="true"></canvas>':'';
  const icon='<a class="showcase" href="'+url+'" aria-label="'+pair(title)+tr(' · 项目简介',' · Project page')+'">'+
-  '<img hidden alt="" width="544" height="306" src="'+clip+'.jpg" loading="lazy">'+
-  '<video aria-hidden="true" width="544" height="306" muted loop playsinline preload="none" poster="'+clip+'.jpg" data-clip="'+clip+'.mp4"></video></a>';
+  (animation||'<img hidden alt="" width="544" height="306" src="'+clip+'.jpg" loading="lazy">'+
+  '<video aria-hidden="true" width="544" height="306" muted loop playsinline preload="none" poster="'+clip+'.jpg" data-clip="'+clip+'.mp4"></video>')+'</a>';
  const emphasis={kwt:'48.19%',cpu:tr('23 组测试','23 tests'),distill:tr('420 万参数','4.2-million-parameter'),meta:'64 × 64'};
  const summary=pair(description)+(result?tr('',' ')+pair(result):'');
  const text=summary.replace(emphasis[id],value=>'<strong>'+value+'</strong>');
- return '<article class="feature" id="'+id+'">'+icon+'<div class="project-copy"><div class="title-row">'+head+'<span class="project-date">'+date+'</span></div><div class="byline" data-date="'+date+'">'+more.map(s=>'<span>'+s+'</span>').join(' · ')+'</div><p>'+text+'</p><div class="refs">'+links.join('')+'</div></div></article>'
+ return '<article class="feature" id="'+id+'">'+icon+'<div class="project-copy"><div class="title-row">'+head+'<span class="project-date">'+date+'</span></div><div class="byline" data-date="'+date+'">'+more.map(s=>/优胜奖|二等奖|Merit award|second prize/.test(s)?'<strong class="prize">'+s+'</strong>':'<span>'+s+'</span>').join(' · ')+'</div><p>'+text+'</p><div class="refs">'+links.join('')+'</div></div></article>'
 }
 function fillPage(){
  document.documentElement.lang=en?'en':'zh-CN';
@@ -86,8 +103,8 @@ function fillPage(){
  $('#lang').textContent=tr('English','中文');$('#lang').lang=tr('en','zh-CN');$('#lang').setAttribute('aria-label',tr('Switch to English','切换至中文'));
  $('#intro-cpu').href=projectLink(byId.cpu);
  $('#work').innerHTML=projectCatalog.filter(p=>p.selected).map(renderProject).join('');
- bindPreviews();
  $('#more-work').innerHTML=projectCatalog.filter(p=>!p.selected).map(renderProject).join('');
+ bindPreviews();
  const honors=[['2026',tr('全国大学生集成电路创新创业大赛 · 叩持电子 SoC 赛道','China College IC Innovation Competition · SoC'),tr('省级二等奖','Provincial second prize')],['2026',tr('全球校园人工智能算法精英大赛 · AI + 医学','Global Campus AI Algorithm Competition · AI in Medicine'),tr('优胜奖','Merit award')],['2026',tr('全国大学生数学建模竞赛','China Undergraduate Mathematical Contest in Modeling'),tr('省级二等奖','Provincial second prize')],[tr('奖学金','Scholarships'),tr('中国中车株机奖学金','CRRC Zhuzhou Locomotive Scholarship'),''],['',tr('同济大学本科生二等奖学金','Tongji University Second-Class Undergraduate Scholarship'),'']];
  $('#awards').innerHTML=honors.map(a=>'<div class="brief"><span class="dates">'+a[0]+'</span><strong>'+a[1]+'</strong><span>'+a[2]+'</span></div>').join('');
 }
@@ -98,11 +115,7 @@ $('#view-placement').onclick=()=>{
  modal(tr('CPU117 · 标准单元布局','CPU117 · Standard-cell placement'),'<figure class="plate-zoom"><a href="figures/seven-placement.svg" target="_blank" rel="noopener"><img src="figures/seven-placement.svg" alt="CPU117 · SKY130 HD"></a><figcaption>'+note+'</figcaption></figure><div class="refs">'+
   href(projectLink(byId.cpu),tr('项目介绍','Project'))+href(byId.cpu.repo+'/tree/main/seven',tr('七级版本源码','Seven-stage source'))+href('figures/seven-placement.svg',tr('查看矢量图','Open vector drawing'))+'</div>')
 };
-$('#view-wiring').onclick=()=>{
- const note=tr('这张图取自 CPU117 七级处理器的布线版图，展示反相器 _6091_ 周围 50 × 50 µm 的区域。金属层从 M1 到 M5 依次展开，层间距已放大。','A 50 × 50 µm region around inverter _6091_ in the final layout of the seven-stage CPU117. The five metal layers are separated vertically for clarity.');
- modal(tr('CPU117 · 五层金属互连','CPU117 · Five metal layers'),'<figure class="plate-zoom"><a href="figures/cpu117-wiring.svg" target="_blank" rel="noopener"><img src="figures/cpu117-wiring.svg" alt="CPU117 · M1–M5"></a><figcaption>'+note+'</figcaption></figure><div class="refs">'+
-  href(projectLink(byId.cpu),tr('项目介绍','Project'))+href(byId.cpu.repo+'/tree/main/seven',tr('七级版本源码','Seven-stage source'))+href('figures/cpu117-wiring.svg',tr('查看矢量图','Open vector drawing'))+'</div>')
-};
+
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');if(!b)return;

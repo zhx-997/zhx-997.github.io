@@ -117,6 +117,7 @@ module.exports = function article(p, {domain, text, esc}) {
   if(movie)resources.push(link('#film','观看演示','Watch demo'));
   if(id==='pet')resources.push(link(repo+'#桃信','桃信说明','MomoTalk'));
   function illustration(src,alt,caption,english,size=''){
+    if(src==='/figures/cpu117-wiring.svg')return `<figure class="interactive-stack"><cpu-stack><img class="backup" src="/figures/cpu117-wiring.svg" alt="CPU117 · M1–M5 · 50 × 50 µm" width="1240" height="1040"></cpu-stack><figcaption>${both(caption)}</figcaption></figure>`;
     return `<figure class="evidence">
         <button type="button" class="enlarge" aria-haspopup="dialog"><img src="${src}" alt="${esc(alt[0])}" data-en="${esc(alt[1])}"${english?' data-english="/figures/'+english+'"':''}${size}></button>
         <figcaption>${both(caption)}</figcaption>
@@ -165,7 +166,7 @@ module.exports = function article(p, {domain, text, esc}) {
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/journey/profile.css?v=figures4">
 <link rel="stylesheet" href="/journey/article.css?v=figures4">
-<script src="/journey/article.js?v=figures4"></script>
+<script src="/journey/article.js?v=figures4"></script>${id==='cpu'?'\n<link rel="stylesheet" href="/journey/stack.css?v=stack1">\n<script src="/journey/stack.js?v=stack1" defer></script>':''}
 </head>
 <body class="paper">
 <header class="mast">

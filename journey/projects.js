@@ -55,7 +55,7 @@ const projectCatalog = [
       ["Alignment","Six reference images · Cosine similarity","特征对齐","六张参照图 · 余弦相似度"]
     ],
     selected: true,
-    meta: ["2026 年秋 · AI + 医学赛道 · 学生网络设计","Fall 2026 · AI in Medicine · Student network design"],
+    meta: ["2026 年秋 · 全球校园人工智能算法精英大赛 · AI + 医学 · 优胜奖","Fall 2026 · Global Campus AI Algorithm Competition · AI in Medicine · Merit award"],
     description: ["我负责轻量学生网络设计，和学长复现了 OrthKD 双教师蒸馏方法。参赛版本采用单个卷积网络。","I designed the student network and reproduced OrthKD with a senior student. Our competition entry used a single convolutional network."],
     result: ["赛后实现的三教师蒸馏原型在推理时只运行约 420 万参数的 MobileNetV3-Large。","After the contest, I tested training and export for a three-teacher prototype. Only the 4.2-million-parameter MobileNetV3-Large student runs at inference."],
     proof: ["分组蒸馏实验","Distillation experiments","/blob/main/docs/grouped.md"],
@@ -108,7 +108,7 @@ const projectCatalog = [
       ["Omnidirectional search","7 stations · 968.902 m covering radius","全向源搜索","七站布局 · 覆盖半径 968.902 米"],
       ["Localization","Worst-case distance, 21.52 m to 17.12 m","定位结果","算例 C 最远距离由 21.52 米降至 17.12 米"]
     ],
-    meta: ["2026 年 9 月 · 全国大学生数学建模竞赛 · 省级二等奖","September 2026 · China Undergraduate Mathematical Contest in Modeling · Provincial second prize"],
+    meta: ["2026 年 9 月 · 全国大学生数学建模竞赛 · B 题 · 省级二等奖","September 2026 · China Undergraduate Mathematical Contest in Modeling · Problem B · Provincial second prize"],
     description: ["我们为四足机器人规划测向位置和搜索路径。在测向误差为 ±1° 的条件下，用多次测量的交集缩小干扰源的搜索范围。","We planned where a quadruped robot should take bearings and how it should search for a radio source. Intersecting bearing regions narrowed the search area under ±1° of angular uncertainty."]
   }
 ];

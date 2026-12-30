@@ -1,0 +1,362 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1120" height="548" viewBox="0 0 1120 548" role="img" aria-label="Seven-station coverage" data-title-en="Seven-station coverage" data-duration="14.4" data-cues="0 1.7 3.4 5.1 6.8 8.5 10.2" data-labels="圆心站|第一站|第二站|第三站|第四站|第五站|第六站" data-labels-en="Center|S1|S2|S3|S4|S5|S6" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<defs>
+<clipPath id="coverage0">
+<circle cx="289" cy="270" r="221.4" fill="#172734" stroke="none" stroke-width="1.5" />
+</clipPath>
+</defs>
+<title>全向源七站巡测</title>
+<rect x="0" y="0" width="1120" height="548" fill="#ffffff" id="paper" />
+<path d="M584,36 L584,512" stroke="#ccd6dc" stroke-width="1.2" id="divide" />
+<g id="plot">
+<rect x="0" y="0" width="584" height="548" fill="transparent" />
+<path d="M43,65 L48,47 L53,65 L48,61 Z" stroke="#172734" stroke-width="1.1" stroke-linejoin="round" fill="#172734" />
+<text x="48" y="42" font-size="16" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle">N</text>
+<path d="M36,516 L97.5,516" stroke="#172734" stroke-width="1.7" />
+<path d="M36,511 L36,519" stroke="#172734" stroke-width="1.7" />
+<path d="M97.5,511 L97.5,519" stroke="#172734" stroke-width="1.7" />
+<text x="66.75" y="505" font-size="17" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle">500 m</text>
+<circle cx="289" cy="270" r="221.4" fill="#f8fafb" stroke="none" stroke-width="1.5" />
+<g clip-path="url(#coverage0)">
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="1;1" keyTimes="0.00000000;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<circle cx="289.0" cy="270.0" r="123.0" fill="#deebef" stroke="none" stroke-width="1.5" />
+</g>
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1" keyTimes="0.00000000;0.11805556;0.13055556;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<circle cx="436.6" cy="270.0" r="123.0" fill="#deebef" stroke="none" stroke-width="1.5" />
+</g>
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1" keyTimes="0.00000000;0.23611111;0.24861111;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<circle cx="362.8" cy="142.17465040141684" r="123.0" fill="#deebef" stroke="none" stroke-width="1.5" />
+</g>
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1" keyTimes="0.00000000;0.35416667;0.36666667;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<circle cx="215.20000000000005" cy="142.17465040141684" r="123.0" fill="#deebef" stroke="none" stroke-width="1.5" />
+</g>
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1" keyTimes="0.00000000;0.47222222;0.48472222;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<circle cx="141.4" cy="270.0" r="123.0" fill="#deebef" stroke="none" stroke-width="1.5" />
+</g>
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1" keyTimes="0.00000000;0.59027778;0.60277778;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<circle cx="215.19999999999993" cy="397.8253495985831" r="123.0" fill="#deebef" stroke="none" stroke-width="1.5" />
+</g>
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1" keyTimes="0.00000000;0.70833333;0.72083333;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<circle cx="362.8" cy="397.82534959858316" r="123.0" fill="#deebef" stroke="none" stroke-width="1.5" />
+</g>
+</g>
+<g clip-path="url(#coverage0)">
+<path d="M141.4,35 L141.4,506" stroke="#c6d4d9" stroke-width="0.75" />
+<path d="M55,122.4 L522,122.4" stroke="#c6d4d9" stroke-width="0.75" />
+<path d="M215.2,35 L215.2,506" stroke="#c6d4d9" stroke-width="0.75" />
+<path d="M55,196.2 L522,196.2" stroke="#c6d4d9" stroke-width="0.75" />
+<path d="M289.0,35 L289.0,506" stroke="#c6d4d9" stroke-width="0.75" />
+<path d="M55,270.0 L522,270.0" stroke="#c6d4d9" stroke-width="0.75" />
+<path d="M362.8,35 L362.8,506" stroke="#c6d4d9" stroke-width="0.75" />
+<path d="M55,343.8 L522,343.8" stroke="#c6d4d9" stroke-width="0.75" />
+<path d="M436.6,35 L436.6,506" stroke="#c6d4d9" stroke-width="0.75" />
+<path d="M55,417.6 L522,417.6" stroke="#c6d4d9" stroke-width="0.75" />
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="1;1" keyTimes="0.00000000;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<circle cx="289.0" cy="270.0" r="123.0" fill="none" stroke="#285974" stroke-width="1.2" stroke-opacity="0.43" />
+</g>
+<circle cx="289.0" cy="270.0" r="122.0" fill="none" stroke="#285974" stroke-width="2.0" stroke-dasharray="766.5486" opacity="0">
+<animate attributeName="stroke-dashoffset" dur="14.4s" values="766.5486074759095;766.5486074759095;0;0" keyTimes="0.00000000;0.00138889;0.06319444;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1;0;0" keyTimes="0.00000000;0.00138889;0.00486111;0.06111111;0.08750000;1.00000000" repeatCount="indefinite" calcMode="linear" />
+</circle>
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1" keyTimes="0.00000000;0.11805556;0.14027778;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<circle cx="436.6" cy="270.0" r="123.0" fill="none" stroke="#285974" stroke-width="1.2" stroke-opacity="0.43" />
+</g>
+<circle cx="436.6" cy="270.0" r="122.0" fill="none" stroke="#285974" stroke-width="2.0" stroke-dasharray="766.5486" opacity="0">
+<animate attributeName="stroke-dashoffset" dur="14.4s" values="766.5486074759095;766.5486074759095;0;0" keyTimes="0.00000000;0.11944444;0.18125000;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1;0;0" keyTimes="0.00000000;0.11944444;0.12291667;0.17916667;0.20555556;1.00000000" repeatCount="indefinite" calcMode="linear" />
+</circle>
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1" keyTimes="0.00000000;0.23611111;0.25833333;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<circle cx="362.8" cy="142.17465040141684" r="123.0" fill="none" stroke="#285974" stroke-width="1.2" stroke-opacity="0.43" />
+</g>
+<circle cx="362.8" cy="142.17465040141684" r="122.0" fill="none" stroke="#285974" stroke-width="2.0" stroke-dasharray="766.5486" opacity="0">
+<animate attributeName="stroke-dashoffset" dur="14.4s" values="766.5486074759095;766.5486074759095;0;0" keyTimes="0.00000000;0.23750000;0.29930556;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1;0;0" keyTimes="0.00000000;0.23750000;0.24097222;0.29722222;0.32361111;1.00000000" repeatCount="indefinite" calcMode="linear" />
+</circle>
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1" keyTimes="0.00000000;0.35416667;0.37638889;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<circle cx="215.20000000000005" cy="142.17465040141684" r="123.0" fill="none" stroke="#285974" stroke-width="1.2" stroke-opacity="0.43" />
+</g>
+<circle cx="215.20000000000005" cy="142.17465040141684" r="122.0" fill="none" stroke="#285974" stroke-width="2.0" stroke-dasharray="766.5486" opacity="0">
+<animate attributeName="stroke-dashoffset" dur="14.4s" values="766.5486074759095;766.5486074759095;0;0" keyTimes="0.00000000;0.35555556;0.41736111;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1;0;0" keyTimes="0.00000000;0.35555556;0.35902778;0.41527778;0.44166667;1.00000000" repeatCount="indefinite" calcMode="linear" />
+</circle>
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1" keyTimes="0.00000000;0.47222222;0.49444444;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<circle cx="141.4" cy="270.0" r="123.0" fill="none" stroke="#285974" stroke-width="1.2" stroke-opacity="0.43" />
+</g>
+<circle cx="141.4" cy="270.0" r="122.0" fill="none" stroke="#285974" stroke-width="2.0" stroke-dasharray="766.5486" opacity="0">
+<animate attributeName="stroke-dashoffset" dur="14.4s" values="766.5486074759095;766.5486074759095;0;0" keyTimes="0.00000000;0.47361111;0.53541667;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1;0;0" keyTimes="0.00000000;0.47361111;0.47708333;0.53333333;0.55972222;1.00000000" repeatCount="indefinite" calcMode="linear" />
+</circle>
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1" keyTimes="0.00000000;0.59027778;0.61250000;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<circle cx="215.19999999999993" cy="397.8253495985831" r="123.0" fill="none" stroke="#285974" stroke-width="1.2" stroke-opacity="0.43" />
+</g>
+<circle cx="215.19999999999993" cy="397.8253495985831" r="122.0" fill="none" stroke="#285974" stroke-width="2.0" stroke-dasharray="766.5486" opacity="0">
+<animate attributeName="stroke-dashoffset" dur="14.4s" values="766.5486074759095;766.5486074759095;0;0" keyTimes="0.00000000;0.59166667;0.65347222;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1;0;0" keyTimes="0.00000000;0.59166667;0.59513889;0.65138889;0.67777778;1.00000000" repeatCount="indefinite" calcMode="linear" />
+</circle>
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1" keyTimes="0.00000000;0.70833333;0.73055556;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<circle cx="362.8" cy="397.82534959858316" r="123.0" fill="none" stroke="#285974" stroke-width="1.2" stroke-opacity="0.43" />
+</g>
+<circle cx="362.8" cy="397.82534959858316" r="122.0" fill="none" stroke="#285974" stroke-width="2.0" stroke-dasharray="766.5486" opacity="0">
+<animate attributeName="stroke-dashoffset" dur="14.4s" values="766.5486074759095;766.5486074759095;0;0" keyTimes="0.00000000;0.70972222;0.77152778;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1;0;0" keyTimes="0.00000000;0.70972222;0.71319444;0.76944444;0.79583333;1.00000000" repeatCount="indefinite" calcMode="linear" />
+</circle>
+</g>
+<circle cx="289" cy="270" r="221.4" fill="none" stroke="#172734" stroke-width="2.2" />
+<path d="M436.6,270.0 L362.8,142.1747 L215.2,142.1747 L141.4,270.0 L215.2,397.8253 L362.8,397.8253 Z" stroke="#354b5c" stroke-width="1.35" stroke-linejoin="round" fill="none" stroke-dasharray="6 6" />
+<path d="M289.0,270.0 L436.6,270.0" stroke="#b72a26" stroke-width="2.8" stroke-dasharray="147.6 147.6">
+<animate attributeName="stroke-dashoffset" dur="14.4s" values="147.6;147.6;0;0" keyTimes="0.00000000;0.05347222;0.11805556;1.00000000" repeatCount="indefinite" calcMode="linear" />
+</path>
+<path d="M436.6,270.0 L362.8,142.17465040141684" stroke="#b72a26" stroke-width="2.8" stroke-dasharray="147.6 147.6">
+<animate attributeName="stroke-dashoffset" dur="14.4s" values="147.6;147.6;0;0" keyTimes="0.00000000;0.17152778;0.23611111;1.00000000" repeatCount="indefinite" calcMode="linear" />
+</path>
+<path d="M362.8,142.17465040141684 L215.20000000000005,142.17465040141684" stroke="#b72a26" stroke-width="2.8" stroke-dasharray="147.6 147.6">
+<animate attributeName="stroke-dashoffset" dur="14.4s" values="147.6;147.6;0;0" keyTimes="0.00000000;0.28958333;0.35416667;1.00000000" repeatCount="indefinite" calcMode="linear" />
+</path>
+<path d="M215.20000000000005,142.17465040141684 L141.4,270.0" stroke="#b72a26" stroke-width="2.8" stroke-dasharray="147.6 147.6">
+<animate attributeName="stroke-dashoffset" dur="14.4s" values="147.6;147.6;0;0" keyTimes="0.00000000;0.40763889;0.47222222;1.00000000" repeatCount="indefinite" calcMode="linear" />
+</path>
+<path d="M141.4,270.0 L215.19999999999993,397.8253495985831" stroke="#b72a26" stroke-width="2.8" stroke-dasharray="147.6 147.6">
+<animate attributeName="stroke-dashoffset" dur="14.4s" values="147.6;147.6;0;0" keyTimes="0.00000000;0.52569444;0.59027778;1.00000000" repeatCount="indefinite" calcMode="linear" />
+</path>
+<path d="M215.19999999999993,397.8253495985831 L362.8,397.82534959858316" stroke="#b72a26" stroke-width="2.8" stroke-dasharray="147.6 147.6">
+<animate attributeName="stroke-dashoffset" dur="14.4s" values="147.6;147.6;0;0" keyTimes="0.00000000;0.64375000;0.70833333;1.00000000" repeatCount="indefinite" calcMode="linear" />
+</path>
+<circle cx="289.0" cy="270.0" r="6.1" fill="#ffffff" stroke="#354b5c" stroke-width="1.8" />
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="1;1" keyTimes="0.00000000;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<circle cx="289.0" cy="270.0" r="5.9" fill="#172734" stroke="#ffffff" stroke-width="1" />
+</g>
+<text x="272.0" y="257.0" font-size="18" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle" font-style="italic" stroke="#edf4f6" stroke-width="3" paint-order="stroke">S0</text>
+<circle cx="436.6" cy="270.0" r="6.1" fill="#ffffff" stroke="#354b5c" stroke-width="1.8" />
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;1;1" keyTimes="0.00000000;0.11805556;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<circle cx="436.6" cy="270.0" r="5.9" fill="#172734" stroke="#ffffff" stroke-width="1" />
+</g>
+<text x="461.6" y="276.0" font-size="18" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle" font-style="italic" stroke="#edf4f6" stroke-width="3" paint-order="stroke">S1</text>
+<circle cx="362.8" cy="142.17465040141684" r="6.1" fill="#ffffff" stroke="#354b5c" stroke-width="1.8" />
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;1;1" keyTimes="0.00000000;0.23611111;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<circle cx="362.8" cy="142.17465040141684" r="5.9" fill="#172734" stroke="#ffffff" stroke-width="1" />
+</g>
+<text x="375.3" y="126.52401530680588" font-size="18" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle" font-style="italic" stroke="#edf4f6" stroke-width="3" paint-order="stroke">S2</text>
+<circle cx="215.20000000000005" cy="142.17465040141684" r="6.1" fill="#ffffff" stroke="#354b5c" stroke-width="1.8" />
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;1;1" keyTimes="0.00000000;0.35416667;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<circle cx="215.20000000000005" cy="142.17465040141684" r="5.9" fill="#172734" stroke="#ffffff" stroke-width="1" />
+</g>
+<text x="202.70000000000005" y="126.52401530680586" font-size="18" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle" font-style="italic" stroke="#edf4f6" stroke-width="3" paint-order="stroke">S3</text>
+<circle cx="141.4" cy="270.0" r="6.1" fill="#ffffff" stroke="#354b5c" stroke-width="1.8" />
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;1;1" keyTimes="0.00000000;0.47222222;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<circle cx="141.4" cy="270.0" r="5.9" fill="#172734" stroke="#ffffff" stroke-width="1" />
+</g>
+<text x="116.4" y="276.0" font-size="18" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle" font-style="italic" stroke="#edf4f6" stroke-width="3" paint-order="stroke">S4</text>
+<circle cx="215.19999999999993" cy="397.8253495985831" r="6.1" fill="#ffffff" stroke="#354b5c" stroke-width="1.8" />
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;1;1" keyTimes="0.00000000;0.59027778;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<circle cx="215.19999999999993" cy="397.8253495985831" r="5.9" fill="#172734" stroke="#ffffff" stroke-width="1" />
+</g>
+<text x="202.69999999999993" y="425.47598469319405" font-size="18" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle" font-style="italic" stroke="#edf4f6" stroke-width="3" paint-order="stroke">S5</text>
+<circle cx="362.8" cy="397.82534959858316" r="6.1" fill="#ffffff" stroke="#354b5c" stroke-width="1.8" />
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;1;1" keyTimes="0.00000000;0.70833333;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<circle cx="362.8" cy="397.82534959858316" r="5.9" fill="#172734" stroke="#ffffff" stroke-width="1" />
+</g>
+<text x="375.3" y="425.4759846931941" font-size="18" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle" font-style="italic" stroke="#edf4f6" stroke-width="3" paint-order="stroke">S6</text>
+<g transform="translate(362.8000 397.8253)">
+<circle cx="0" cy="0" r="10" fill="#ffffff" stroke="#b72a26" stroke-width="2" />
+<circle cx="0" cy="0" r="5.3" fill="#b72a26" stroke="none" stroke-width="1.5" />
+<animateTransform attributeName="transform" dur="14.4s" values="289.0000 270.0000;289.0000 270.0000;436.6000 270.0000;436.6000 270.0000;362.8000 142.1747;362.8000 142.1747;215.2000 142.1747;215.2000 142.1747;141.4000 270.0000;141.4000 270.0000;215.2000 397.8253;215.2000 397.8253;362.8000 397.8253;362.8000 397.8253" type="translate" keyTimes="0.00000000;0.05347222;0.11805556;0.17152778;0.23611111;0.28958333;0.35416667;0.40763889;0.47222222;0.52569444;0.59027778;0.64375000;0.70833333;1.00000000" repeatCount="indefinite" calcMode="linear" />
+</g>
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;0;1;1" keyTimes="0.00000000;0.73611111;0.75833333;1.00000000" repeatCount="indefinite" calcMode="linear" />
+<path d="M436.6,270.0 L480.738,159.3 L362.8,142.1747" stroke="#b72a26" stroke-width="2.05" stroke-linejoin="round" fill="none" stroke-dasharray="6 4" />
+<circle cx="480.7380243978747" cy="159.3" r="5.6" fill="#ffffff" stroke="#b72a26" stroke-width="2.6" />
+<text x="492.7380243978747" y="150.3" font-size="23" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start" font-style="italic">G</text>
+</g>
+<text x="545" y="515" font-size="19" fill="#586d78" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="end">R = 1800 m</text>
+<circle cx="289.0" cy="270.0" r="19" fill="transparent" stroke="none" stroke-width="1.5" data-seek="0" />
+<circle cx="436.6" cy="270.0" r="19" fill="transparent" stroke="none" stroke-width="1.5" data-seek="1" />
+<circle cx="362.8" cy="142.17465040141684" r="19" fill="transparent" stroke="none" stroke-width="1.5" data-seek="2" />
+<circle cx="215.20000000000005" cy="142.17465040141684" r="19" fill="transparent" stroke="none" stroke-width="1.5" data-seek="3" />
+<circle cx="141.4" cy="270.0" r="19" fill="transparent" stroke="none" stroke-width="1.5" data-seek="4" />
+<circle cx="215.19999999999993" cy="397.8253495985831" r="19" fill="transparent" stroke="none" stroke-width="1.5" data-seek="5" />
+<circle cx="362.8" cy="397.82534959858316" r="19" fill="transparent" stroke="none" stroke-width="1.5" data-seek="6" />
+</g>
+<g id="info" transform="translate(626 0)">
+<g id="caption">
+<path d="M0,51 L32,51" stroke="#b72a26" stroke-width="3" />
+<text x="45" y="57" font-size="16" fill="#b72a26" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" letter-spacing="1.5" data-en="PROBLEM 3    /    COVERAGE">PROBLEM 3    /    COVERAGE</text>
+<text x="0" y="111" font-size="36" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start" font-weight="700" data-en="Seven-station coverage">Seven-station coverage</text>
+</g>
+<path d="M0,242 L451,242" stroke="#ccd6dc" stroke-width="1" />
+<path d="M0,386 L451,386" stroke="#ccd6dc" stroke-width="1" />
+<text x="0" y="277" font-size="17" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Cumulative coverage by station">Cumulative coverage by station</text>
+<g opacity="0" id="state-0">
+<animate attributeName="opacity" dur="14.4s" values="1;0;0" keyTimes="0.00000000;0.11805556;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Area covered">Area covered</text>
+<text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">30.86</text>
+<text x="118.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">%</text>
+<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Stations visited">Stations visited</text>
+<text x="256" y="218" font-size="48" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">1</text>
+<text x="290.0" y="217" font-size="23" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 7</text>
+<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" data-en="Center station S0">Center station S0</text>
+<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="With a minimum range of 1000 m, S0 covers">With a minimum range of 1000 m, S0 covers</text>
+<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="the central disk of the search area.">the central disk of the search area.</text>
+</g>
+<rect x="16" y="294" width="32" height="54" fill="#ecf0f2" />
+<rect x="16" y="331.33333333333337" width="32" height="16.666666666666654" fill="#285974" />
+<g opacity="0">
+<animate attributeName="opacity" dur="14.4s" values="1;0;0" keyTimes="0.00000000;0.11805556;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<rect x="16" y="331.33333333333337" width="32" height="16.666666666666654" fill="#b72a26" />
+</g>
+<text x="32" y="372" font-size="17" fill="#586d78" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle" font-style="italic">S0</text>
+<rect x="5" y="284" width="54" height="94" fill="transparent" data-seek="0" />
+<g opacity="0" id="state-1">
+<animate attributeName="opacity" dur="14.4s" values="0;1;0;0" keyTimes="0.00000000;0.11805556;0.23611111;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Area covered">Area covered</text>
+<text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">47.28</text>
+<text x="118.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">%</text>
+<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Stations visited">Stations visited</text>
+<text x="256" y="218" font-size="48" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">2</text>
+<text x="290.0" y="217" font-size="23" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 7</text>
+<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" data-en="S1 adds 16.41 percentage points">S1 adds 16.41 percentage points</text>
+<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Blue shows coverage inside the search area.">Blue shows coverage inside the search area.</text>
+<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Overlapping regions count only once.">Overlapping regions count only once.</text>
+</g>
+<rect x="80" y="294" width="32" height="54" fill="#ecf0f2" />
+<rect x="80" y="322.4692665663873" width="32" height="25.530733433612664" fill="#285974">
+<animate attributeName="opacity" dur="14.4s" values="0;1;1" keyTimes="0.00000000;0.11805556;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+</rect>
+<g opacity="0">
+<animate attributeName="opacity" dur="14.4s" values="0;1;0;0" keyTimes="0.00000000;0.11805556;0.23611111;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<rect x="80" y="322.4692665663873" width="32" height="25.530733433612664" fill="#b72a26" />
+</g>
+<text x="96" y="372" font-size="17" fill="#586d78" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle" font-style="italic">S1</text>
+<rect x="69" y="284" width="54" height="94" fill="transparent" data-seek="1" />
+<g opacity="0" id="state-2">
+<animate attributeName="opacity" dur="14.4s" values="0;1;0;0" keyTimes="0.00000000;0.23611111;0.35416667;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Area covered">Area covered</text>
+<text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">58.80</text>
+<text x="118.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">%</text>
+<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Stations visited">Stations visited</text>
+<text x="256" y="218" font-size="48" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">3</text>
+<text x="290.0" y="217" font-size="23" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 7</text>
+<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" data-en="S2 adds 11.52 percentage points">S2 adds 11.52 percentage points</text>
+<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Blue shows coverage inside the search area.">Blue shows coverage inside the search area.</text>
+<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Overlapping regions count only once.">Overlapping regions count only once.</text>
+</g>
+<rect x="144" y="294" width="32" height="54" fill="#ecf0f2" />
+<rect x="144" y="316.2470443443414" width="32" height="31.752955655658567" fill="#285974">
+<animate attributeName="opacity" dur="14.4s" values="0;1;1" keyTimes="0.00000000;0.23611111;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+</rect>
+<g opacity="0">
+<animate attributeName="opacity" dur="14.4s" values="0;1;0;0" keyTimes="0.00000000;0.23611111;0.35416667;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<rect x="144" y="316.2470443443414" width="32" height="31.752955655658567" fill="#b72a26" />
+</g>
+<text x="160" y="372" font-size="17" fill="#586d78" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle" font-style="italic">S2</text>
+<rect x="133" y="284" width="54" height="94" fill="transparent" data-seek="2" />
+<g opacity="0" id="state-3">
+<animate attributeName="opacity" dur="14.4s" values="0;1;0;0" keyTimes="0.00000000;0.35416667;0.47222222;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Area covered">Area covered</text>
+<text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">70.32</text>
+<text x="118.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">%</text>
+<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Stations visited">Stations visited</text>
+<text x="256" y="218" font-size="48" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">4</text>
+<text x="290.0" y="217" font-size="23" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 7</text>
+<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" data-en="S3 adds 11.52 percentage points">S3 adds 11.52 percentage points</text>
+<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Blue shows coverage inside the search area.">Blue shows coverage inside the search area.</text>
+<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Overlapping regions count only once.">Overlapping regions count only once.</text>
+</g>
+<rect x="208" y="294" width="32" height="54" fill="#ecf0f2" />
+<rect x="208" y="310.0248221225047" width="32" height="37.97517787749532" fill="#285974">
+<animate attributeName="opacity" dur="14.4s" values="0;1;1" keyTimes="0.00000000;0.35416667;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+</rect>
+<g opacity="0">
+<animate attributeName="opacity" dur="14.4s" values="0;1;0;0" keyTimes="0.00000000;0.35416667;0.47222222;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<rect x="208" y="310.0248221225047" width="32" height="37.97517787749532" fill="#b72a26" />
+</g>
+<text x="224" y="372" font-size="17" fill="#586d78" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle" font-style="italic">S3</text>
+<rect x="197" y="284" width="54" height="94" fill="transparent" data-seek="3" />
+<g opacity="0" id="state-4">
+<animate attributeName="opacity" dur="14.4s" values="0;1;0;0" keyTimes="0.00000000;0.47222222;0.59027778;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Area covered">Area covered</text>
+<text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">81.85</text>
+<text x="118.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">%</text>
+<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Stations visited">Stations visited</text>
+<text x="256" y="218" font-size="48" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">5</text>
+<text x="290.0" y="217" font-size="23" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 7</text>
+<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" data-en="S4 adds 11.52 percentage points">S4 adds 11.52 percentage points</text>
+<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Blue shows coverage inside the search area.">Blue shows coverage inside the search area.</text>
+<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Overlapping regions count only once.">Overlapping regions count only once.</text>
+</g>
+<rect x="272" y="294" width="32" height="54" fill="#ecf0f2" />
+<rect x="272" y="303.8025998997208" width="32" height="44.19740010027922" fill="#285974">
+<animate attributeName="opacity" dur="14.4s" values="0;1;1" keyTimes="0.00000000;0.47222222;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+</rect>
+<g opacity="0">
+<animate attributeName="opacity" dur="14.4s" values="0;1;0;0" keyTimes="0.00000000;0.47222222;0.59027778;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<rect x="272" y="303.8025998997208" width="32" height="44.19740010027922" fill="#b72a26" />
+</g>
+<text x="288" y="372" font-size="17" fill="#586d78" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle" font-style="italic">S4</text>
+<rect x="261" y="284" width="54" height="94" fill="transparent" data-seek="4" />
+<g opacity="0" id="state-5">
+<animate attributeName="opacity" dur="14.4s" values="0;1;0;0" keyTimes="0.00000000;0.59027778;0.70833333;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Area covered">Area covered</text>
+<text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">93.37</text>
+<text x="118.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">%</text>
+<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Stations visited">Stations visited</text>
+<text x="256" y="218" font-size="48" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">6</text>
+<text x="290.0" y="217" font-size="23" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 7</text>
+<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" data-en="S5 adds 11.52 percentage points">S5 adds 11.52 percentage points</text>
+<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Blue shows coverage inside the search area.">Blue shows coverage inside the search area.</text>
+<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Overlapping regions count only once.">Overlapping regions count only once.</text>
+</g>
+<rect x="336" y="294" width="32" height="54" fill="#ecf0f2" />
+<rect x="336" y="297.58037767767473" width="32" height="50.41962232232527" fill="#285974">
+<animate attributeName="opacity" dur="14.4s" values="0;1;1" keyTimes="0.00000000;0.59027778;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+</rect>
+<g opacity="0">
+<animate attributeName="opacity" dur="14.4s" values="0;1;0;0" keyTimes="0.00000000;0.59027778;0.70833333;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<rect x="336" y="297.58037767767473" width="32" height="50.41962232232527" fill="#b72a26" />
+</g>
+<text x="352" y="372" font-size="17" fill="#586d78" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle" font-style="italic">S5</text>
+<rect x="325" y="284" width="54" height="94" fill="transparent" data-seek="5" />
+<g opacity="1" id="state-6">
+<animate attributeName="opacity" dur="14.4s" values="0;1;1" keyTimes="0.00000000;0.70833333;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<text x="0" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Area covered">Area covered</text>
+<text x="0" y="218" font-size="48" fill="#b72a26" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">100.00</text>
+<text x="142.0" y="217" font-size="23" fill="#b72a26" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">%</text>
+<text x="256" y="163" font-size="18" fill="#586d78" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="Stations visited">Stations visited</text>
+<text x="256" y="218" font-size="48" fill="#172734" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="start">7</text>
+<text x="290.0" y="217" font-size="23" fill="#172734" font-family="'Times New Roman','STSong','Songti SC',SimSun,'Noto Serif CJK SC',serif" text-anchor="start">/ 7</text>
+<text x="0" y="424" font-size="21" fill="#172734" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" font-weight="600" data-en="Full coverage">Full coverage</text>
+<text x="0" y="462" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="At G, the nearest station is 968.902 m away,">At G, the nearest station is 968.902 m away,</text>
+<text x="0" y="494" font-size="19" fill="#354b5c" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" text-anchor="start" data-en="within range even in the worst case.">within range even in the worst case.</text>
+</g>
+<rect x="400" y="294" width="32" height="54" fill="#ecf0f2" />
+<rect x="400" y="294.0000000000001" width="32" height="53.99999999999986" fill="#285974">
+<animate attributeName="opacity" dur="14.4s" values="0;1;1" keyTimes="0.00000000;0.70833333;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+</rect>
+<g opacity="1">
+<animate attributeName="opacity" dur="14.4s" values="0;1;1" keyTimes="0.00000000;0.70833333;1.00000000" repeatCount="indefinite" calcMode="discrete" />
+<rect x="400" y="294.0000000000001" width="32" height="53.99999999999986" fill="#b72a26" />
+</g>
+<text x="416" y="372" font-size="17" fill="#586d78" font-family="'Times New Roman','Liberation Serif',serif" text-anchor="middle" font-style="italic">S6</text>
+<rect x="389" y="284" width="54" height="94" fill="transparent" data-seek="6" />
+</g>
+</svg>
