@@ -17,13 +17,16 @@ html[lang=zh-CN] .paper :is(.lead,section p){line-height:1.84;line-break:strict}
 .enlarge{display:block;width:100%;cursor:zoom-in}
 .evidence img{display:block;height:auto;max-width:100%;width:100%;max-height:490px;object-fit:contain;margin:auto}
 .paper figcaption{font-size:.92rem;line-height:1.6;margin-top:13px;text-wrap:pretty}
-#film{margin:38px 0 28px}
-#film video{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#111}
-#film .refs{margin:9px 0 0;font-size:.94rem}
-.paper details,.paper footer{border-top:1px solid var(--rule)}
-.paper details{margin:26px 0 15px;padding-top:16px}
-.paper summary{cursor:pointer;font-weight:550;list-style-position:outside;margin-left:1.1em}
-.paper summary::marker{color:var(--accent)}
+.motion{margin-top:21px;break-inside:avoid}
+#film{margin:38px 0 28px;scroll-margin-top:20px}
+#film .enlarge{aspect-ratio:16/9}
+.motion .enlarge :is(img,canvas){display:block;width:100%;height:auto}
+.motion .enlarge img[hidden],.gestures img[hidden]{display:none}
+.motion figcaption{display:flex;gap:8px 20px;align-items:baseline;justify-content:space-between}
+.toggle-motion{font-size:.9rem;flex:none}
+.paper footer{border-top:1px solid var(--rule)}
+.technical .spec{margin-top:15px}
+.technical .spec>div{grid-template-columns:minmax(100px,24%) minmax(0,1fr);overflow-wrap:anywhere;break-inside:avoid}
 .paper footer{display:flex;justify-content:space-between;gap:1rem;margin-top:32px;padding:20px 0 34px;font-size:.94rem}
 @media(max-width:600px){
  .paper{width:90%}
@@ -38,7 +41,7 @@ html[lang=zh-CN] .paper :is(.lead,section p){line-height:1.84;line-break:strict}
  .paper .spec>div{grid-template-columns:1fr;gap:2px}
  #film{margin-top:24px}
 }
-@media print{.paper{width:100%}.paper .refs,#film,.paper details{display:none}.evidence,figcaption{break-inside:avoid}.paper main{margin-top:0}}
+@media print{.paper{width:100%}.paper .refs,#film,.toggle-motion,#pause-gestures{display:none!important}.paper h2{break-after:avoid}.paper .technical{display:block}.evidence,figcaption{break-inside:avoid}.paper main{margin-top:0}}
 
 .layout-figures .sheets{margin-top:22px}
 .layout-figures .evidence{margin:0;min-width:0}
@@ -55,8 +58,9 @@ html[lang=zh-CN] .paper :is(.lead,section p){line-height:1.84;line-break:strict}
 #figure-view::backdrop{background:#0b1119a6}
 body:has(#figure-view[open]){overflow:hidden}
 .figure-scroll{overflow:auto;max-height:70dvh}
-.figure-scroll img{display:block;width:100%;height:auto;max-height:70dvh;object-fit:contain;cursor:zoom-in;margin:0 auto}
-.figure-scroll.magnified img{width:max(190%,1250px);max-height:none;cursor:zoom-out}
+.figure-scroll :is(img,canvas){display:block;width:100%;height:auto;max-height:70dvh;object-fit:contain;cursor:zoom-in;margin:0 auto}
+.figure-scroll img[hidden]{display:none}
+.figure-scroll.magnified :is(img,canvas){width:max(190%,1250px);max-height:none;cursor:zoom-out}
 #figure-caption{color:var(--meta);font-size:.92rem;padding:13px 20px;line-height:1.5}
 @media(max-width:660px){
  .kwt .sheets{grid-template-columns:100%;gap:25px}

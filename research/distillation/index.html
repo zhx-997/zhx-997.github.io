@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-en="DermTriage · Dermoscopic Image Classification · Haoxuan Zeng">DermTriage · 皮肤镜图像分类 · 曾浩轩</title>
-<meta name="description" content="I designed the student network for dermoscopic image classification and reproduced OrthKD with a senior student. Our competition entry used a single convolutional network. After the contest I tested a grouped distillation prototype with three teachers.">
+<meta name="description" content="To classify dermoscopic images with a single compact model, I designed the student network and worked with a senior student to reproduce OrthKD with two teachers. Our competition entry used one convolutional network. After the contest, I built a prototype in which three teachers compare each image with six reference images. The student learns their mean similarity scores and the differences between teacher groups. I tested training, export and standalone inference on 12 images. Only the 4.2-million-parameter MobileNetV3-Large student runs at inference.">
 <link rel="canonical" href="https://zhx-997.github.io/research/distillation/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/journey/profile.css?v=figures4">
-<link rel="stylesheet" href="/journey/article.css?v=figures4">
-<script src="/journey/article.js?v=figures4"></script>
+<link rel="stylesheet" href="/journey/article.css?v=motion5">
+<script src="/journey/motion.js?v=motion5" defer></script>
+<script src="/journey/article.js?v=motion5"></script>
 </head>
 <body class="paper">
 <header class="mast">
@@ -20,10 +21,10 @@
   <article>
     <h1><span data-lang="en" lang="en">DermTriage · Dermoscopic Image Classification</span><span data-lang="zh" lang="zh">DermTriage · 皮肤镜图像分类</span></h1>
     <p class="credit"><span data-lang="en" lang="en">Fall 2026 · Global Campus AI Algorithm Competition · AI in Medicine · Merit award</span><span data-lang="zh" lang="zh">2026 年秋 · 全球校园人工智能算法精英大赛 · AI + 医学 · 优胜奖</span></p>
-    <p class="lead"><span data-lang="en" lang="en">I designed the student network for dermoscopic image classification and reproduced OrthKD with a senior student. Our competition entry used a single convolutional network. After the contest I tested a grouped distillation prototype with three teachers.</span><span data-lang="zh" lang="zh">我负责皮肤镜图像分类的轻量学生网络，和学长一起复现了 OrthKD 双教师蒸馏方法。团队用单个卷积网络参赛。赛后，我用三个教师网络做了分组蒸馏实验。</span></p>
+    <p class="lead"><span data-lang="en" lang="en">To classify dermoscopic images with a single compact model, I designed the student network and worked with a senior student to reproduce OrthKD with two teachers. Our competition entry used one convolutional network. After the contest, I built a prototype in which three teachers compare each image with six reference images. The student learns their mean similarity scores and the differences between teacher groups. I tested training, export and standalone inference on 12 images. Only the 4.2-million-parameter MobileNetV3-Large student runs at inference.</span><span data-lang="zh" lang="zh">在皮肤镜图像分类中，多个模型联合推理会增加计算开销。为把多个模型学到的特征迁移到一个小模型中，我负责设计轻量学生网络，和学长一起复现了 OrthKD 双教师蒸馏方法。团队用单个卷积网络参赛。赛后，我用三个教师网络分别计算输入图像和六张参照图的相似度，训练学生网络拟合平均值和组间差异。三教师原型用 12 张图像验证了训练、导出和独立推理流程。推理时只需运行约 420 万参数的 MobileNetV3-Large。</span></p>
     <div class="refs"><a href="https://github.com/zhx-997/DermTriage"><span data-lang="en" lang="en">Code</span><span data-lang="zh" lang="zh">源码</span></a>
       <a href="https://github.com/zhx-997/DermTriage/blob/main/docs/grouped.md"><span data-lang="en" lang="en">Distillation experiments</span><span data-lang="zh" lang="zh">分组蒸馏实验</span></a>
-      <a href="#film"><span data-lang="en" lang="en">Watch demo</span><span data-lang="zh" lang="zh">观看演示</span></a></div>
+      <a href="#film"><span data-lang="en" lang="en">Animation</span><span data-lang="zh" lang="zh">演示动图</span></a></div>
     <section>
       <h2><span data-lang="en" lang="en">Three branches during training</span><span data-lang="zh" lang="zh">训练时的三个分支</span></h2>
       <p><span data-lang="en" lang="en">Each teacher compares the input with six reference images. One student branch learns the average similarity across the three teachers. Two other branches learn how each group differs from that average.</span><span data-lang="zh" lang="zh">对每张输入图像，三个教师网络分别计算它和六张参照图的相似度。学生网络用一个分支学习三个教师的平均结果，另外两个分支学习各组与平均结果的差异。</span></p>
@@ -32,23 +33,25 @@
         <figcaption><span data-lang="en" lang="en">The projection layer maps 960 features to three six-dimensional vectors. Export removes this layer, leaving a 4.2-million-parameter MobileNetV3-Large for inference.</span><span data-lang="zh" lang="zh">训练时，投影层把 960 维特征映射成三组 6 维向量。导出时移除投影层，推理只运行约 420 万参数的 MobileNetV3-Large。</span></figcaption>
       </figure>
     </section>
-    <figure id="film">
-      <video controls playsinline muted preload="none" width="1280" height="720" poster="/journey/demo/distill.jpg" src="/journey/demo/distill.mp4" aria-describedby="film-caption"></video>
-      <figcaption id="film-caption"><span data-lang="en" lang="en">Simulated dermoscopy workstation and classification using a silicone phantom.</span><span data-lang="zh" lang="zh">皮肤镜取像与分类演示，画面使用模拟工作站和硅胶仿体。</span></figcaption>
-      
+    <figure class="motion" id="film" data-loop="distill">
+      <button type="button" class="enlarge" aria-haspopup="dialog">
+        <img src="/figures/motion/distill-01.webp" loading="lazy" width="1120" height="630" alt="皮肤镜取像与分类演示，画面使用模拟工作站和硅胶仿体。" data-en="Simulated dermoscopy workstation and classification using a silicone phantom.">
+      </button>
+      <figcaption><span class="motion-label"><span data-lang="en" lang="en">Simulated dermoscopy workstation and classification using a silicone phantom.</span><span data-lang="zh" lang="zh">皮肤镜取像与分类演示，画面使用模拟工作站和硅胶仿体。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
     </figure>
-    <details>
-      <summary><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></summary>
+    <section class="technical">
+      <h2><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></h2>
       <dl class="spec"><div><dt><span data-lang="en" lang="en">Backbone</span><span data-lang="zh" lang="zh">学生网络</span></dt><dd><span data-lang="en" lang="en">MobileNetV3-Large</span><span data-lang="zh" lang="zh">MobileNetV3-Large</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Exported model</span><span data-lang="zh" lang="zh">推理模型</span></dt><dd><span data-lang="en" lang="en">4,204,594 parameters</span><span data-lang="zh" lang="zh">4,204,594 个参数</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Training</span><span data-lang="zh" lang="zh">训练方法</span></dt><dd><span data-lang="en" lang="en">Grouped distillation · 3 projection heads</span><span data-lang="zh" lang="zh">分组蒸馏 · 三个投影分支</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Alignment</span><span data-lang="zh" lang="zh">特征对齐</span></dt><dd><span data-lang="en" lang="en">Six reference images · Cosine similarity</span><span data-lang="zh" lang="zh">六张参照图 · 余弦相似度</span></dd></div></dl>
-    </details>
+    </section>
   </article>
 </main>
 <dialog id="figure-view" aria-labelledby="figure-caption">
     <div class="modalTop">
       <button type="button" id="figure-scale" aria-pressed="false"><span data-lang="en" lang="en">Zoom in</span><span data-lang="zh" lang="zh">放大</span></button>
+      <button type="button" id="figure-motion" hidden></button>
       <button type="button" id="figure-close" autofocus><span data-lang="en" lang="en">Close</span><span data-lang="zh" lang="zh">关闭</span></button>
     </div>
     <div class="figure-scroll"><img alt=""></div>

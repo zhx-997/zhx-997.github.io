@@ -17,6 +17,7 @@ const projectCatalog = [
     ],
     selected: true,
     meta: ["2026 年秋 · 嵌入式大赛 ASIC 赛道 · 队长","Fall 2026 · Embedded Chip and System Design Contest · ASIC team lead"],
+    abstract: ["KWT-1 在识别语音关键词时，需要反复计算前馈网络中的矩阵乘法。我带队为蜂鸟 E203 设计了加速器，让处理器通过一条自定义指令启动前馈网络的第一层计算。我参与了乘加单元设计，用 Design Compiler 完成综合，并分析不同工艺角下的关键路径。赛后重构的 Stream72 在第一组数据到齐后就开始计算，同时预取下一组。在相同的 4 × 16 乘加阵列上，24 项任务的仿真吞吐量比全部装载后再计算提高了 48.19%。","KWT-1 repeatedly multiplies matrices in its feed-forward network to recognize spoken keywords. I led a team that built an accelerator for the first linear layer, triggered by a custom Hummingbird E203 instruction. I helped design the multiply–accumulate unit, synthesized the design and analyzed timing across process corners. After the competition, I reworked the data path so Stream72 could compute on one group of inputs while fetching the next. Across 24 simulated tasks on the same 4 × 16 array, this raised throughput by 48.19% over loading all inputs before computation."],
     description: ["我参与设计蜂鸟 E203 加速器的乘加单元，用 Design Compiler 完成综合，分析不同工艺角下的时序。","I helped design the multiply–accumulate unit for KWT-1 on the Hummingbird E203, ran synthesis in Design Compiler and analyzed critical paths across process corners."],
     result: ["赛后在同一 4 × 16 阵列上仿真 24 项任务，分组预取比一次性装载的吞吐量高 48.19%。","After the contest, grouped prefetching increased simulated throughput by 48.19% over loading all data first, using the same 4 × 16 array and 24 tasks."],
     proof: ["吞吐量对照","Throughput comparison","/blob/main/analysis/stream72/README.md#固定任务的阵列对照"],
@@ -37,6 +38,7 @@ const projectCatalog = [
     ],
     selected: true,
     meta: ["2026 年夏 · 集创赛 SoC 赛道 · 队长 · 省级二等奖","Summer 2026 · China College IC Innovation Competition · SoC team lead · Provincial second prize"],
+    abstract: ["CPU117 是我带队设计的 RISC-V 处理器，支持 RV32I 指令子集。参赛版采用六级流水线，通过动态分支预测选择下一条指令的地址。我参与了 RTL 设计、综合和布局布线。赛后，我把取指拆成请求和返回两级，并把访存结果直接送到分支比较器，让依赖加载结果的分支提前一拍完成判断。七级版在 RTL、综合后和布线后仿真中均通过 23 组测试，RTL 仿真共核对了 5,057 次指令提交。","I led the design of CPU117, a RISC-V processor that implements a subset of RV32I. Our six-stage competition design used dynamic branch prediction to select the next fetch address. I worked on RTL, synthesis and physical design. After the competition, I split fetch into request and response stages and forwarded load results directly to the branch comparator. A dependent branch could then resolve one cycle earlier. The seven-stage core passed all 23 tests in RTL, post-synthesis and post-route simulations. We checked 5,057 instruction commits at RTL."],
     description: ["我带队设计了支持动态分支预测的六级 RISC-V 处理器，参与 RTL 设计、综合和布局布线。","I led the design of a six-stage RISC-V processor with dynamic branch prediction and worked on RTL, synthesis, and place and route."],
     result: ["赛后将取指拆为请求和返回两级。七级版本在 RTL、综合后和布线后仿真中均通过 23 组测试。","I then split instruction fetch into request and response stages. The seven-stage design passed all 23 tests in RTL, post-synthesis and post-route simulations."],
     proof: ["验证记录","Test results","/blob/main/seven/README.md#各阶段结果"],
@@ -56,6 +58,7 @@ const projectCatalog = [
     ],
     selected: true,
     meta: ["2026 年秋 · 全球校园人工智能算法精英大赛 · AI + 医学 · 优胜奖","Fall 2026 · Global Campus AI Algorithm Competition · AI in Medicine · Merit award"],
+    abstract: ["在皮肤镜图像分类中，多个模型联合推理会增加计算开销。为把多个模型学到的特征迁移到一个小模型中，我负责设计轻量学生网络，和学长一起复现了 OrthKD 双教师蒸馏方法。团队用单个卷积网络参赛。赛后，我用三个教师网络分别计算输入图像和六张参照图的相似度，训练学生网络拟合平均值和组间差异。三教师原型用 12 张图像验证了训练、导出和独立推理流程。推理时只需运行约 420 万参数的 MobileNetV3-Large。","To classify dermoscopic images with a single compact model, I designed the student network and worked with a senior student to reproduce OrthKD with two teachers. Our competition entry used one convolutional network. After the contest, I built a prototype in which three teachers compare each image with six reference images. The student learns their mean similarity scores and the differences between teacher groups. I tested training, export and standalone inference on 12 images. Only the 4.2-million-parameter MobileNetV3-Large student runs at inference."],
     description: ["我负责轻量学生网络设计，和学长复现了 OrthKD 双教师蒸馏方法。参赛版本采用单个卷积网络。","I designed the student network and reproduced OrthKD with a senior student. Our competition entry used a single convolutional network."],
     result: ["赛后实现的三教师蒸馏原型在推理时只运行约 420 万参数的 MobileNetV3-Large。","After the contest, I tested training and export for a three-teacher prototype. Only the 4.2-million-parameter MobileNetV3-Large student runs at inference."],
     proof: ["分组蒸馏实验","Distillation experiments","/blob/main/docs/grouped.md"],
@@ -73,12 +76,12 @@ const projectCatalog = [
       ["Design error","The mean relative L1 error was 53.843% across the 10 development targets. None met the 10% threshold.","设计误差","10 个开发目标的平均相对 L1 误差为 53.843%，达到 10% 误差阈值的目标为 0 个。"]
     ],
     meta: ["2026 年 12 月至今 · 进行中","Since December 2026 · In progress"],
+    abstract: ["超表面逆设计的目标是根据入射波长和 49 个衍射级次的目标透射功率，反推单元的 64 × 64 二值图案和高度。我将已有图案按几何形状聚成 64 类，以各类的代表结构为起点，用条件扩散模型经两步去噪生成 64 个候选。正向网络从中选出 13 个，再用严格耦合波分析（RCWA）仿真。在 10 个开发目标上，筛选均保留了全部 64 个候选中误差最低的结构。平均相对 L1 误差为 53.84%，10 个目标均未达到 10% 的误差要求。","Given a wavelength and a target power distribution across 49 diffraction orders, the task is to find a 64 × 64 binary pattern and height that reproduce it. I clustered layouts by geometry and used two steps of conditional diffusion to generate one candidate from each of 64 anchors. A forward model shortlisted 13 for rigorous coupled-wave analysis (RCWA). When checked against simulations of all 64 candidates, the shortlist retained the best design for each of 10 development targets. Mean relative L1 error remained 53.84%, and no design met the 10% threshold."],
     description: ["给定波长和 49 个衍射级次的目标透射功率，我用条件扩散模型生成 64 × 64 二值图案和单元高度。正向网络从 64 个候选中选出 13 个，再用严格耦合波分析（RCWA）逐一仿真。","Given a wavelength and target power in 49 diffraction orders, my diffusion model generates a 64 × 64 binary pattern and a unit-cell height. A forward model selects 13 of 64 candidates for RCWA simulation."],
     selected: true,
     report: "/blob/main/docs/architecture.md",
     proof: ["评估结果","Evaluation","/blob/main/docs/evaluation.md"],
-    movie: ["800 nm 分光仿真","800 nm diffraction simulation"],
-    chapters: [[0,"目标光斑","Target"],[33.5,"生成与筛选","Generation"],[46,"周期单元","Unit cell"],[53,"模拟光路","Optical path"],[68,"结果对照","Comparison"]]
+    movie: ["800 nm 分光仿真","800 nm diffraction simulation"]
   },
   {
     slug: "pet",
@@ -93,6 +96,7 @@ const projectCatalog = [
       ["MomoTalk","Proactive notifications and chat · Qwen / Codex","桃信","主动消息与连续对话 · 千问 / Codex"]
     ],
     meta: ["个人项目 · Windows","Personal project · Windows"],
+    abstract: ["我在开源项目 BApet 的基础上开发了 Windows 桌宠和配套的直播工作台。敲键盘或移动鼠标时，程序先确定角色手腕的目标位置，再根据上臂和前臂的长度，用双骨骼逆向运动学算出手肘位置，让整条手臂随输入动作自然弯曲。工作台还可以用摄像头捕捉的 478 个面部关键点驱动角色表情，向 OBS 输出透明画面。双击桌宠即可打开桃信，千问和 Codex 各自保留对话记录和草稿。","I extended the open-source BApet project with a Windows desktop companion and a streaming workspace. Keyboard and mouse input set a target position for each wrist. A two-bone inverse kinematics solver uses the lengths of the upper arm and forearm to position the elbow as the hand moves to a key or the mouse. The workspace also maps 478 facial landmarks from a webcam to the character’s expressions and outputs a transparent feed to OBS. Double-clicking the companion opens MomoTalk, which keeps separate conversations and drafts for Qwen and Codex."],
     description: ["我用 Python 和 ModernGL 开发了一个 3D 桌宠，让角色的手部动作跟随键盘和鼠标输入。","I built a 3D desktop companion with Python and ModernGL. The character’s hands follow keyboard and mouse input."]
   },
   {
@@ -109,6 +113,7 @@ const projectCatalog = [
       ["Localization","Worst-case distance, 21.52 m to 17.12 m","定位结果","算例 C 最远距离由 21.52 米降至 17.12 米"]
     ],
     meta: ["2026 年 9 月 · 全国大学生数学建模竞赛 · B 题 · 省级二等奖","September 2026 · China Undergraduate Mathematical Contest in Modeling · Problem B · Provincial second prize"],
+    abstract: ["四足机器人需要先找到无线电干扰源，再靠近到 20 米以内用光学传感器确认位置。针对全向信号，我们在半径 1,800 米的圆形区域内布设七个测站，覆盖整个搜索区。考虑到测向误差为 ±1°，我们取多次测向扇区的交集，用最小覆盖圆的圆心作为探测点。在算例 C 中，前三次观测得到的候选区域是一个三角形。与停在最长边中点相比，采用圆心后，探测点到最远顶点的距离从 21.52 米降至 17.12 米，三个顶点都进入了探测范围。","A quadruped robot measures radio bearings with an uncertainty of ±1° and must approach within 20 m for optical detection. For an omnidirectional source, we arranged seven stations to cover a circular search area with a radius of 1,800 m. We represented each bearing as a sector and intersected the sectors to bound the possible source locations. To minimize the farthest distance the sensor must cover, we placed the robot at the center of the smallest circle enclosing this region. With the first three observations in case C, this reduced the distance to the farthest vertex from 21.52 m at the midpoint of the longest side to 17.12 m, bringing the entire region within range."],
     description: ["我们为四足机器人规划测向位置和搜索路径。在测向误差为 ±1° 的条件下，用多次测量的交集缩小干扰源的搜索范围。","We planned where a quadruped robot should take bearings and how it should search for a radio source. Intersecting bearing regions narrowed the search area under ±1° of angular uncertainty."]
   }
 ];

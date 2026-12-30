@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-en="MetaGen B2 · Optical Metasurface Inverse Design · Haoxuan Zeng">MetaGen B2 · 光学超表面逆设计 · 曾浩轩</title>
-<meta name="description" content="Given a wavelength and target power in 49 diffraction orders, I use a conditional diffusion model to generate optical metasurface unit cells. Each candidate consists of a 64 × 64 binary pattern and a height.">
+<meta name="description" content="Given a wavelength and a target power distribution across 49 diffraction orders, the task is to find a 64 × 64 binary pattern and height that reproduce it. I clustered layouts by geometry and used two steps of conditional diffusion to generate one candidate from each of 64 anchors. A forward model shortlisted 13 for rigorous coupled-wave analysis (RCWA). When checked against simulations of all 64 candidates, the shortlist retained the best design for each of 10 development targets. Mean relative L1 error remained 53.84%, and no design met the 10% threshold.">
 <link rel="canonical" href="https://zhx-997.github.io/research/metasurface/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/journey/profile.css?v=figures4">
-<link rel="stylesheet" href="/journey/article.css?v=figures4">
-<script src="/journey/article.js?v=figures4"></script>
+<link rel="stylesheet" href="/journey/article.css?v=motion5">
+<script src="/journey/motion.js?v=motion5" defer></script>
+<script src="/journey/article.js?v=motion5"></script>
 </head>
 <body class="paper">
 <header class="mast">
@@ -20,11 +21,11 @@
   <article>
     <h1><span data-lang="en" lang="en">MetaGen B2 · Optical Metasurface Inverse Design</span><span data-lang="zh" lang="zh">MetaGen B2 · 光学超表面逆设计</span></h1>
     <p class="credit"><span data-lang="en" lang="en">Since December 2026 · In progress</span><span data-lang="zh" lang="zh">2026 年 12 月至今 · 进行中</span></p>
-    <p class="lead"><span data-lang="en" lang="en">Given a wavelength and target power in 49 diffraction orders, I use a conditional diffusion model to generate optical metasurface unit cells. Each candidate consists of a 64 × 64 binary pattern and a height.</span><span data-lang="zh" lang="zh">给定波长和 49 个衍射级次的目标透射功率，我用条件扩散模型生成超表面的单元结构。每个候选方案由一张 64 × 64 的二值图案和一个高度值组成。</span></p>
+    <p class="lead"><span data-lang="en" lang="en">Given a wavelength and a target power distribution across 49 diffraction orders, the task is to find a 64 × 64 binary pattern and height that reproduce it. I clustered layouts by geometry and used two steps of conditional diffusion to generate one candidate from each of 64 anchors. A forward model shortlisted 13 for rigorous coupled-wave analysis (RCWA). When checked against simulations of all 64 candidates, the shortlist retained the best design for each of 10 development targets. Mean relative L1 error remained 53.84%, and no design met the 10% threshold.</span><span data-lang="zh" lang="zh">超表面逆设计的目标是根据入射波长和 49 个衍射级次的目标透射功率，反推单元的 64 × 64 二值图案和高度。我将已有图案按几何形状聚成 64 类，以各类的代表结构为起点，用条件扩散模型经两步去噪生成 64 个候选。正向网络从中选出 13 个，再用严格耦合波分析（RCWA）仿真。在 10 个开发目标上，筛选均保留了全部 64 个候选中误差最低的结构。平均相对 L1 误差为 53.84%，10 个目标均未达到 10% 的误差要求。</span></p>
     <div class="refs"><a href="https://github.com/zhx-997/metasurface-anchor-diffusion"><span data-lang="en" lang="en">Code</span><span data-lang="zh" lang="zh">源码</span></a>
       <a href="https://github.com/zhx-997/metasurface-anchor-diffusion/blob/main/docs/evaluation.md"><span data-lang="en" lang="en">Evaluation</span><span data-lang="zh" lang="zh">评估结果</span></a>
       <a href="https://github.com/zhx-997/metasurface-anchor-diffusion/blob/main/docs/architecture.md"><span data-lang="en" lang="en">Architecture</span><span data-lang="zh" lang="zh">架构</span></a>
-      <a href="#film"><span data-lang="en" lang="en">Watch demo</span><span data-lang="zh" lang="zh">观看演示</span></a></div>
+      <a href="#film"><span data-lang="en" lang="en">Animation</span><span data-lang="zh" lang="zh">演示动图</span></a></div>
     <section>
       <h2><span data-lang="en" lang="en">Diffraction at 800 nm</span><span data-lang="zh" lang="zh">800 nm 下的分光结果</span></h2>
       <p><span data-lang="en" lang="en">A forward model selects 13 of 64 candidates for rigorous coupled-wave analysis (RCWA). The left panel shows the target and the middle panel shows the simulation for candidate 38. Larger dots indicate more power in that direction.</span><span data-lang="zh" lang="zh">正向网络从 64 个候选中选出 13 个，我再用严格耦合波分析（RCWA）逐一仿真。图中对比了目标光斑和第 38 号结构的仿真光斑。圆点越大，该方向分到的功率越多。</span></p>
@@ -33,23 +34,25 @@
         <figcaption><span data-lang="en" lang="en">The largest gap occurs in the boxed (2, −2) order. Its simulated power share was 1.04%, or 9.27 percentage points below the 10.31% target.</span><span data-lang="zh" lang="zh">方框标出了偏差最大的 (2, −2) 级。目标功率占比为 10.31%，仿真值为 1.04%，相差 9.27 个百分点。</span></figcaption>
       </figure>
     </section>
-    <figure id="film">
-      <video controls playsinline muted preload="none" width="1280" height="720" poster="/journey/demo/meta.jpg" src="/journey/demo/meta.mp4" aria-describedby="film-caption"></video>
-      <figcaption id="film-caption"><span data-lang="en" lang="en">Candidate selection and simulated optical path</span><span data-lang="zh" lang="zh">候选筛选与光路仿真</span></figcaption>
-      <div class="refs"><button type="button" data-time="0"><span data-lang="en" lang="en">Target</span><span data-lang="zh" lang="zh">目标光斑</span></button><button type="button" data-time="33.5"><span data-lang="en" lang="en">Generation</span><span data-lang="zh" lang="zh">生成与筛选</span></button><button type="button" data-time="46"><span data-lang="en" lang="en">Unit cell</span><span data-lang="zh" lang="zh">周期单元</span></button><button type="button" data-time="53"><span data-lang="en" lang="en">Optical path</span><span data-lang="zh" lang="zh">模拟光路</span></button><button type="button" data-time="68"><span data-lang="en" lang="en">Comparison</span><span data-lang="zh" lang="zh">结果对照</span></button></div>
+    <figure class="motion" id="film" data-loop="meta">
+      <button type="button" class="enlarge" aria-haspopup="dialog">
+        <img src="/figures/motion/meta-01.webp" loading="lazy" width="1120" height="630" alt="候选筛选与光路仿真" data-en="Candidate selection and simulated optical path">
+      </button>
+      <figcaption><span class="motion-label"><span data-lang="en" lang="en">Candidate selection and simulated optical path</span><span data-lang="zh" lang="zh">候选筛选与光路仿真</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
     </figure>
-    <details>
-      <summary><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></summary>
+    <section class="technical">
+      <h2><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></h2>
       <dl class="spec"><div><dt><span data-lang="en" lang="en">Task</span><span data-lang="zh" lang="zh">任务</span></dt><dd><span data-lang="en" lang="en">Optical diffraction · MetaGen B2</span><span data-lang="zh" lang="zh">光学衍射 · MetaGen B2</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Generation</span><span data-lang="zh" lang="zh">生成过程</span></dt><dd><span data-lang="en" lang="en">64 geometric anchors · Two denoising steps</span><span data-lang="zh" lang="zh">64 个几何锚点 · 两步去噪</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Screening</span><span data-lang="zh" lang="zh">候选筛选</span></dt><dd><span data-lang="en" lang="en">On all 10 development targets, the shortlist retained the best of 64 candidates as ranked by RCWA.</span><span data-lang="zh" lang="zh">在 10 个开发目标上，筛选结果均保留了 64 个候选中 RCWA 误差最低的结构。</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Design error</span><span data-lang="zh" lang="zh">设计误差</span></dt><dd><span data-lang="en" lang="en">The mean relative L1 error was 53.843% across the 10 development targets. None met the 10% threshold.</span><span data-lang="zh" lang="zh">10 个开发目标的平均相对 L1 误差为 53.843%，达到 10% 误差阈值的目标为 0 个。</span></dd></div></dl>
-    </details>
+    </section>
   </article>
 </main>
 <dialog id="figure-view" aria-labelledby="figure-caption">
     <div class="modalTop">
       <button type="button" id="figure-scale" aria-pressed="false"><span data-lang="en" lang="en">Zoom in</span><span data-lang="zh" lang="zh">放大</span></button>
+      <button type="button" id="figure-motion" hidden></button>
       <button type="button" id="figure-close" autofocus><span data-lang="en" lang="en">Close</span><span data-lang="zh" lang="zh">关闭</span></button>
     </div>
     <div class="figure-scroll"><img alt=""></div>

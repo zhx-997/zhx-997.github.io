@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-en="Radio Interference Localization and Search Planning for a Quadruped Robot · Haoxuan Zeng">无线电干扰源的快速自动定位与清除 · 曾浩轩</title>
-<meta name="description" content="We planned where a quadruped robot should take bearings and how it should search for a radio source. Intersecting bearing regions narrowed the search area under ±1° of angular uncertainty.">
+<meta name="description" content="A quadruped robot measures radio bearings with an uncertainty of ±1° and must approach within 20 m for optical detection. For an omnidirectional source, we arranged seven stations to cover a circular search area with a radius of 1,800 m. We represented each bearing as a sector and intersected the sectors to bound the possible source locations. To minimize the farthest distance the sensor must cover, we placed the robot at the center of the smallest circle enclosing this region. With the first three observations in case C, this reduced the distance to the farthest vertex from 21.52 m at the midpoint of the longest side to 17.12 m, bringing the entire region within range.">
 <link rel="canonical" href="https://zhx-997.github.io/research/modeling/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/journey/profile.css?v=figures4">
-<link rel="stylesheet" href="/journey/article.css?v=figures4">
-<script src="/journey/article.js?v=figures4"></script>
+<link rel="stylesheet" href="/journey/article.css?v=motion5">
+<script src="/journey/article.js?v=motion5"></script>
 </head>
 <body class="paper">
 <header class="mast">
@@ -20,30 +20,40 @@
   <article>
     <h1><span data-lang="en" lang="en">Radio Interference Localization and Search Planning for a Quadruped Robot</span><span data-lang="zh" lang="zh">无线电干扰源的快速自动定位与清除</span></h1>
     <p class="credit"><span data-lang="en" lang="en">September 2026 · China Undergraduate Mathematical Contest in Modeling · Problem B · Provincial second prize</span><span data-lang="zh" lang="zh">2026 年 9 月 · 全国大学生数学建模竞赛 · B 题 · 省级二等奖</span></p>
-    <p class="lead"><span data-lang="en" lang="en">We planned where a quadruped robot should take bearings and how it should search for a radio source. Intersecting bearing regions narrowed the search area under ±1° of angular uncertainty.</span><span data-lang="zh" lang="zh">我们为四足机器人规划测向位置和搜索路径。在测向误差为 ±1° 的条件下，用多次测量的交集缩小干扰源的搜索范围。</span></p>
+    <p class="lead"><span data-lang="en" lang="en">A quadruped robot measures radio bearings with an uncertainty of ±1° and must approach within 20 m for optical detection. For an omnidirectional source, we arranged seven stations to cover a circular search area with a radius of 1,800 m. We represented each bearing as a sector and intersected the sectors to bound the possible source locations. To minimize the farthest distance the sensor must cover, we placed the robot at the center of the smallest circle enclosing this region. With the first three observations in case C, this reduced the distance to the farthest vertex from 21.52 m at the midpoint of the longest side to 17.12 m, bringing the entire region within range.</span><span data-lang="zh" lang="zh">四足机器人需要先找到无线电干扰源，再靠近到 20 米以内用光学传感器确认位置。针对全向信号，我们在半径 1,800 米的圆形区域内布设七个测站，覆盖整个搜索区。考虑到测向误差为 ±1°，我们取多次测向扇区的交集，用最小覆盖圆的圆心作为探测点。在算例 C 中，前三次观测得到的候选区域是一个三角形。与停在最长边中点相比，采用圆心后，探测点到最远顶点的距离从 21.52 米降至 17.12 米，三个顶点都进入了探测范围。</span></p>
     <div class="refs"><a href="https://github.com/zhx-997/CUMCM-2026-B"><span data-lang="en" lang="en">Code</span><span data-lang="zh" lang="zh">源码</span></a>
       <a href="https://github.com/zhx-997/CUMCM-2026-B/blob/main/tex/report.tex"><span data-lang="en" lang="en">Documentation</span><span data-lang="zh" lang="zh">技术文档</span></a>
       <a href="https://zhx-997.github.io/CUMCM-2026-B/"><span data-lang="en" lang="en">Interactive demo</span><span data-lang="zh" lang="zh">交互演示</span></a></div>
     <section>
       <h2><span data-lang="en" lang="en">Choosing where to search</span><span data-lang="zh" lang="zh">测向后的搜索位置</span></h2>
-      <p><span data-lang="en" lang="en">In case C, three bearing constraints enclose a triangle. A robot at the midpoint of its longest side misses one vertex with its 20 m detection radius. Moving to the center of the smallest enclosing circle puts all three vertices within reach.</span><span data-lang="zh" lang="zh">在算例 C 中，三条测向边界围成了一个三角形。机器人停在最长边中点时，最远的顶点超出了 20 米探测范围。移到最小覆盖圆圆心后，三个顶点都进入了探测范围。</span></p>
+      <p><span data-lang="en" lang="en">For a given observation point, the farthest point in the feasible polygon must be one of its vertices. We can therefore minimize the detection range needed by finding the smallest circle that contains all vertices. The figure compares two choices for case C.</span><span data-lang="zh" lang="zh">对任何给定的探测点，候选区域内距离它最远的位置一定出现在多边形顶点上。于是，选择探测点的问题可以转化为寻找一个半径最小、能盖住所有顶点的圆。下图对照了算例 C 的两种选择。</span></p>
       <figure class="evidence">
         <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/geometry.svg" alt="最长边中点与最小覆盖圆圆心的定位误差比较" data-en="Longest-side midpoint and smallest enclosing circle" data-english="/figures/geometry-en.svg"></button>
         <figcaption><span data-lang="en" lang="en">The distance to the farthest vertex drops from 21.52 m to 17.12 m.</span><span data-lang="zh" lang="zh">最远顶点与机器人的距离从 21.52 米降到 17.12 米。</span></figcaption>
       </figure>
     </section>
-    <details>
-      <summary><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></summary>
+    <section>
+      <h2><span data-lang="en" lang="en">Seven-station coverage</span><span data-lang="zh" lang="zh">全向干扰源的七站巡测</span></h2>
+      <figure class="motion">
+      <button type="button" class="enlarge" aria-haspopup="dialog">
+        <img src="/figures/coverage-motion.svg" data-english="/figures/coverage-motion-en.svg" loading="lazy" width="1120" height="548" alt="机器人从圆心出发，依次经过外围六个测站。浅蓝色表示已覆盖区域，重叠部分只计一次。" data-en="The robot starts at the center and visits six stations around it. The shaded area shows cumulative coverage, counting overlaps only once.">
+      </button>
+      <figcaption><span class="motion-label"><span data-lang="en" lang="en">The robot starts at the center and visits six stations around it. The shaded area shows cumulative coverage, counting overlaps only once.</span><span data-lang="zh" lang="zh">机器人从圆心出发，依次经过外围六个测站。浅蓝色表示已覆盖区域，重叠部分只计一次。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
+    </figure>
+    </section>
+    <section class="technical">
+      <h2><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></h2>
       <dl class="spec"><div><dt><span data-lang="en" lang="en">Contest</span><span data-lang="zh" lang="zh">赛题</span></dt><dd><span data-lang="en" lang="en">CUMCM 2026 · Problem B</span><span data-lang="zh" lang="zh">2026 年全国大学生数学建模竞赛 B 题</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Bearing uncertainty</span><span data-lang="zh" lang="zh">测向误差</span></dt><dd><span data-lang="en" lang="en">±1°</span><span data-lang="zh" lang="zh">±1°</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Omnidirectional search</span><span data-lang="zh" lang="zh">全向源搜索</span></dt><dd><span data-lang="en" lang="en">7 stations · 968.902 m covering radius</span><span data-lang="zh" lang="zh">七站布局 · 覆盖半径 968.902 米</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Localization</span><span data-lang="zh" lang="zh">定位结果</span></dt><dd><span data-lang="en" lang="en">Worst-case distance, 21.52 m to 17.12 m</span><span data-lang="zh" lang="zh">算例 C 最远距离由 21.52 米降至 17.12 米</span></dd></div></dl>
-    </details>
+    </section>
   </article>
 </main>
 <dialog id="figure-view" aria-labelledby="figure-caption">
     <div class="modalTop">
       <button type="button" id="figure-scale" aria-pressed="false"><span data-lang="en" lang="en">Zoom in</span><span data-lang="zh" lang="zh">放大</span></button>
+      <button type="button" id="figure-motion" hidden></button>
       <button type="button" id="figure-close" autofocus><span data-lang="en" lang="en">Close</span><span data-lang="zh" lang="zh">关闭</span></button>
     </div>
     <div class="figure-scroll"><img alt=""></div>

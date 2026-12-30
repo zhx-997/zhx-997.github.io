@@ -111,7 +111,7 @@ function preview(slug) {
       <figcaption>${text(en,zh)}</figcaption>
     </figure>`;
 }
-function record({slug,id,repo,demo,title,meta,description,result,proof,movie}) {
+function record({slug,id,repo,demo,title,meta,abstract,proof,movie}) {
   const name = text(title[1],title[0]);
   const heading = `<a href="/research/${slug}/">${name}</a>`;
   const alias = slug === id ? '' : `<span id="${id}" class="alias"></span>`;
@@ -121,7 +121,7 @@ function record({slug,id,repo,demo,title,meta,description,result,proof,movie}) {
     return `<a data-lang="${lang}" lang="${lang}" href="${url.href}">${label}${icon('external')}</a>`;
   }).join('') : '';
   const recordLink = proof ? `<a href="${repo+proof[2]}">${text(proof[1],proof[0])}${icon('external')}</a>` : '';
-  const movieLink = movie ? ['en','zh'].map(lang=>`<a data-lang="${lang}" lang="${lang}" href="/?lang=${lang}&demo=${id}#${id}">${lang==='zh'?'观看动画':'View animation'}${icon('external')}</a>`).join('') : '';
+  const movieLink = movie ? ['en','zh'].map(lang=>`<a data-lang="${lang}" lang="${lang}" href="/research/${slug}/?lang=${lang}#film">${lang==='zh'?'观看动画':'View animation'}${icon('external')}</a>`).join('') : '';
   const links = repo
     ? `<a href="/research/${slug}/">${text('Project page','项目简介')}</a><a href="${repo}">GitHub${icon('external')}</a>${recordLink}${demoLink}${movieLink}`
     : movieLink;
@@ -130,8 +130,7 @@ function record({slug,id,repo,demo,title,meta,description,result,proof,movie}) {
   <div class="note">
     <h3>${heading}</h3>
     <div class="role">${text(meta[1],meta[0])}</div>
-    <p>${text(description[1],description[0])}</p>
-    ${result?`<p>${text(result[1],result[0])}</p>`:''}
+    <p>${text(abstract[1],abstract[0])}</p>
     <div class="project-links">${links}</div>${preview(slug)}
   </div>
 </article>`;

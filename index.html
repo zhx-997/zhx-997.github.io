@@ -10,13 +10,17 @@
 <link rel="canonical" href="https://zhx-997.github.io/">
 <meta property="og:title" content="Haoxuan Zeng · 曾浩轩">
 <meta property="og:image" content="https://zhx-997.github.io/haoxuan-zeng.webp">
-<link rel="stylesheet" href="journey/profile.css?v=stack1">
-<link rel="stylesheet" href="/journey/stack.css?v=stack1">
-<script src="/journey/stack.js?v=stack1" defer></script>
+<link rel="stylesheet" href="journey/profile.css?v=dive4">
+<link rel="stylesheet" href="/journey/intro.css?v=dive4">
+<script src="/journey/forge.js" defer></script>
+<script src="/journey/die-geometry.js?v=dive4" defer></script>
+<script src="/journey/die-light.js?v=dive4" defer></script>
+<script src="/journey/dive.js?v=dive4" defer></script>
 </head>
 <body id="top">
 <a href="#main" class="sr" data-en="Skip to content">跳至正文</a>
 <header><div class="wrap mast">
+  <a class="wordmark" href="#top">Haoxuan Zeng<span data-en="Microelectronics · Tongji University">微电子 · 同济大学</span></a>
   <nav id="nav" aria-label="栏目 / Sections">
     <a href="#projects" data-en="Projects">项目</a>
     <a href="#experience" data-en="Experience">科研经历</a>
@@ -40,29 +44,51 @@
         <li data-en="AI accelerators">AI 加速器</li>
       </ul>
       <div class="refs intro-links">
-        <a href="https://github.com/zhx-997">GitHub</a>
+        <a href="#silicon" class="dive-link" data-en="Explore CPU117 ↓">CPU117 版图 ↓</a>
+        <a href="https://github.com/zhx-997">GitHub ↗</a>
         <button type="button" id="print-cv" data-en="Print CV">打印简历</button>
       </div>
       <div class="print-contact"><a href="https://zhx-997.github.io/">zhx-997.github.io</a>　·　<a href="https://github.com/zhx-997">github.com/zhx-997</a></div>
     </div>
   </div>
-  <section class="plate" aria-labelledby="cpu-title">
-    <div class="chip-copy">
-      <h2 id="cpu-title">CPU117</h2>
-      <p data-en="I led the design of this six-stage RISC-V processor. After the competition, I split instruction fetch into request and response stages to create the seven-stage version shown here.">这是我在集创赛中带队设计的 RISC-V 处理器。赛后，我把取指拆成请求和返回两级，将流水线从六级扩展到七级。</p>
-      <div class="refs">
-        <a id="intro-cpu" href="/research/riscv/?lang=zh" data-en="Project details">项目介绍</a>
-        <button type="button" data-watch="cpu" aria-haspopup="dialog"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5 13 8l-9 5.5Z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg><span data-en="Watch an instruction">指令执行演示</span></button>
+</section>
+<section class="dive" id="silicon" aria-label="CPU117 · 版图 / Layout">
+  <div class="stage">
+    <div class="field">
+      <img class="die-still" alt="" width="960" height="540" src="/figures/cpu117/view0.webp">
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <a class="skip" href="#projects" data-en="Skip to projects ↓">跳至项目 ↓</a>
+    <div class="annotation">
+      <div class="legend">
+        <h2>CPU117</h2>
+        <p data-en="I led the design of this RISC-V processor. This is the layout of the seven-stage version.">这是我带队设计的 RISC-V 处理器 CPU117。图中是赛后重构的七级版版图。</p>
       </div>
+      <div class="legend" hidden>
+        <h2 data-en="Standard cells">标准单元</h2>
+        <p data-en="Synthesis maps the RTL to logic gates and flip-flops. Each row holds a set of these cells.">综合工具把 RTL 映射成逻辑门和触发器，布局工具再把这些单元排成一行行。</p>
+      </div>
+      <div class="legend" hidden>
+        <h2 data-en="Five metal layers">五层金属互连</h2>
+        <p data-en="Vias connect the routing on M1 through M5. Vertical spacing is exaggerated to show the connections.">从 M5 往下看，层与层之间的金属柱是过孔。为看清连接关系，图中放大了层间距。</p>
+      </div>
+      <div class="legend" hidden>
+        <h2 data-en="One inverter">一个反相器</h2>
+        <p data-en="Under the wires, a PMOS and an NMOS share an input. Together they invert the logic level.">布线下方是一个反相器。PMOS 和 NMOS 共用一个输入端，输出与输入电平相反。</p>
+      </div>
+      <div class="legend" hidden>
+        <h2 data-en="A 150 nm gate">150 nm 的栅长</h2>
+        <p data-en="The highlighted strip is the NMOS gate. Its voltage controls conduction between source and drain.">亮起的细条是 NMOS 的栅极。栅极电压控制源极和漏极之间的导通状态。</p>
+      </div>
+      <a id="intro-cpu" href="/research/riscv/?lang=zh" data-en="CPU117 design and verification ↗">设计与验证 ↗</a>
     </div>
-    <div class="chip-drawing">
-      <button type="button" id="view-placement" aria-haspopup="dialog">
-        <span class="die"><img src="figures/cpu-print.svg" width="500" height="500" alt=""></span>
-        <span id="placement-note" data-en="Cell placement">七级版单元布局</span>
-      </button>
-      <cpu-stack><img class="backup" src="/figures/cpu117-wiring.svg" alt="CPU117 · M1–M5 · 50 × 50 µm" width="1240" height="1040"></cpu-stack>
+    <div class="ruler" hidden><span></span><i></i></div>
+    <div class="scrub">
+      <span class="drag-label" data-en="Scroll or drag">滚动或拖动</span>
+      <input type="range" min="0" max="1700" step="1" value="0" aria-label="CPU117 · 版图层次 / Layout depth">
+      <span class="end-label" data-en="Gate">栅极</span>
     </div>
-  </section>
+  </div>
 </section>
 <section class="chapter" id="projects"><div class="wrap">
   <div class="heading"><h2 data-en="Selected Projects">代表项目</h2>
@@ -103,7 +129,6 @@
 </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Haoxuan Zeng</span><a href="https://github.com/zhx-997">GitHub</a><a href="https://zhx-997.github.io/likes/">Likes</a><a href="#top" data-en="Back to top">回到顶部</a></div></footer>
-<dialog id="viewer" aria-labelledby="modalTitle"><div class="modalTop"><span id="modalTitle"></span><button id="close" data-en="Close">关闭</button></div><div id="modalBody"></div></dialog>
-<script src="journey/projects.js?v=stack1"></script>
-<script src="journey/content.js?v=stack1"></script>
+<script src="journey/projects.js?v=dive4"></script>
+<script src="journey/content.js?v=dive4"></script>
 </body></html>

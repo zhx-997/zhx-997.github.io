@@ -5,23 +5,7 @@ let en=location.hash==='#en'||(query.get('lang')||stored||'zh')==='en';
 const tr=(a,b)=>en?b:a, pair=a=>a[en?1:0];
 const byId=Object.fromEntries(projectCatalog.map(p=>[p.id,p]));
 
-function modal(title,html){
- $('#modalBody video')?.pause();
- 
- $('#modalTitle').textContent=title;$('#modalBody').innerHTML=html;if(!$('#viewer').open)$('#viewer').showModal();$('#viewer').scrollTop=0;syncPreviews();
-}
-$('#viewer').addEventListener('click',e=>{if(e.target.closest('#close,a')||e.target===$('#viewer'))$('#viewer').close()});
-$('#viewer').addEventListener('close',()=>{$('#modalBody').replaceChildren();syncPreviews()});
 const href=(link,text)=>'<a href="'+link+'">'+text+'</a>';
-const button=(attr,id,text)=>'<button type="button" data-'+attr+'="'+id+'">'+text+'</button>';
-function watch(id){
- const p=byId[id];
- if(!p?.movie)return;
- const cuts=(p.chapters||[]).map(([at,cn,eng])=>button('seek',at,tr(cn,eng))).join('');
- modal(pair(p.title),'<video playsinline controls muted preload="metadata" poster="journey/demo/'+id+'.jpg" src="journey/demo/'+id+'.mp4"></video>'+
-  (cuts?'<div class="refs">'+cuts+'</div>':''));
- $('#modalBody video').play().catch(()=>{})
-}
 const projectLink=p=>'/research/'+p.slug+'/?lang='+tr('zh','en');
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 const allowMotion=()=>{
@@ -43,7 +27,7 @@ function syncPreviews(){
  toggle.hidden=!observer;
  toggle.textContent=motion?tr('暂停动图','Pause previews'):tr('播放动图','Play previews');
  for(const img of $$('.showcase img.animation')){
-  const playing=run&&inView.has(img.parentElement);
+  const playing=run&&(!observer||inView.has(img.parentElement));
   if(!img.complete||!img.naturalWidth)continue;
   const still=img.nextElementSibling;
   if(!playing&&still.hidden){
@@ -52,11 +36,7 @@ function syncPreviews(){
   }
   img.hidden=!playing;still.hidden=playing;
  }
- for(const v of $$('#work video')){
-  if(!run||!inView.has(v)){v.pause();continue}
-  if(!v.hasAttribute('src'))v.src=v.dataset.clip;
-  if(v.paused){v.muted=true;v.play().catch(()=>{})}
- }
+
 }
 function bindPreviews(){
  observer?.disconnect();inView.clear();
@@ -64,15 +44,12 @@ function bindPreviews(){
   observer?.observe(img.parentElement);
   img.onload=syncPreviews;
  }
- for(const v of $$('#work video')){
-  observer?.observe(v);
-  v.addEventListener('error',()=>{v.hidden=true;v.previousElementSibling.hidden=false},{once:true});
- }
+
  syncPreviews()
 }
 $('#motion').onclick=()=>{motion=!motion;try{sessionStorage.setItem('previewsPaused',motion?'no':'yes')}catch{}syncPreviews()};
 document.addEventListener('visibilitychange',syncPreviews);
-document.addEventListener('stackmode',syncPreviews);
+
 window.addEventListener('pageshow',syncPreviews);
 motionPreference.addEventListener?.('change',()=>{motion=allowMotion();syncPreviews()});
 function renderProject(p){
@@ -80,21 +57,16 @@ function renderProject(p){
  const [date,...more]=pair(meta).split(' · ');
  const url=projectLink(p);
  const links=[href(url,tr('项目简介','Project page'))];
- if(movie)links.push(button('watch',id,tr('完整演示','Full demo')));
+ if(movie)links.push(href(url+'#film',tr('演示动图','Animation')));
  if(demo)links.push(href(demo+'?lang='+tr('zh','en'),tr('演示','Demo')));
  links.push(href(repo,tr('源码','Code')));
  const head='<h3>'+href(url,pair(title))+'</h3>';
- const clip='journey/preview/'+id;
- // Exact animations from each project repository, served locally.
- const source={cpu:'cpu-system.gif',kwt:'kwt-array.gif',pet:'hands.webp',model:tr('coverage-motion.svg','coverage-motion-en.svg')}[id];
- const animation=source?'<img class="animation" loading="lazy" alt="" src="/figures/'+source+'"><canvas hidden aria-hidden="true"></canvas>':'';
- const icon='<a class="showcase" href="'+url+'" aria-label="'+pair(title)+tr(' · 项目简介',' · Project page')+'">'+
-  (animation||'<img hidden alt="" width="544" height="306" src="'+clip+'.jpg" loading="lazy">'+
-  '<video aria-hidden="true" width="544" height="306" muted loop playsinline preload="none" poster="'+clip+'.jpg" data-clip="'+clip+'.mp4"></video>')+'</a>';
- const emphasis={kwt:'48.19%',cpu:tr('23 组测试','23 tests'),distill:tr('420 万参数','4.2-million-parameter'),meta:'64 × 64'};
+ const source={cpu:'cpu-system.gif',kwt:'kwt-array.gif',pet:'hands.webp',model:tr('coverage-motion.svg','coverage-motion-en.svg'),distill:'motion/distill-thumb.webp',meta:'motion/meta-thumb.webp'}[id];
+ const icon='<a class="showcase" href="'+url+'" aria-label="'+pair(title)+tr(' · 项目简介',' · Project page')+'"><img class="animation" loading="lazy" alt="" src="/figures/'+source+'"><canvas hidden aria-hidden="true"></canvas></a>';
+ const emphasis={kwt:'48.19%',cpu:tr('23 组测试','23 tests'),distill:tr('420 万参数','4.2-million-parameter'),meta:'53.84%',model:tr('17.12 米','17.12 m'),pet:tr('478 个面部关键点','478 facial landmarks')};
  const summary=pair(description)+(result?tr('',' ')+pair(result):'');
- const text=summary.replace(emphasis[id],value=>'<strong>'+value+'</strong>');
- return '<article class="feature" id="'+id+'">'+icon+'<div class="project-copy"><div class="title-row">'+head+'<span class="project-date">'+date+'</span></div><div class="byline" data-date="'+date+'">'+more.map(s=>/优胜奖|二等奖|Merit award|second prize/.test(s)?'<strong class="prize">'+s+'</strong>':'<span>'+s+'</span>').join(' · ')+'</div><p>'+text+'</p><div class="refs">'+links.join('')+'</div></div></article>'
+ const text=pair(p.abstract).replace(emphasis[id],value=>'<strong>'+value+'</strong>');
+ return '<article class="feature" id="'+id+'">'+icon+'<div class="project-copy"><div class="title-row">'+head+'<span class="project-date">'+date+'</span></div><div class="byline" data-date="'+date+'">'+more.map(s=>/优胜奖|二等奖|Merit award|second prize/.test(s)?'<strong class="prize">'+s+'</strong>':'<span>'+s+'</span>').join(' · ')+'</div><p class="project-abstract">'+text+'</p><p class="for-print">'+summary+'</p><div class="refs">'+links.join('')+'</div></div></article>'
 }
 function fillPage(){
  document.documentElement.lang=en?'en':'zh-CN';
@@ -102,6 +74,7 @@ function fillPage(){
  $$('[data-en]').forEach(n=>{n.dataset.zh??=n.textContent;n.textContent=en?n.dataset.en:n.dataset.zh});
  $('#lang').textContent=tr('English','中文');$('#lang').lang=tr('en','zh-CN');$('#lang').setAttribute('aria-label',tr('Switch to English','切换至中文'));
  $('#intro-cpu').href=projectLink(byId.cpu);
+ document.dispatchEvent(new Event('dive-language'));
  $('#work').innerHTML=projectCatalog.filter(p=>p.selected).map(renderProject).join('');
  $('#more-work').innerHTML=projectCatalog.filter(p=>!p.selected).map(renderProject).join('');
  bindPreviews();
@@ -110,18 +83,9 @@ function fillPage(){
 }
 fillPage();
 $('#print-cv').onclick=()=>window.print();
-$('#view-placement').onclick=()=>{
- const note=tr('CPU117 七级版的标准单元布局。首页蓝框标出了反相器 _6091_ 周围的 50 × 50 µm 区域，旁边的分层图展示了这一带的金属布线。','Standard-cell placement of the seven-stage CPU117. The blue outline on the homepage marks the 50 × 50 µm region around inverter _6091_ shown in the wiring detail.');
- modal(tr('CPU117 · 标准单元布局','CPU117 · Standard-cell placement'),'<figure class="plate-zoom"><a href="figures/seven-placement.svg" target="_blank" rel="noopener"><img src="figures/seven-placement.svg" alt="CPU117 · SKY130 HD"></a><figcaption>'+note+'</figcaption></figure><div class="refs">'+
-  href(projectLink(byId.cpu),tr('项目介绍','Project'))+href(byId.cpu.repo+'/tree/main/seven',tr('七级版本源码','Seven-stage source'))+href('figures/seven-placement.svg',tr('查看矢量图','Open vector drawing'))+'</div>')
-};
-
-
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');if(!b)return;
  if(b.tagName==='A'&&b.getAttribute('href')?.startsWith('https://zhx-997.github.io/')){const link=new URL(b.href);link.searchParams.set('lang',en?'en':'zh');b.href=link.href}
- if(b.dataset.watch)watch(b.dataset.watch);
- if(b.dataset.seek!==undefined){const v=$('#modalBody video');v.currentTime=+b.dataset.seek;v.play().catch(()=>{})}
 });
 $('#lang').onclick=()=>{
  const at=$$('.feature,.chapter,.minor').filter(n=>n.getBoundingClientRect().top<98).pop();
@@ -142,5 +106,5 @@ function jump(){
 }
 addEventListener('hashchange',jump);
 if(location.hash)requestAnimationFrame(jump);
-if(query.has('demo'))watch(query.get('demo'));
+const demoProject=byId[query.get('demo')];if(demoProject?.movie)location.replace(projectLink(demoProject)+'#film');
 if(location.hash==='#pet'&&query.has('view'))location.replace(projectLink(byId.pet));

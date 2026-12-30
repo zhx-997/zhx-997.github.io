@@ -5,14 +5,10 @@ const notes = {
   kwt: {
     image: 'schedule.svg',
     alt: ['Stream72 两种装载策略的周期对照','Stream72 load and compute schedule under two loading policies'],
-    intro: [
-      '蜂鸟 E203 通过自定义指令启动加速器，计算 KWT-1 前馈网络的第一层。我参与设计乘加单元，用 Design Compiler 完成逻辑综合，并检查不同工艺角下的关键路径。',
-      'A custom instruction on the Hummingbird E203 starts the first linear layer of the KWT-1 feed-forward network. I worked on the multiply–accumulate unit, ran logic synthesis and analyzed timing across process corners.'
-    ],
     section:['分组预取','Overlapping data transfer and computation'],
     note:[
-      '赛后重构的 Stream72 可以在第一组数据到齐后开始计算，同时装载下一组。在相同的 4 × 16 阵列上，24 项任务的仿真吞吐量比全部装载后再计算提高了 48.19%。',
-      'In my post-contest redesign, Stream72 starts computing as soon as the first group of data is ready. It fetches the next group in parallel. On the same 4 × 16 array, simulated throughput across 24 tasks rose by 48.19% over loading all data up front.'
+      '原方案先把数据全部写入共享 SRAM，再启动乘加阵列。Stream72 按组记录哪些数据已经写完。只要当前计算所需的数据已经就绪，阵列就可以发起读取，其余数据继续写入。',
+      'The original schedule delayed the first read until the last input arrived in shared SRAM. Stream72 tracks readiness for each group. The array can read a complete group while the loader writes the remaining inputs.'
     ],
     caption:[
       '以 worst 测试集第 0 层为例，首次读取从第 30,392 拍提前到第 6,241 拍，整层节省了 21,455 个周期。',
@@ -28,10 +24,6 @@ const notes = {
   cpu: {
     image:'seven-load-branch.svg',
     alt:['七级流水线的加载与分支仿真波形','Load and branch waveform from the seven-stage pipeline'],
-    intro:[
-      '我带队完成了六级 RISC-V 处理器的设计，参与 RTL 编写、综合和布局布线。赛后，我把取指拆成请求和返回两级。七级版本在 RTL、综合后和布线后仿真中均通过了 23 组测试。',
-      'I led the six-stage RISC-V processor project and worked on RTL, synthesis and physical design. After the contest I split instruction fetch into request and response stages. The seven-stage processor passed the same 23 programs in RTL, post-synthesis and post-route simulations.'
-    ],
     section:['加载指令后的分支判断','A branch that depends on a load'],
     note:[
       '分支指令紧跟在加载指令后面，需要用到刚从内存读出的数。流水线停顿一拍，随后把访存结果直接送到分支比较器，提前一拍完成比较。',
@@ -51,10 +43,6 @@ const notes = {
   distill: {
     image:'distillation.svg',english:'distillation-en.svg',
     alt:['三个教师网络的训练分支和学生网络推理路径','Three teachers, their training branches and the student inference path'],
-    intro:[
-      '我负责皮肤镜图像分类的轻量学生网络，和学长一起复现了 OrthKD 双教师蒸馏方法。团队用单个卷积网络参赛。赛后，我用三个教师网络做了分组蒸馏实验。',
-      'I designed the student network for dermoscopic image classification and reproduced OrthKD with a senior student. Our competition entry used a single convolutional network. After the contest I tested a grouped distillation prototype with three teachers.'
-    ],
     section:['训练时的三个分支','Three branches during training'],
     note:[
       '对每张输入图像，三个教师网络分别计算它和六张参照图的相似度。学生网络用一个分支学习三个教师的平均结果，另外两个分支学习各组与平均结果的差异。',
@@ -69,10 +57,6 @@ const notes = {
   meta: {
     image:'b2-comparison.svg',english:'b2-comparison-en.svg',
     alt:['目标透射功率、38 号结构仿真功率和偏差最大的五个级次','Target and simulated power for candidate 38, with the five largest deviations'],
-    intro:[
-      '给定波长和 49 个衍射级次的目标透射功率，我用条件扩散模型生成超表面的单元结构。每个候选方案由一张 64 × 64 的二值图案和一个高度值组成。',
-      'Given a wavelength and target power in 49 diffraction orders, I use a conditional diffusion model to generate optical metasurface unit cells. Each candidate consists of a 64 × 64 binary pattern and a height.'
-    ],
     section:['800 nm 下的分光结果','Diffraction at 800 nm'],
     note:[
       '正向网络从 64 个候选中选出 13 个，我再用严格耦合波分析（RCWA）逐一仿真。图中对比了目标光斑和第 38 号结构的仿真光斑。圆点越大，该方向分到的功率越多。',
@@ -88,7 +72,7 @@ const notes = {
     image:'geometry.svg',english:'geometry-en.svg',
     alt:['最长边中点与最小覆盖圆圆心的定位误差比较','Longest-side midpoint and smallest enclosing circle'],
     section:['测向后的搜索位置','Choosing where to search'],
-    note:['在算例 C 中，三条测向边界围成了一个三角形。机器人停在最长边中点时，最远的顶点超出了 20 米探测范围。移到最小覆盖圆圆心后，三个顶点都进入了探测范围。','In case C, three bearing constraints enclose a triangle. A robot at the midpoint of its longest side misses one vertex with its 20 m detection radius. Moving to the center of the smallest enclosing circle puts all three vertices within reach.'],
+    note:['对任何给定的探测点，候选区域内距离它最远的位置一定出现在多边形顶点上。于是，选择探测点的问题可以转化为寻找一个半径最小、能盖住所有顶点的圆。下图对照了算例 C 的两种选择。','For a given observation point, the farthest point in the feasible polygon must be one of its vertices. We can therefore minimize the detection range needed by finding the smallest circle that contains all vertices. The figure compares two choices for case C.'],
     caption:['最远顶点与机器人的距离从 21.52 米降到 17.12 米。','The distance to the farthest vertex drops from 21.52 m to 17.12 m.']
   },
   pet:{
@@ -102,19 +86,19 @@ const notes = {
 
 // Render a linkable, bilingual page at each project's existing address.
 module.exports = function article(p, {domain, text, esc}) {
-  const {id,slug,title,meta,repo,report,proof,description,facts,movie,chapters}=p;
+  const {id,slug,title,meta,repo,report,proof,description,facts,movie}=p;
   const note=notes[id];
   const both=a=>text(a[1],a[0]);
   const fig='/figures/'+note.image;
   const alt=note.alt;
   const url=domain+'/research/'+slug+'/';
-  const intro=note.intro||description;
+  const intro=p.abstract||description;
   const link=(url,cn,en)=>'<a href="'+esc(url)+'">'+text(en,cn)+'</a>';
   const resources=[link(id==='cpu'?repo+'/tree/main/seven':repo,id==='cpu'?'七级版源码':'源码',id==='cpu'?'Seven-stage code':'Code')];
   if(proof)resources.push(link(repo+proof[2],proof[0],proof[1]));
   if(report&&report!==proof?.[2])resources.push(link(repo+report,id==='meta'?'架构':'技术文档',id==='meta'?'Architecture':'Documentation'));
   if(p.demo)resources.push(link(p.demo,'交互演示','Interactive demo'));
-  if(movie)resources.push(link('#film','观看演示','Watch demo'));
+  if(movie)resources.push(link('#film','演示动图','Animation'));
   if(id==='pet')resources.push(link(repo+'#桃信','桃信说明','MomoTalk'));
   function illustration(src,alt,caption,english,size=''){
     if(src==='/figures/cpu117-wiring.svg')return `<figure class="interactive-stack"><cpu-stack><img class="backup" src="/figures/cpu117-wiring.svg" alt="CPU117 · M1–M5 · 50 × 50 µm" width="1240" height="1040"></cpu-stack><figcaption>${both(caption)}</figcaption></figure>`;
@@ -130,6 +114,33 @@ module.exports = function article(p, {domain, text, esc}) {
       ${note.extras.map(([file,w,h,zh,en])=>illustration('/figures/'+file,[zh,en],[zh,en],null,` width="${w}" height="${h}" loading="lazy" decoding="async"`)).join('\n      ')}
       </div>
     </section>`:'';
+  function animation(file,caption,options={}){
+    const {loop=false,width=1120,height=630,english}=options;
+    const src='/figures/'+file;
+    return `<figure class="motion"${loop?' id="film" data-loop="'+id+'"':''}>
+      <button type="button" class="enlarge" aria-haspopup="dialog">
+        <img src="${src}"${english?' data-english="/figures/'+english+'"':''} loading="lazy" width="${width}" height="${height}" alt="${esc(caption[0])}" data-en="${esc(caption[1])}">
+      </button>
+      <figcaption><span class="motion-label">${both(caption)}</span><button type="button" class="toggle-motion" hidden></button></figcaption>
+    </figure>`;
+  }
+  const examples={
+    kwt:['乘加阵列','Multiply–accumulate array','kwt-array.gif',
+      '4 行输入与 16 列权重并行相乘。曲线显示第一个点积的累加过程，最终结果为 2,637,310。',
+      'Four inputs and sixteen weights produce 64 products in parallel. The curve traces the first dot product as it accumulates to 2,637,310.'],
+    cpu:['同一条加载指令的两条路径','A load through two pipelines','cpu-system.gif',
+      '从取指开始，对照同一条 LW 指令在六级和七级流水线中如何读取数据并写回寄存器。',
+      'Follow the same LW instruction through the six- and seven-stage pipelines, from fetch to register writeback.'],
+    model:['全向干扰源的七站巡测','Seven-station coverage','coverage-motion.svg',
+      '机器人从圆心出发，依次经过外围六个测站。浅蓝色表示已覆盖区域，重叠部分只计一次。',
+      'The robot starts at the center and visits six stations around it. The shaded area shows cumulative coverage, counting overlaps only once.']
+  };
+  const example=examples[id];
+  const walkthrough=example?`
+    <section>
+      <h2>${text(example[1],example[0])}</h2>
+      ${animation(example[2],example.slice(3),id==='model'?{height:548,english:'coverage-motion-en.svg'}:{})}
+    </section>`:'';
   const gestures=id==='pet'?`
     <section class="gestures">
       <h2>${text('Desktop interaction','桌面交互')}</h2>
@@ -137,24 +148,19 @@ module.exports = function article(p, {domain, text, esc}) {
         <figure><img loading="lazy" src="/figures/pet.webp" width="284" height="360" alt=""><figcaption>${text('Idle gestures','待机动作')}</figcaption></figure>
         <figure><img loading="lazy" src="/figures/hands.webp" width="360" height="360" alt=""><figcaption>${text('Keyboard and mouse input','键盘与鼠标联动')}</figcaption></figure>
       </div>
-      <button type="button" id="pause-gestures" hidden></button>
+      <button type="button" id="pause-gestures" class="toggle-motion" hidden></button>
     </section>`:'';
   const viewer=`<dialog id="figure-view" aria-labelledby="figure-caption">
     <div class="modalTop">
       <button type="button" id="figure-scale" aria-pressed="false">${text('Zoom in','放大')}</button>
+      <button type="button" id="figure-motion" hidden></button>
       <button type="button" id="figure-close" autofocus>${text('Close','关闭')}</button>
     </div>
     <div class="figure-scroll"><img alt=""></div>
     <p id="figure-caption"></p>
   </dialog>`;
   const rows=facts.map(([key,value,cn,detail])=>'<div><dt>'+text(key,cn)+'</dt><dd>'+text(value,detail)+'</dd></div>').join('\n');
-  const times=(chapters||[]).map(([t,zh,en])=>'<button type="button" data-time="'+t+'">'+text(en,zh)+'</button>').join('');
-  const demo=movie?`
-    <figure id="film">
-      <video controls playsinline muted preload="none" width="1280" height="720" poster="/journey/demo/${id}.jpg" src="/journey/demo/${id}.mp4" aria-describedby="film-caption"></video>
-      <figcaption id="film-caption">${both(note.demo)}</figcaption>
-      ${times?'<div class="refs">'+times+'</div>':''}
-    </figure>`:'';
+  const demo=movie?'\n    '+animation('motion/'+id+'-01.webp',note.demo,{loop:true}):'';
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -165,8 +171,8 @@ module.exports = function article(p, {domain, text, esc}) {
 <link rel="canonical" href="${url}">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/journey/profile.css?v=figures4">
-<link rel="stylesheet" href="/journey/article.css?v=figures4">
-<script src="/journey/article.js?v=figures4"></script>${id==='cpu'?'\n<link rel="stylesheet" href="/journey/stack.css?v=stack1">\n<script src="/journey/stack.js?v=stack1" defer></script>':''}
+<link rel="stylesheet" href="/journey/article.css?v=motion5">
+${movie?'<script src="/journey/motion.js?v=motion5" defer></script>\n':''}<script src="/journey/article.js?v=motion5"></script>${id==='cpu'?'\n<link rel="stylesheet" href="/journey/stack.css?v=stack1">\n<script src="/journey/stack.js?v=stack1" defer></script>':''}
 </head>
 <body class="paper">
 <header class="mast">
@@ -183,11 +189,11 @@ module.exports = function article(p, {domain, text, esc}) {
       <h2>${both(note.section)}</h2>
       <p>${both(note.note)}</p>
       ${illustration(fig,alt,note.caption,note.english)}
-    </section>${gallery}${gestures}${demo}
-    <details>
-      <summary>${text('Technical details','技术细节')}</summary>
+    </section>${walkthrough}${gallery}${gestures}${demo}
+    <section class="technical">
+      <h2>${text('Technical details','技术细节')}</h2>
       <dl class="spec">${rows}</dl>
-    </details>
+    </section>
   </article>
 </main>
 ${viewer}

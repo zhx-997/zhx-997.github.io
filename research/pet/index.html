@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-en="BA pet, a 3D Desktop Companion with MomoTalk · Haoxuan Zeng">BA pet · 3D 桌宠与桃信 · 曾浩轩</title>
-<meta name="description" content="I built a 3D desktop companion with Python and ModernGL. The character’s hands follow keyboard and mouse input.">
+<meta name="description" content="I extended the open-source BApet project with a Windows desktop companion and a streaming workspace. Keyboard and mouse input set a target position for each wrist. A two-bone inverse kinematics solver uses the lengths of the upper arm and forearm to position the elbow as the hand moves to a key or the mouse. The workspace also maps 478 facial landmarks from a webcam to the character’s expressions and outputs a transparent feed to OBS. Double-clicking the companion opens MomoTalk, which keeps separate conversations and drafts for Qwen and Codex.">
 <link rel="canonical" href="https://zhx-997.github.io/research/pet/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/journey/profile.css?v=figures4">
-<link rel="stylesheet" href="/journey/article.css?v=figures4">
-<script src="/journey/article.js?v=figures4"></script>
+<link rel="stylesheet" href="/journey/article.css?v=motion5">
+<script src="/journey/article.js?v=motion5"></script>
 </head>
 <body class="paper">
 <header class="mast">
@@ -20,7 +20,7 @@
   <article>
     <h1><span data-lang="en" lang="en">BA pet, a 3D Desktop Companion with MomoTalk</span><span data-lang="zh" lang="zh">BA pet · 3D 桌宠与桃信</span></h1>
     <p class="credit"><span data-lang="en" lang="en">Personal project · Windows</span><span data-lang="zh" lang="zh">个人项目 · Windows</span></p>
-    <p class="lead"><span data-lang="en" lang="en">I built a 3D desktop companion with Python and ModernGL. The character’s hands follow keyboard and mouse input.</span><span data-lang="zh" lang="zh">我用 Python 和 ModernGL 开发了一个 3D 桌宠，让角色的手部动作跟随键盘和鼠标输入。</span></p>
+    <p class="lead"><span data-lang="en" lang="en">I extended the open-source BApet project with a Windows desktop companion and a streaming workspace. Keyboard and mouse input set a target position for each wrist. A two-bone inverse kinematics solver uses the lengths of the upper arm and forearm to position the elbow as the hand moves to a key or the mouse. The workspace also maps 478 facial landmarks from a webcam to the character’s expressions and outputs a transparent feed to OBS. Double-clicking the companion opens MomoTalk, which keeps separate conversations and drafts for Qwen and Codex.</span><span data-lang="zh" lang="zh">我在开源项目 BApet 的基础上开发了 Windows 桌宠和配套的直播工作台。敲键盘或移动鼠标时，程序先确定角色手腕的目标位置，再根据上臂和前臂的长度，用双骨骼逆向运动学算出手肘位置，让整条手臂随输入动作自然弯曲。工作台还可以用摄像头捕捉的 478 个面部关键点驱动角色表情，向 OBS 输出透明画面。双击桌宠即可打开桃信，千问和 Codex 各自保留对话记录和草稿。</span></p>
     <div class="refs"><a href="https://github.com/zhx-997/dsh-himari-pet"><span data-lang="en" lang="en">Code</span><span data-lang="zh" lang="zh">源码</span></a>
       <a href="https://github.com/zhx-997/dsh-himari-pet/blob/main/HimariLive/assets/motion.js"><span data-lang="en" lang="en">Documentation</span><span data-lang="zh" lang="zh">技术文档</span></a>
       <a href="https://github.com/zhx-997/dsh-himari-pet#桃信"><span data-lang="en" lang="en">MomoTalk</span><span data-lang="zh" lang="zh">桃信说明</span></a></div>
@@ -38,20 +38,21 @@
         <figure><img loading="lazy" src="/figures/pet.webp" width="284" height="360" alt=""><figcaption><span data-lang="en" lang="en">Idle gestures</span><span data-lang="zh" lang="zh">待机动作</span></figcaption></figure>
         <figure><img loading="lazy" src="/figures/hands.webp" width="360" height="360" alt=""><figcaption><span data-lang="en" lang="en">Keyboard and mouse input</span><span data-lang="zh" lang="zh">键盘与鼠标联动</span></figcaption></figure>
       </div>
-      <button type="button" id="pause-gestures" hidden></button>
+      <button type="button" id="pause-gestures" class="toggle-motion" hidden></button>
     </section>
-    <details>
-      <summary><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></summary>
+    <section class="technical">
+      <h2><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></h2>
       <dl class="spec"><div><dt><span data-lang="en" lang="en">Desktop</span><span data-lang="zh" lang="zh">桌面端</span></dt><dd><span data-lang="en" lang="en">Windows · PySide6, ModernGL</span><span data-lang="zh" lang="zh">Windows · PySide6、ModernGL</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Animation</span><span data-lang="zh" lang="zh">角色动画</span></dt><dd><span data-lang="en" lang="en">Skeletal retargeting · Two-bone IK</span><span data-lang="zh" lang="zh">骨骼动作重定向 · 双骨骼逆向运动学</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Interaction</span><span data-lang="zh" lang="zh">交互</span></dt><dd><span data-lang="en" lang="en">12 idle gestures · Keyboard and mouse input</span><span data-lang="zh" lang="zh">12 个待机动作 · 键盘与鼠标联动</span></dd></div>
 <div><dt><span data-lang="en" lang="en">MomoTalk</span><span data-lang="zh" lang="zh">桃信</span></dt><dd><span data-lang="en" lang="en">Proactive notifications and chat · Qwen / Codex</span><span data-lang="zh" lang="zh">主动消息与连续对话 · 千问 / Codex</span></dd></div></dl>
-    </details>
+    </section>
   </article>
 </main>
 <dialog id="figure-view" aria-labelledby="figure-caption">
     <div class="modalTop">
       <button type="button" id="figure-scale" aria-pressed="false"><span data-lang="en" lang="en">Zoom in</span><span data-lang="zh" lang="zh">放大</span></button>
+      <button type="button" id="figure-motion" hidden></button>
       <button type="button" id="figure-close" autofocus><span data-lang="en" lang="en">Close</span><span data-lang="zh" lang="zh">关闭</span></button>
     </div>
     <div class="figure-scroll"><img alt=""></div>

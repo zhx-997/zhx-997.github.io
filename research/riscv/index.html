@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-en="CPU117 · Pipelined RISC-V Processor · Haoxuan Zeng">CPU117 · RISC-V 流水线处理器 · 曾浩轩</title>
-<meta name="description" content="I led the six-stage RISC-V processor project and worked on RTL, synthesis and physical design. After the contest I split instruction fetch into request and response stages. The seven-stage processor passed the same 23 programs in RTL, post-synthesis and post-route simulations.">
+<meta name="description" content="I led the design of CPU117, a RISC-V processor that implements a subset of RV32I. Our six-stage competition design used dynamic branch prediction to select the next fetch address. I worked on RTL, synthesis and physical design. After the competition, I split fetch into request and response stages and forwarded load results directly to the branch comparator. A dependent branch could then resolve one cycle earlier. The seven-stage core passed all 23 tests in RTL, post-synthesis and post-route simulations. We checked 5,057 instruction commits at RTL.">
 <link rel="canonical" href="https://zhx-997.github.io/research/riscv/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/journey/profile.css?v=figures4">
-<link rel="stylesheet" href="/journey/article.css?v=figures4">
-<script src="/journey/article.js?v=figures4"></script>
+<link rel="stylesheet" href="/journey/article.css?v=motion5">
+<script src="/journey/motion.js?v=motion5" defer></script>
+<script src="/journey/article.js?v=motion5"></script>
 <link rel="stylesheet" href="/journey/stack.css?v=stack1">
 <script src="/journey/stack.js?v=stack1" defer></script>
 </head>
@@ -22,11 +23,11 @@
   <article>
     <h1><span data-lang="en" lang="en">CPU117 · Pipelined RISC-V Processor</span><span data-lang="zh" lang="zh">CPU117 · RISC-V 流水线处理器</span></h1>
     <p class="credit"><span data-lang="en" lang="en">Summer 2026 · China College IC Innovation Competition · SoC team lead · Provincial second prize</span><span data-lang="zh" lang="zh">2026 年夏 · 集创赛 SoC 赛道 · 队长 · 省级二等奖</span></p>
-    <p class="lead"><span data-lang="en" lang="en">I led the six-stage RISC-V processor project and worked on RTL, synthesis and physical design. After the contest I split instruction fetch into request and response stages. The seven-stage processor passed the same 23 programs in RTL, post-synthesis and post-route simulations.</span><span data-lang="zh" lang="zh">我带队完成了六级 RISC-V 处理器的设计，参与 RTL 编写、综合和布局布线。赛后，我把取指拆成请求和返回两级。七级版本在 RTL、综合后和布线后仿真中均通过了 23 组测试。</span></p>
+    <p class="lead"><span data-lang="en" lang="en">I led the design of CPU117, a RISC-V processor that implements a subset of RV32I. Our six-stage competition design used dynamic branch prediction to select the next fetch address. I worked on RTL, synthesis and physical design. After the competition, I split fetch into request and response stages and forwarded load results directly to the branch comparator. A dependent branch could then resolve one cycle earlier. The seven-stage core passed all 23 tests in RTL, post-synthesis and post-route simulations. We checked 5,057 instruction commits at RTL.</span><span data-lang="zh" lang="zh">CPU117 是我带队设计的 RISC-V 处理器，支持 RV32I 指令子集。参赛版采用六级流水线，通过动态分支预测选择下一条指令的地址。我参与了 RTL 设计、综合和布局布线。赛后，我把取指拆成请求和返回两级，并把访存结果直接送到分支比较器，让依赖加载结果的分支提前一拍完成判断。七级版在 RTL、综合后和布线后仿真中均通过 23 组测试，RTL 仿真共核对了 5,057 次指令提交。</span></p>
     <div class="refs"><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/tree/main/seven"><span data-lang="en" lang="en">Seven-stage code</span><span data-lang="zh" lang="zh">七级版源码</span></a>
       <a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/blob/main/seven/README.md#各阶段结果"><span data-lang="en" lang="en">Test results</span><span data-lang="zh" lang="zh">验证记录</span></a>
       <a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/blob/main/docs/CPU117-seven-stage.tex"><span data-lang="en" lang="en">Documentation</span><span data-lang="zh" lang="zh">技术文档</span></a>
-      <a href="#film"><span data-lang="en" lang="en">Watch demo</span><span data-lang="zh" lang="zh">观看演示</span></a></div>
+      <a href="#film"><span data-lang="en" lang="en">Animation</span><span data-lang="zh" lang="zh">演示动图</span></a></div>
     <section>
       <h2><span data-lang="en" lang="en">A branch that depends on a load</span><span data-lang="zh" lang="zh">加载指令后的分支判断</span></h2>
       <p><span data-lang="en" lang="en">A branch immediately after a load needs the value being read from memory. The pipeline stalls for one cycle, then forwards the result to the branch comparator one cycle before writeback.</span><span data-lang="zh" lang="zh">分支指令紧跟在加载指令后面，需要用到刚从内存读出的数。流水线停顿一拍，随后把访存结果直接送到分支比较器，提前一拍完成比较。</span></p>
@@ -34,6 +35,15 @@
         <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/seven-load-branch.svg" alt="七级流水线的加载与分支仿真波形" data-en="Load and branch waveform from the seven-stage pipeline"></button>
         <figcaption><span data-lang="en" lang="en">A bubble enters at cycle 579. At cycle 580 the comparator sees the loaded value, 171. The load retires at cycle 581.</span><span data-lang="zh" lang="zh">第 579 拍插入气泡。第 580 拍，访存返回的 171 已出现在比较器输入端。第 581 拍，加载指令提交。</span></figcaption>
       </figure>
+    </section>
+    <section>
+      <h2><span data-lang="en" lang="en">A load through two pipelines</span><span data-lang="zh" lang="zh">同一条加载指令的两条路径</span></h2>
+      <figure class="motion">
+      <button type="button" class="enlarge" aria-haspopup="dialog">
+        <img src="/figures/cpu-system.gif" loading="lazy" width="1120" height="630" alt="从取指开始，对照同一条 LW 指令在六级和七级流水线中如何读取数据并写回寄存器。" data-en="Follow the same LW instruction through the six- and seven-stage pipelines, from fetch to register writeback.">
+      </button>
+      <figcaption><span class="motion-label"><span data-lang="en" lang="en">Follow the same LW instruction through the six- and seven-stage pipelines, from fetch to register writeback.</span><span data-lang="zh" lang="zh">从取指开始，对照同一条 LW 指令在六级和七级流水线中如何读取数据并写回寄存器。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
+    </figure>
     </section>
     <section class="layout-figures cpu">
       <h2><span data-lang="en" lang="en">Placement and routing of the seven-stage core</span><span data-lang="zh" lang="zh">七级版的布局与布线</span></h2>
@@ -45,24 +55,26 @@
       <figure class="interactive-stack"><cpu-stack><img class="backup" src="/figures/cpu117-wiring.svg" alt="CPU117 · M1–M5 · 50 × 50 µm" width="1240" height="1040"></cpu-stack><figcaption><span data-lang="en" lang="en">Metal layers M1 through M5 in a 50 × 50 µm window around inverter _6091_. Vertical spacing is exaggerated to show the routing.</span><span data-lang="zh" lang="zh">反相器 _6091_ 周围 50 × 50 µm 区域的五层金属互连。图中拉开了层间距，便于查看各层走线。</span></figcaption></figure>
       </div>
     </section>
-    <figure id="film">
-      <video controls playsinline muted preload="none" width="1280" height="720" poster="/journey/demo/cpu.jpg" src="/journey/demo/cpu.mp4" aria-describedby="film-caption"></video>
-      <figcaption id="film-caption"><span data-lang="en" lang="en">Following a load through the six- and seven-stage pipelines</span><span data-lang="zh" lang="zh">一条加载指令在六级和七级流水线中的执行过程</span></figcaption>
-      
+    <figure class="motion" id="film" data-loop="cpu">
+      <button type="button" class="enlarge" aria-haspopup="dialog">
+        <img src="/figures/motion/cpu-01.webp" loading="lazy" width="1120" height="630" alt="一条加载指令在六级和七级流水线中的执行过程" data-en="Following a load through the six- and seven-stage pipelines">
+      </button>
+      <figcaption><span class="motion-label"><span data-lang="en" lang="en">Following a load through the six- and seven-stage pipelines</span><span data-lang="zh" lang="zh">一条加载指令在六级和七级流水线中的执行过程</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
     </figure>
-    <details>
-      <summary><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></summary>
+    <section class="technical">
+      <h2><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></h2>
       <dl class="spec"><div><dt><span data-lang="en" lang="en">Competition</span><span data-lang="zh" lang="zh">参赛版</span></dt><dd><span data-lang="en" lang="en">Six stages · RV32I subset · TSMC 65 nm LP</span><span data-lang="zh" lang="zh">六级流水线 · RV32I 子集 · TSMC 65 nm LP</span></dd></div>
 <div><dt><span data-lang="en" lang="en">EDA tools</span><span data-lang="zh" lang="zh">参赛工具</span></dt><dd><span data-lang="en" lang="en">VCS, Verdi, Design Compiler (DC) and Innovus</span><span data-lang="zh" lang="zh">VCS 仿真、Verdi 调试、Design Compiler（DC）综合、Innovus 布局布线</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Redesign</span><span data-lang="zh" lang="zh">赛后重构</span></dt><dd><span data-lang="en" lang="en">Seven stages · SKY130 HD · Yosys and OpenROAD</span><span data-lang="zh" lang="zh">七级流水线 · SKY130 HD · Yosys 综合、OpenROAD 布局布线</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Seven-stage RTL</span><span data-lang="zh" lang="zh">七级验证</span></dt><dd><span data-lang="en" lang="en">23 programs · 5,057 instruction commits checked</span><span data-lang="zh" lang="zh">23 组程序全部通过，核对 5,057 次指令提交</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Physical design</span><span data-lang="zh" lang="zh">七级版图</span></dt><dd><span data-lang="en" lang="en">80 MHz constraint · DRC and LVS clean</span><span data-lang="zh" lang="zh">80 MHz 时钟约束 · DRC、LVS 通过</span></dd></div></dl>
-    </details>
+    </section>
   </article>
 </main>
 <dialog id="figure-view" aria-labelledby="figure-caption">
     <div class="modalTop">
       <button type="button" id="figure-scale" aria-pressed="false"><span data-lang="en" lang="en">Zoom in</span><span data-lang="zh" lang="zh">放大</span></button>
+      <button type="button" id="figure-motion" hidden></button>
       <button type="button" id="figure-close" autofocus><span data-lang="en" lang="en">Close</span><span data-lang="zh" lang="zh">关闭</span></button>
     </div>
     <div class="figure-scroll"><img alt=""></div>

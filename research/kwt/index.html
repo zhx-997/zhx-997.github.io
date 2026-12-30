@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-en="KWT-1 Accelerator for Keyword Spotting · Haoxuan Zeng">KWT-1 关键词识别加速器 · 曾浩轩</title>
-<meta name="description" content="A custom instruction on the Hummingbird E203 starts the first linear layer of the KWT-1 feed-forward network. I worked on the multiply–accumulate unit, ran logic synthesis and analyzed timing across process corners.">
+<meta name="description" content="KWT-1 repeatedly multiplies matrices in its feed-forward network to recognize spoken keywords. I led a team that built an accelerator for the first linear layer, triggered by a custom Hummingbird E203 instruction. I helped design the multiply–accumulate unit, synthesized the design and analyzed timing across process corners. After the competition, I reworked the data path so Stream72 could compute on one group of inputs while fetching the next. Across 24 simulated tasks on the same 4 × 16 array, this raised throughput by 48.19% over loading all inputs before computation.">
 <link rel="canonical" href="https://zhx-997.github.io/research/kwt/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/journey/profile.css?v=figures4">
-<link rel="stylesheet" href="/journey/article.css?v=figures4">
-<script src="/journey/article.js?v=figures4"></script>
+<link rel="stylesheet" href="/journey/article.css?v=motion5">
+<script src="/journey/motion.js?v=motion5" defer></script>
+<script src="/journey/article.js?v=motion5"></script>
 </head>
 <body class="paper">
 <header class="mast">
@@ -20,18 +21,27 @@
   <article>
     <h1><span data-lang="en" lang="en">KWT-1 Accelerator for Keyword Spotting</span><span data-lang="zh" lang="zh">KWT-1 关键词识别加速器</span></h1>
     <p class="credit"><span data-lang="en" lang="en">Fall 2026 · Embedded Chip and System Design Contest · ASIC team lead</span><span data-lang="zh" lang="zh">2026 年秋 · 嵌入式大赛 ASIC 赛道 · 队长</span></p>
-    <p class="lead"><span data-lang="en" lang="en">A custom instruction on the Hummingbird E203 starts the first linear layer of the KWT-1 feed-forward network. I worked on the multiply–accumulate unit, ran logic synthesis and analyzed timing across process corners.</span><span data-lang="zh" lang="zh">蜂鸟 E203 通过自定义指令启动加速器，计算 KWT-1 前馈网络的第一层。我参与设计乘加单元，用 Design Compiler 完成逻辑综合，并检查不同工艺角下的关键路径。</span></p>
+    <p class="lead"><span data-lang="en" lang="en">KWT-1 repeatedly multiplies matrices in its feed-forward network to recognize spoken keywords. I led a team that built an accelerator for the first linear layer, triggered by a custom Hummingbird E203 instruction. I helped design the multiply–accumulate unit, synthesized the design and analyzed timing across process corners. After the competition, I reworked the data path so Stream72 could compute on one group of inputs while fetching the next. Across 24 simulated tasks on the same 4 × 16 array, this raised throughput by 48.19% over loading all inputs before computation.</span><span data-lang="zh" lang="zh">KWT-1 在识别语音关键词时，需要反复计算前馈网络中的矩阵乘法。我带队为蜂鸟 E203 设计了加速器，让处理器通过一条自定义指令启动前馈网络的第一层计算。我参与了乘加单元设计，用 Design Compiler 完成综合，并分析不同工艺角下的关键路径。赛后重构的 Stream72 在第一组数据到齐后就开始计算，同时预取下一组。在相同的 4 × 16 乘加阵列上，24 项任务的仿真吞吐量比全部装载后再计算提高了 48.19%。</span></p>
     <div class="refs"><a href="https://github.com/zhx-997/server5-10user"><span data-lang="en" lang="en">Code</span><span data-lang="zh" lang="zh">源码</span></a>
       <a href="https://github.com/zhx-997/server5-10user/blob/main/analysis/stream72/README.md#固定任务的阵列对照"><span data-lang="en" lang="en">Throughput comparison</span><span data-lang="zh" lang="zh">吞吐量对照</span></a>
       <a href="https://github.com/zhx-997/server5-10user/blob/main/soc/stream72/README.md"><span data-lang="en" lang="en">Documentation</span><span data-lang="zh" lang="zh">技术文档</span></a>
-      <a href="#film"><span data-lang="en" lang="en">Watch demo</span><span data-lang="zh" lang="zh">观看演示</span></a></div>
+      <a href="#film"><span data-lang="en" lang="en">Animation</span><span data-lang="zh" lang="zh">演示动图</span></a></div>
     <section>
       <h2><span data-lang="en" lang="en">Overlapping data transfer and computation</span><span data-lang="zh" lang="zh">分组预取</span></h2>
-      <p><span data-lang="en" lang="en">In my post-contest redesign, Stream72 starts computing as soon as the first group of data is ready. It fetches the next group in parallel. On the same 4 × 16 array, simulated throughput across 24 tasks rose by 48.19% over loading all data up front.</span><span data-lang="zh" lang="zh">赛后重构的 Stream72 可以在第一组数据到齐后开始计算，同时装载下一组。在相同的 4 × 16 阵列上，24 项任务的仿真吞吐量比全部装载后再计算提高了 48.19%。</span></p>
+      <p><span data-lang="en" lang="en">The original schedule delayed the first read until the last input arrived in shared SRAM. Stream72 tracks readiness for each group. The array can read a complete group while the loader writes the remaining inputs.</span><span data-lang="zh" lang="zh">原方案先把数据全部写入共享 SRAM，再启动乘加阵列。Stream72 按组记录哪些数据已经写完。只要当前计算所需的数据已经就绪，阵列就可以发起读取，其余数据继续写入。</span></p>
       <figure class="evidence">
         <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/schedule.svg" alt="Stream72 两种装载策略的周期对照" data-en="Stream72 load and compute schedule under two loading policies"></button>
         <figcaption><span data-lang="en" lang="en">Layer 0 of the worst test set. The first read moved from cycle 30,392 to cycle 6,241, saving 21,455 cycles for this layer.</span><span data-lang="zh" lang="zh">以 worst 测试集第 0 层为例，首次读取从第 30,392 拍提前到第 6,241 拍，整层节省了 21,455 个周期。</span></figcaption>
       </figure>
+    </section>
+    <section>
+      <h2><span data-lang="en" lang="en">Multiply–accumulate array</span><span data-lang="zh" lang="zh">乘加阵列</span></h2>
+      <figure class="motion">
+      <button type="button" class="enlarge" aria-haspopup="dialog">
+        <img src="/figures/kwt-array.gif" loading="lazy" width="1120" height="630" alt="4 行输入与 16 列权重并行相乘。曲线显示第一个点积的累加过程，最终结果为 2,637,310。" data-en="Four inputs and sixteen weights produce 64 products in parallel. The curve traces the first dot product as it accumulates to 2,637,310.">
+      </button>
+      <figcaption><span class="motion-label"><span data-lang="en" lang="en">Four inputs and sixteen weights produce 64 products in parallel. The curve traces the first dot product as it accumulates to 2,637,310.</span><span data-lang="zh" lang="zh">4 行输入与 16 列权重并行相乘。曲线显示第一个点积的累加过程，最终结果为 2,637,310。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
+    </figure>
     </section>
     <section class="layout-figures kwt">
       <h2><span data-lang="en" lang="en">Routing and pin detail after the redesign</span><span data-lang="zh" lang="zh">赛后版的整机布线与引脚局部</span></h2>
@@ -46,24 +56,26 @@
       </figure>
       </div>
     </section>
-    <figure id="film">
-      <video controls playsinline muted preload="none" width="1280" height="720" poster="/journey/demo/kwt.jpg" src="/journey/demo/kwt.mp4" aria-describedby="film-caption"></video>
-      <figcaption id="film-caption"><span data-lang="en" lang="en">From speech input to keyword prediction</span><span data-lang="zh" lang="zh">语音输入、数据装载与关键词识别</span></figcaption>
-      
+    <figure class="motion" id="film" data-loop="kwt">
+      <button type="button" class="enlarge" aria-haspopup="dialog">
+        <img src="/figures/motion/kwt-01.webp" loading="lazy" width="1120" height="630" alt="语音输入、数据装载与关键词识别" data-en="From speech input to keyword prediction">
+      </button>
+      <figcaption><span class="motion-label"><span data-lang="en" lang="en">From speech input to keyword prediction</span><span data-lang="zh" lang="zh">语音输入、数据装载与关键词识别</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
     </figure>
-    <details>
-      <summary><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></summary>
+    <section class="technical">
+      <h2><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></h2>
       <dl class="spec"><div><dt><span data-lang="en" lang="en">Competition</span><span data-lang="zh" lang="zh">参赛版</span></dt><dd><span data-lang="en" lang="en">SMIC 40 nm HVT · VCS simulation and Design Compiler (DC) synthesis</span><span data-lang="zh" lang="zh">SMIC 40 nm HVT · VCS 整机仿真、Design Compiler（DC）综合</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Redesign</span><span data-lang="zh" lang="zh">赛后重构</span></dt><dd><span data-lang="en" lang="en">Stream72 · Nangate45 · Yosys and OpenROAD</span><span data-lang="zh" lang="zh">Stream72 · Nangate45 · Yosys 综合、OpenROAD 布局布线</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Stream72</span><span data-lang="zh" lang="zh">存储系统</span></dt><dd><span data-lang="en" lang="en">32-bit system bus · 72 accelerator SRAM macros</span><span data-lang="zh" lang="zh">32 位系统总线 · 加速器使用 72 块 SRAM 宏</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Energy estimate</span><span data-lang="zh" lang="zh">能耗估算</span></dt><dd><span data-lang="en" lang="en">31.45% less energy per task with prefetching on the 4 × 16 array, estimated from gate-level switching activity across 24 fixed tasks</span><span data-lang="zh" lang="zh">4 × 16 阵列上，按 24 项固定任务的门级开关活动估算，分组预取使单任务能耗降低 31.45%</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Stream72 RTL</span><span data-lang="zh" lang="zh">整机 RTL 验证</span></dt><dd><span data-lang="en" lang="en">7,200 tasks · 91,238,400 output words matched the reference</span><span data-lang="zh" lang="zh">7,200 项任务，91,238,400 个输出字与参考值逐一相符</span></dd></div></dl>
-    </details>
+    </section>
   </article>
 </main>
 <dialog id="figure-view" aria-labelledby="figure-caption">
     <div class="modalTop">
       <button type="button" id="figure-scale" aria-pressed="false"><span data-lang="en" lang="en">Zoom in</span><span data-lang="zh" lang="zh">放大</span></button>
+      <button type="button" id="figure-motion" hidden></button>
       <button type="button" id="figure-close" autofocus><span data-lang="en" lang="en">Close</span><span data-lang="zh" lang="zh">关闭</span></button>
     </div>
     <div class="figure-scroll"><img alt=""></div>
