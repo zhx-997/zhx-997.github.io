@@ -1,0 +1,94 @@
+#explorer{--kx-teal:#14655e;--kx-ochre:#ae5928;--kx-pad:clamp(18px,2.35vw,34px)}
+.kx-panel{background:white;display:grid;grid-template-columns:minmax(255px,34%) minmax(0,1fr);border:1px solid var(--rule);margin:26px 0 12px;font-size:.91rem;line-height:1.5;font-variant-numeric:tabular-nums}
+.kx-controls,.kx-results,.kx-flow{min-width:0;padding:var(--kx-pad)}
+.kx-controls{border-right:1px solid var(--rule);background:#f4f5f1}
+.kx-label,.kx-context{font-size:.82rem;color:var(--meta)}
+.kx-label{letter-spacing:.09em}
+#explorer fieldset{min-width:0;padding:0;margin:20px 0 0;border:0}
+#explorer legend{font-size:.9rem;margin:0 0 8px;padding:0;font-weight:550}
+.kx-buttons{display:flex}
+#explorer button,#explorer select{line-height:1.35;letter-spacing:0;font-size:.86rem;min-height:40px;padding:7px 9px;background:white;color:var(--ink);border:1px solid #bfc4be;cursor:pointer;border-radius:2px;text-decoration:none}
+#explorer .kx-buttons button{flex:1 1 0;border-radius:0;padding-inline:4px;white-space:nowrap}
+#explorer .kx-buttons button+button{margin-left:-1px}
+#explorer button:hover{background:#e6f0eb}
+#explorer button[aria-pressed=true]{background:#173e3b;color:white;border-color:#173e3b;z-index:1}
+#explorer :focus-visible{outline:2px solid var(--kx-ochre);outline-offset:2px;z-index:2;position:relative}
+.kx-note,.kx-sources{font-size:.82rem;color:var(--meta);line-height:1.6}
+.kx-note{margin-top:17px}
+.kx-context{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 22px;white-space:pre-wrap}
+.kx-context span:first-child{color:var(--kx-teal);font-weight:540}
+.kx-context span:first-child:before{display:inline-block;width:11px;height:6px;content:'';background:var(--kx-teal);margin-right:8px;vertical-align:2px}
+.kx-context span:last-child:before{display:inline-block;background:var(--ink);width:2px;height:12px;vertical-align:-1px;content:'';margin-right:8px}
+.kx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px;row-gap:23px;column-gap:8%}
+.kx-grid>div{border-top:1px solid var(--rule);padding-top:12px}
+.kx-grid>div>span{color:#4b524e;font-size:.9rem}
+.kx-num{margin:4px 0 12px;line-height:1.15}
+.kx-num b{font:455 clamp(24px,2.63vw,37px)/1.2 var(--serif);letter-spacing:-.018em}
+.kx-num small,.kx-pipe small{font-size:.8rem;color:var(--meta);white-space:nowrap}
+.kx-bar,.kx-time div{position:relative;height:6px;background:#ebeeeb}
+.kx-bar i,.kx-time i{position:absolute;left:0;height:100%;background:var(--kx-teal)}
+.kx-bar u{position:absolute;width:2px;top:-4px;bottom:-4px;background:#1a201e}
+.kx-delta small{color:var(--meta);font-size:inherit}
+.kx-delta span{font-weight:560}
+.kx-delta{display:flex;flex-wrap:wrap;gap:0 12px;font-size:.835rem;margin-top:7px;white-space:pre-wrap;color:var(--meta)}
+.kx-delta[data-trend=up]{color:var(--kx-teal)}
+.kx-delta[data-trend=down]{color:#934618}
+.kx-insight{margin-top:19px;border-left:2px solid var(--kx-teal);padding-left:15px;font-size:.94rem;line-height:1.6}
+.kx-flow{grid-column:1/-1;border-top:1px solid var(--rule)}
+.kx-head,.kx-transport,.kx-sources,.kx-head label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kx-head{justify-content:space-between}
+#explorer h3{margin:0;font:500 1.35rem/1.3 var(--serif)}
+#explorer select{min-height:36px}
+.kx-pipe{display:grid;grid-template-columns:1fr .72fr 1fr .72fr 1fr .72fr 1fr;align-items:center;margin:24px 0 26px}
+.kx-pipe>div{border:1px solid #c6cec8;text-align:center;padding:12px 1px;display:grid;gap:1px}
+.kx-pipe b{font-weight:580;font-size:1.05rem;line-height:1.4}
+.kx-pipe>i{position:relative;display:block;height:2px;background:#d1d6d1;color:#a6b0aa;margin:0 5px 0 0}
+.kx-pipe>i:after{content:'';position:absolute;right:-5px;top:-3px;border-left:6px solid currentColor;border-block:4px solid transparent}
+.kx-loading>i:first-of-type{color:var(--kx-teal)}
+.kx-reading>i:not(:first-of-type){color:var(--kx-ochre)}
+.kx-loading>i:first-of-type,.kx-reading>i:not(:first-of-type){background:repeating-linear-gradient(to right,currentColor 0 10px,#edece6 10px 16px)}
+.kx-running.kx-loading>i:first-of-type,.kx-running.kx-reading>i:not(:first-of-type){animation:kx-move .65s linear infinite}
+@keyframes kx-move{to{background-position:32px 0}}
+.kx-time{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;align-items:center;font-size:.86rem}
+.kx-time div{height:14px}
+.kx-time div:last-child i{background:var(--kx-ochre)}
+.kx-time div:after{content:'';position:absolute;top:-6px;bottom:-6px;width:2px;left:var(--at);background:#1d211e;box-shadow:0 0 0 1px #fff}
+.kx-time div:first-of-type:after{bottom:-16px}
+.kx-transport{margin:20px 0 14px;flex-wrap:nowrap;gap:16px}
+#explorer .kx-transport button{min-width:78px;min-height:36px}
+.kx-transport input{accent-color:var(--kx-teal);margin:0;min-width:0;flex:1;cursor:ew-resize;min-height:32px}
+.kx-transport output{min-width:8ch;text-align:right}
+.kx-events{font-size:.85rem;white-space:pre-wrap}
+.kx-flow .kx-note{margin-top:6px}
+.kx-sources{gap:5px 22px}
+.kx-sources>span{margin-right:auto}
+.kx-sources a{color:var(--kx-teal);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#aac3bc}
+@media(prefers-reduced-motion:no-preference){.kx-bar i,.kx-bar u{transition:width .35s,left .35s}}
+@media(max-width:800px){
+ .kx-panel{grid-template-columns:1fr}
+ .kx-controls{border:0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ .kx-controls>*{grid-column:1/-1}
+ .kx-controls fieldset:not(:first-of-type){grid-column:auto}
+ #explorer fieldset,.kx-controls .kx-note{margin:0}
+ .kx-grid{column-gap:5%}
+ .kx-num b{font-size:clamp(21px,4.5vw,28px)}
+ .kx-pipe{grid-template-columns:1fr .32fr 1fr .32fr 1fr .32fr 1fr}
+}
+@media(max-width:560px){
+ #explorer{--kx-pad:15px}
+ .kx-controls{display:block}
+ #explorer fieldset,.kx-controls .kx-note{margin-top:14px}
+ .kx-head label{font-size:.82rem}
+ .kx-pipe>div{padding:10px 0}
+ .kx-pipe b{font-size:clamp(11px,2.9vw,14px)}
+ .kx-pipe small{font-size:clamp(10px,2.7vw,13px)}
+ .kx-num small{display:block;margin-top:3px}
+ .kx-delta,#explorer .kx-grid>div>span{font-size:.765rem}
+ .kx-transport{gap:8px}
+ .kx-time{gap:8px}
+ .kx-delta{display:grid;gap:1px}
+ .kx-context{white-space:normal}
+ .kx-events{white-space:normal}
+ .kx-grid{row-gap:15px}
+}
+@media print{.kx-transport{display:none}.kx-panel{break-inside:avoid;print-color-adjust:exact}}

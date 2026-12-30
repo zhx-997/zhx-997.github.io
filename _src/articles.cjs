@@ -63,8 +63,8 @@ const notes = {
       'A forward model selects 13 of 64 candidates for rigorous coupled-wave analysis (RCWA). The left panel shows the target and the middle panel shows the simulation for candidate 38. Larger dots indicate more power in that direction.'
     ],
     caption:[
-      '波长为 800 nm 时，目标与仿真结果中功率最高的光斑都位于 (1, −1) 级。右图列出五个级次的功率差。',
-      'At 800 nm the brightest spot is in the (1, −1) order in both the target and simulation. The right panel compares the power differences for five orders.'
+      '两步模型的第 38 号候选与目标的最亮光斑都位于 (1, −1) 级。右图比较五个级次的功率，全部 49 个级次的相对 L1 误差为 47.386%，达标阈值为 10%。',
+      'The brightest spot in both the target and two-step candidate 38 is in order (1, −1). The right panel compares five orders. Relative L1 error across all 49 orders is 47.386% against a 10% threshold.'
     ],
     demo:['候选筛选与光路仿真','Candidate selection and simulated optical path']
   },
@@ -183,10 +183,6 @@ module.exports = function article(p, {domain, text, esc}) {
     <section id="eda">
       <h2>${text('Six-stage competition design · TSMC 65 nm LP','六级参赛版 · 台积电 65 nm LP')}</h2>
       ${animation('cpu-flow.svg',['从 Verilog 设计、仿真调试、逻辑综合到布局布线和时序检查。','The competition flow from Verilog to physical design and timing checks.'],{width:960,height:960,english:'cpu-flow-en.svg'})}
-    </section>`:id==='distill'?`
-    <section id="architecture">
-      <h2>${text('Two teachers and one student','两个教师，一个学生')}</h2>
-      <p>${text('ConvNeXt-Small supplies class scores and image features. PanDerm supplies features only. I added two linear heads to project the student’s 960 features to 768 dimensions and applied an orthogonality constraint between the two projections. The team submitted a single convolutional network for the competition.','ConvNeXt-Small 提供分类分数和图像特征，PanDerm 提供图像特征。我在学生网络上加了两个线性投影层，将 960 维特征分别映射到 768 维，并在两路投影之间加入正交约束。团队最终提交了单个卷积网络参赛。')}</p>
     </section>`:id==='pet'?`
     <section id="momotalk">
       <h2>${text('From a desktop bubble to a conversation','从桌面气泡到桃信对话')}</h2>
@@ -220,10 +216,10 @@ module.exports = function article(p, {domain, text, esc}) {
       <dl class="spec">${rows}</dl>
     </section>`;
    const story={
-     kwt:[play,layers,workings,walkthrough,gallery],
+     kwt:[require('./kwt14.cjs')(text),play,layers,workings,walkthrough,gallery],
      cpu:[play,layers,walkthrough,workings,process,gallery],
-     meta:[play,process,workings,gallery],
-     distill:[process,workings,play,gallery],
+     meta:[require('./meta14.cjs')(text),play,process,workings,gallery],
+     distill:[require('./derm14.cjs')(text),workings,play,gallery],
      pet:[process,gestures,workings,gallery],
      model:[workings,walkthrough,gallery]
    }[id];

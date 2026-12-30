@@ -15,31 +15,31 @@ const cases={
   label:'KWT-1   /   E203   ·   STREAM72',
   name:['蜂鸟 E203 · KWT‑1<br>关键词识别加速器','A KWT-1 accelerator for the Hummingbird E203'],
   summary:['我带队设计了蜂鸟 E203 的定点矩阵加速电路。赛后重构时，我把数据按组装入 SRAM，让阵列在下一组数据传输时计算当前这一组。','I led the design of a fixed-point matrix accelerator for the E203. In Stream72, I grouped the transfers so the array can work on one group while the next moves into SRAM.'],
-  scope:['数据来自 Stream72 整机仿真，按 150 MHz 折算。误差衡量单层定点输出与浮点参考的差异。','Stream72 system simulation at an assumed 150 MHz. The error compares layer outputs against a floating-point reference.'],
+  scope:['上表汇总 7,200 项语音任务的整机仿真，按 150 MHz 折算。误差以浮点输出为参考。下方的架构对照采用另一组 24 项固定任务。','These results cover 7,200 speech tasks simulated at 150 MHz, with error relative to floating point. The design explorer uses a separate suite of 24 fixed tasks.'],
   metrics:[['4 × 16','行列并行的乘加阵列','Rows and columns of the MAC array'],['7,200','600 条输入，每条计算 12 层','Layer tasks across 600 inputs and 12 layers'],['3,368.48','每秒完成的单层任务，含传输与写回','Layer tasks/s including transfer and writeback'],['0.112%','各层归一化均方根误差的最大值','Highest normalized RMSE across layers']],
   caption:['Stream72 整机布线。按 Nangate45 版图的金属密度重绘。','Stream72 system routing rendered from metal density in the Nangate45 layout.'],
   lab:'kwt',primary:['试算一个点积','Play with it'],
-  items:[['play','乘加阵列','MAC array'],['layers','三维版图','3D layout'],['workings','分组预取','Prefetching'],['routing','模块分布','Floorplan']]
+  items:[['explorer','设计空间探索','Design explorer'],['play','乘加阵列','MAC array'],['layers','三维版图','3D layout'],['workings','分组预取','Prefetching'],['routing','模块分布','Floorplan']]
  },
  distill:{
   label:'DERMTRIAGE   /   ORTHKD   ·   MOBILENETV3',
   name:['DermTriage<br>皮肤镜图像中的黑色素瘤识别','DermTriage, a compact model for melanoma recognition'],
   summary:['我与 OrthKD 的一位作者将双教师蒸馏引入皮肤镜图像分类。我负责轻量学生网络，训练时让它从两种视觉模型学习，部署时只保留一条推理路径。','I worked with an author of OrthKD to adapt dual-teacher distillation to dermoscopy. I designed the student to learn from two vision models in training and run on its own at inference.'],
-  scope:['团队以单个卷积网络参赛并获优胜奖。下面的交互演示取自赛后扩展的三教师原型。','Our single CNN received a Merit Award. The interactive replay below uses my subsequent three-teacher prototype.'],
+  scope:['参赛作品采用单个卷积网络，获 AI + 医学赛道优胜奖。双教师消融实验和赛后扩展的三教师原型分别展示。','Our single-CNN entry won a Merit Award. The two-teacher ablation study and my subsequent three-teacher prototype are shown separately.'],
   metrics:[['2','OrthKD 方案中的教师网络','Teachers in the OrthKD design'],['960 → 768','每个投影分支的输入与输出维度','Input and output widths of each projection'],['4,204,594','独立推理的学生网络参数量','Parameters in the exported student'],['1','推理时运行的网络','Network needed at inference']],
   image:'motion/distill-thumb.webp',caption:['皮肤镜采集过程示意。交互示例使用硅胶仿体图像。','Illustration of image acquisition. The replay uses an image of a silicone phantom.'],
   lab:'derm',primary:['对照教师输出','Play with it'],
-  items:[['architecture','双教师设计','Two teachers'],['workings','三教师原型','Three teachers'],['play','六张参照图','Six references'],['derm-groups','分组蒸馏','Grouped targets'],['derm-training','训练回放','Training replay'],['derm-inference','学生推理','Inference']]
+  items:[['architecture','双教师设计','Two teachers'],['derm-ablation','消融实验','Ablations'],['workings','三教师原型','Three teachers'],['play','六张参照图','Six references'],['derm-groups','分组蒸馏','Grouped targets'],['derm-training','训练回放','Training replay'],['derm-inference','学生推理','Inference']]
  },
  meta:{
   label:'METAGEN B2   /   SONGUNET   ·   RCWA',
   name:['MetaGen B2<br>光学超表面逆设计','MetaGen B2, inverse design of optical metasurfaces'],
-  summary:['给定一种分光方式，怎样找到能实现它的微结构？我用已有图案的聚类中心作为几何锚点，让扩散模型从带噪声的锚点出发，同时生成单元图案和高度。','What surface could split light into a given pattern? I start from noisy geometric anchors learned by clustering existing designs. My model generates a binary mask and its height together.'],
-  scope:['加速比取 10 组开发目标的中位数，对照为我自行训练的百步 MetaGen 基线。','Median speedups across ten development targets, relative to a 100-step MetaGen baseline I trained.'],
-  metrics:[['64','每次生成的候选单元数','Candidate unit cells per run'],['2','每个锚点的去噪步数','Denoising steps per anchor'],['46.03×','生成 64 个候选的中位加速比','Median speedup for candidate generation'],['5.06×','计入筛选与 RCWA 后的中位加速比','Median speedup including screening and RCWA']],
-  image:'meta-relief.webp',caption:['800 nm 样本。由第 38 号候选的二值图案和高度重建周期阵列。','An 800 nm example. The mask and height of candidate 38 define the repeating structure.'],
+  summary:['我用图案的几何聚类中心作为采样起点，研究如何用更少的去噪步骤找到满足目标分光比例的超表面单元。固定官方预训练权重后，我把采样从百步缩短到八步。','I use the centers of geometric clusters as starting points to design unit cells for a target power distribution. Keeping the official pretrained weights fixed, I reduced sampling from 100 steps to eight.'],
+  scope:['两种方法对每个目标使用相同的电磁仿真预算。相对功率误差在 10% 以内计为达标。另一个实验单独比较我训练的两步模型与百步基线。','Both samplers have the same simulation budget per target. A pass requires a relative power error of at most 10%. A separate experiment compares the two-step and 100-step models I trained.'],
+  metrics:[['100 → 8','固定权重下的去噪步数','Denoising steps with frozen weights'],['58 / 60','八步与百步各自达标的开发目标数','Targets met by each sampler'],['5.39×','含筛选与仿真的全流程中位加速比','Median speedup including screening and simulation'],['2.878%','八步平均相对功率误差，百步为 2.688%','Mean relative power error at eight steps vs. 2.688% at 100']],
+  image:'meta-relief.webp',caption:['两步模型在 800 nm 下生成的周期结构。点击编辑第 38 号候选的单元图案。','A periodic structure from the separate two-step model at 800 nm. Select to edit the mask of candidate 38.'],
   lab:'meta',primary:['编辑一个单元','Play with it'],
-  items:[['play','编辑单元','Unit cell'],['meta-anchors','几何锚点','Anchors'],['meta-screen','候选筛选','Screening'],['meta-timing','推理耗时','Timing'],['structure','两步去噪','Denoising'],['relief','周期阵列','Array'],['architecture','网络架构','Architecture'],['workings','仿真对照','Simulation']]
+  items:[['meta-frozen','八步推理','Eight-step inference'],['meta-m2','两步截断扩散','Two-step diffusion'],['play','编辑单元','Unit cell'],['meta-anchors','几何锚点','Anchors'],['meta-screen','候选筛选','Screening'],['meta-timing','两步耗时','M2 timing'],['structure','两步去噪','Denoising'],['relief','周期阵列','Array'],['architecture','网络架构','Architecture'],['workings','仿真对照','Simulation']]
  },
  sensor:{
   label:'MICROWAVE SENSING   /   PDMS   ·   PIERS 2027',
@@ -81,8 +81,9 @@ module.exports=function prepare(p,text,resources){
  const stat=metrics?'<dl class="metrics">'+metrics.map(([value,z,e])=>'<div><dt>'+value+'</dt><dd>'+text(e,z)+'</dd></div>').join('')+'</dl>':'';
  const jump=chip?'layers':lab?'play':info.items[0][0];
  const graphic=id==='kwt'?'<div data-chip-cover="kwt"></div>':sensor?'<div data-sensor-cover></div>':image==='coverage-motion.svg'?'<img data-lang="zh" src="/figures/coverage-motion.svg" alt=""><img data-lang="en" src="/figures/coverage-motion-en.svg" alt="">':'<img src="/figures/'+image+'" alt="" fetchpriority="high">';
- const primary=lab?local(['play',...info.primary]):id==='model'?link(p.demo,'交互演示','Open demo'):link(repo,'查看源码','Source on GitHub');
- const cta=[primary,chip?local(['layers','三维版图','3D layout']):sensor?local(['readout','差分读出','Readout']):id==='pet'?local(['momotalk','打开桃信示例','See MomoTalk']):local([id==='distill'||id==='meta'?'architecture':'how','工作原理','How it works']),sensor?local(['publication','科研成果','Research']):local(['facts','参数与验证','Facts and checks'])];
+ const feature={kwt:'explorer',meta:'meta-frozen',distill:'derm-ablation'}[id];
+ const primary=feature?local(info.items.find(x=>x[0]===feature)):lab?local(['play',...info.primary]):id==='model'?link(p.demo,'交互演示','Open demo'):link(repo,'查看源码','Source on GitHub');
+ const cta=[primary,...(feature?[local(['play',...info.primary])]:[]),chip?local(['layers','三维版图','3D layout']):sensor?local(['readout','差分读出','Readout']):id==='pet'?local(['momotalk','打开桃信示例','See MomoTalk']):local([id==='distill'||id==='meta'?'architecture':'how','工作原理','How it works']),sensor?local(['publication','科研成果','Research']):local(['facts','参数与验证','Facts and checks'])];
  const hero=`<div class="case-wrap">
    <a class="all" href="/#${id}">← ${text('All projects','全部项目')}</a>
    <div class="spread">
@@ -108,5 +109,7 @@ module.exports=function prepare(p,text,resources){
  const play=lab?'<section id="play" data-lab="'+lab+'"></section>':'';
  const layers=chip?'<section id="layers" data-chip="'+id+'"></section>':'';
  const footer=`<footer class="case-wrap"><a href="/#${id}">← ${text('Back to projects','返回项目列表')}</a>${repo?'<a href="'+repo+'">GitHub ↗</a>':''}<a href="/research/${next}/">${text('Next project','下一个项目')} →</a></footer>`;
- return {scripts,mast,hero,toc,overview,play,layers,footer}
+ const extra={kwt:'kwt14',meta:'meta14',distill:'derm14'}[id];
+ const assets=extra?'<link rel="stylesheet" href="/journey/'+extra+'.css?v=lab14">\n'+(id==='meta'?'':'<script defer src="/journey/'+extra+'.js?v=lab14"></script>\n'):'';
+ return {scripts:assets+scripts,mast,hero,toc,overview,play,layers,footer}
 };

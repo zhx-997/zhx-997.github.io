@@ -84,11 +84,13 @@ function renderProject(p){
  const [date,...more]=pair(meta).split(' · ');
  const url=projectLink(p),number=String(projectCatalog.indexOf(p)+1).padStart(2,'0');
  const links=[href(url,tr('看它如何工作 →','See how it works →'))];
- if(['cpu','kwt','distill','meta','sensor'].includes(id))links.push(href(url+'#play',id==='sensor'?tr('三维模型','3D model'):tr('交互演示','Play with it')));
+ const lab={kwt:['explorer','设计空间探索','Design explorer','试算点积','Try a dot product'],distill:['derm-ablation','消融实验','Ablations','教师对照','Compare teachers'],meta:['meta-frozen','八步推理','Eight-step inference','编辑单元','Edit a unit cell']}[id];
+ if(lab)links.push(href(url+'#'+lab[0],tr(lab[1],lab[2])),href(url+'#play',tr(lab[3],lab[4])));
+ if(['cpu','sensor'].includes(id))links.push(href(url+'#play',id==='sensor'?tr('三维模型','3D model'):tr('交互演示','Play with it')));
  if(movie)links.push(href(url+'#film',tr('演示动图','Animation')));
  if(demo)links.push(href(demo+'?lang='+tr('zh','en'),tr('交互演示','Demo')));
  if(repo)links.push(href(repo,tr('源码 ↗','Code ↗')));
- const emphasis={kwt:tr('3,368.48 项','3,368.48 tasks/s'),cpu:tr('20 条 RV32I 指令','20 RV32I instructions'),distill:tr('420 万参数','4.2-million-parameter'),meta:tr('46.03 倍','46.03×'),model:tr('17.12 米','17.12 m')};
+ const emphasis={kwt:tr('48.19%','48.19%'),cpu:tr('20 条 RV32I 指令','20 RV32I instructions'),distill:tr('420 万参数','4.2-million-parameter'),meta:tr('5.39 倍','5.39×'),model:tr('17.12 米','17.12 m')};
  const summary=pair(description)+(result?tr('',' ')+pair(result):'');
  const copy=pair(p.abstract),text=emphasis[id]?copy.replace(emphasis[id],value=>'<strong>'+value+'</strong>'):copy;
  const credit=more.map(s=>/优胜奖|二等奖|Merit award|second prize/.test(s)?'<strong class="prize">'+s+'</strong>':'<span>'+s+'</span>').join(' · ');
