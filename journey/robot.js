@@ -92,8 +92,9 @@ window.makeRobot=(canvas,mode)=>{
       const [x,y]=at(q);
       c.save();c.shadowColor='#24334144';c.shadowBlur=14;c.shadowOffsetY=4;
       dot([x,y],col,8);c.restore();
-      line([[x,y],[x+offset,y-57]],col,3);
-      dot([x+offset,y-61],col,20);dot([x+offset,y-61],'#fff',6)
+      const pin=[x+offset,y+Math.sign(offset)*61];
+      line([[x,y],pin],col,3);
+      dot(pin,col,20);dot(pin,'#fff',6)
     }
     marker([obs,obs],red,21);marker(loc,blue,-21);
     dot([49,57],blue,13);txt(en?'Robot':'机器人',76,69,36,570);
