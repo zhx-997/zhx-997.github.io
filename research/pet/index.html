@@ -10,20 +10,37 @@
 <link rel="stylesheet" href="/journey/profile.css?v=figures4">
 <link rel="stylesheet" href="/journey/article.css?v=motion5">
 <script src="/journey/article.js?v=motion5"></script>
+<link rel="stylesheet" href="/journey/case.css?v=silicon9">
+<script defer src="/journey/case.js?v=silicon9"></script>
 </head>
-<body class="paper">
-<header class="mast">
-  <a href="/#pet">← <span data-lang="en" lang="en">Haoxuan Zeng</span><span data-lang="zh" lang="zh">曾浩轩</span><span class="return"> / <span data-lang="en" lang="en">Other Projects</span><span data-lang="zh" lang="zh">其他项目</span></span></a>
-  <button type="button" id="switch"><span data-lang="en" lang="en">中文</span><span data-lang="zh" lang="zh">English</span></button>
-</header>
+<body class="paper case" data-project="pet">
+<header class="site-bar"><div class="case-wrap">
+    <a class="brand" href="/">Haoxuan Zeng<span><span data-lang="en" lang="en">Microelectronics · Tongji University</span><span data-lang="zh" lang="zh">微电子 · 同济大学</span></span></a>
+    <nav><a href="/#projects"><span data-lang="en" lang="en">Projects</span><span data-lang="zh" lang="zh">项目</span></a><a href="/#experience"><span data-lang="en" lang="en">Experience</span><span data-lang="zh" lang="zh">科研经历</span></a><a href="/#publications"><span data-lang="en" lang="en">Research</span><span data-lang="zh" lang="zh">科研成果</span></a><a href="/#honors"><span data-lang="en" lang="en">Honors</span><span data-lang="zh" lang="zh">荣誉</span></a></nav>
+    <button type="button" id="switch"><span data-lang="en" lang="en">中文</span><span data-lang="zh" lang="zh">English</span></button>
+    <button type="button" id="case-print"><span data-lang="en" lang="en">Print</span><span data-lang="zh" lang="zh">打印</span></button>
+ </div></header>
 <main>
-  <article>
-    <h1><span data-lang="en" lang="en">BA pet, a 3D Desktop Companion with MomoTalk</span><span data-lang="zh" lang="zh">BA pet · 3D 桌宠与桃信</span></h1>
-    <p class="credit"><span data-lang="en" lang="en">Personal project · Windows</span><span data-lang="zh" lang="zh">个人项目 · Windows</span></p>
-    <p class="lead"><span data-lang="en" lang="en">I extended BApet into a Windows desktop companion with a chat app called MomoTalk. The character roams the desktop and occasionally stops to talk. With Codex enabled, she can draw on recent tasks and conversations to offer a reminder or suggestion. Clicking a bubble or double-clicking the character opens MomoTalk so the conversation can continue. Qwen and Codex keep separate histories and drafts. The companion also shares its 3D model with a streaming workspace that tracks keyboard, mouse and facial movements for transparent OBS output.</span><span data-lang="zh" lang="zh">我基于 BApet 开发了 Windows 3D 桌宠和聊天应用「桃信」。小人会在桌面上四处走动，偶尔停下来，用气泡聊两句。接入 Codex 后，她还能根据最近的工作和对话主动提醒我，给出建议。点击气泡或双击桌宠就能打开桃信，接着刚才的话题聊。切换千问和 Codex 时，两边各自保留会话和草稿。配套的直播工作台支持键鼠联动、摄像头面捕和 OBS 透明输出。</span></p>
-    <div class="refs"><a href="https://github.com/zhx-997/dsh-himari-pet"><span data-lang="en" lang="en">Code</span><span data-lang="zh" lang="zh">源码</span></a>
-      <a href="https://github.com/zhx-997/dsh-himari-pet/blob/main/HimariLive/assets/motion.js"><span data-lang="en" lang="en">Documentation</span><span data-lang="zh" lang="zh">技术文档</span></a>
-      <a href="https://github.com/zhx-997/dsh-himari-pet#桃信"><span data-lang="en" lang="en">MomoTalk</span><span data-lang="zh" lang="zh">桃信说明</span></a></div>
+ <article>
+  <div class="case-wrap">
+   <a class="all" href="/#pet">← <span data-lang="en" lang="en">All projects</span><span data-lang="zh" lang="zh">全部项目</span></a>
+   <div class="spread">
+    <div class="spread-title"><div class="eyebrow">WINDOWS   /   MODERNGL   ·   PYSIDE6</div>
+     <h1><span data-lang="en" lang="en">BA pet, a 3D Desktop Companion with MomoTalk</span><span data-lang="zh" lang="zh">BA pet · 3D 桌宠与桃信</span></h1><p class="credit"><span data-lang="en" lang="en">Personal project · Windows</span><span data-lang="zh" lang="zh">个人项目 · Windows</span></p>
+    </div>
+    <figure class="cover"><a href="#momotalk" aria-label="WINDOWS   /   MODERNGL   ·   PYSIDE6"><img src="/figures/himari-roam.webp" alt="" fetchpriority="high"></a><figcaption><span data-lang="en" lang="en">Desktop roaming and bubble notifications</span><span data-lang="zh" lang="zh">桌面漫游与气泡提醒</span></figcaption></figure>
+    <div class="prologue"><p class="summary"><span data-lang="en" lang="en">I connected a desktop companion, MomoTalk and a streaming workspace on Windows. When the character stops to say something, a click on the bubble continues the conversation.</span><span data-lang="zh" lang="zh">我把 Windows 桌宠、桃信聊天窗口和直播工作台连在了一起。桌宠停下来说话时，点开气泡就能接着聊。</span></p>
+     <p class="scope"><span data-lang="en" lang="en">Qwen and Codex retain independent chats and drafts. The streaming workspace turns keyboard, mouse and facial input into character motion.</span><span data-lang="zh" lang="zh">千问与 Codex 各自保留会话和草稿。直播工作台把键鼠输入和面部关键点转换成角色动作。</span></p>
+     <div class="actions"><a href="https://github.com/zhx-997/dsh-himari-pet"><span data-lang="en" lang="en">Source on GitHub</span><span data-lang="zh" lang="zh">查看源码</span></a><a href="#momotalk"><span data-lang="en" lang="en">See MomoTalk</span><span data-lang="zh" lang="zh">打开桃信示例</span></a><a href="#facts"><span data-lang="en" lang="en">Facts and checks</span><span data-lang="zh" lang="zh">参数与验证</span></a></div>
+    </div>
+   </div></div>
+  <div class="contents"><nav class="case-wrap" aria-label="Contents / 目录"><a href="#how"><span data-lang="en" lang="en">Overview</span><span data-lang="zh" lang="zh">项目概述</span></a><a href="#momotalk"><span data-lang="en" lang="en">MomoTalk</span><span data-lang="zh" lang="zh">桃信</span></a><a href="#desktop"><span data-lang="en" lang="en">Roaming</span><span data-lang="zh" lang="zh">桌面漫游</span></a><a href="#live"><span data-lang="en" lang="en">Streaming</span><span data-lang="zh" lang="zh">直播工作台</span></a><a href="#workings"><span data-lang="en" lang="en">Motion control</span><span data-lang="zh" lang="zh">动作控制</span></a><a href="#facts"><span data-lang="en" lang="en">Facts and checks</span><span data-lang="zh" lang="zh">参数与验证</span></a></nav></div>
+  <div class="case-wrap chapters"><section id="how" class="case-block">
+    <h2><span data-lang="en" lang="en">Project overview</span><span data-lang="zh" lang="zh">项目概述</span></h2>
+    <p><span data-lang="en" lang="en">I extended BApet into a Windows desktop companion with a chat app called MomoTalk. The character roams the desktop and occasionally stops to talk. With Codex enabled, she can draw on recent tasks and conversations to offer a reminder or suggestion. Clicking a bubble or double-clicking the character opens MomoTalk so the conversation can continue. Qwen and Codex keep separate histories and drafts. The companion also shares its 3D model with a streaming workspace that tracks keyboard, mouse and facial movements for transparent OBS output.</span><span data-lang="zh" lang="zh">我基于 BApet 开发了 Windows 3D 桌宠和聊天应用「桃信」。小人会在桌面上四处走动，偶尔停下来，用气泡聊两句。接入 Codex 后，她还能根据最近的工作和对话主动提醒我，给出建议。点击气泡或双击桌宠就能打开桃信，接着刚才的话题聊。切换千问和 Codex 时，两边各自保留会话和草稿。配套的直播工作台支持键鼠联动、摄像头面捕和 OBS 透明输出。</span></p>
+    <div class="refs"><a href="https://github.com/zhx-997/dsh-himari-pet"><span data-lang="en" lang="en">Code</span><span data-lang="zh" lang="zh">源码</span></a><a href="https://github.com/zhx-997/dsh-himari-pet/blob/main/HimariLive/assets/motion.js"><span data-lang="en" lang="en">Documentation</span><span data-lang="zh" lang="zh">技术文档</span></a><a href="https://github.com/zhx-997/dsh-himari-pet#桃信"><span data-lang="en" lang="en">MomoTalk</span><span data-lang="zh" lang="zh">桃信说明</span></a></div>
+   </section>
+
     <section id="momotalk">
       <h2><span data-lang="en" lang="en">From a desktop bubble to a conversation</span><span data-lang="zh" lang="zh">从桌面气泡到桃信对话</span></h2>
       <p><span data-lang="en" lang="en">The character moves on her own. Drag to move her, click to hear a line if a local voice pack is installed, or double-click to continue in MomoTalk. With proactive messages enabled, Codex can suggest a follow-up to a recent task. Unread suggestions shrink into an envelope after 45 seconds.</span><span data-lang="zh" lang="zh">小人会在桌面上自动移动，也可以用鼠标拖到别处。单击会弹出台词，装上本地语音包后还会播放配音。开启 Codex 主动消息后，她会根据近期任务给出建议。气泡停留 45 秒后收成信封，点开就能继续聊。</span></p>
@@ -34,15 +51,7 @@
       <figcaption><span class="motion-label"><span data-lang="en" lang="en">A sample conversation in MomoTalk. The user types and sends a greeting and receives a reply.</span><span data-lang="zh" lang="zh">桃信对话示例。输入「你好」并发送，随后收到回复。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
     </figure>
     </section>
-    <section>
-      <h2><span data-lang="en" lang="en">The MomoTalk chat window</span><span data-lang="zh" lang="zh">桃信聊天窗口</span></h2>
-      <p><span data-lang="en" lang="en">The chat window can send a message to a local plugin over HTTP or talk to the Codex CLI through standard input and output.</span><span data-lang="zh" lang="zh">聊天窗口可以沿两条路径发送消息。一条通过本机 HTTP 接口连接插件，另一条通过标准输入和输出与 Codex CLI 通信。</span></p>
-      
-      <figure class="evidence">
-        <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/momotalk.svg" alt="桃信聊天窗口的两种本地通信路径" data-en="Two local communication paths for the MomoTalk chat window" data-english="/figures/momotalk-en.svg"></button>
-        <figcaption><span data-lang="en" lang="en">Dashed red arrows trace each reply back to the chat window.</span><span data-lang="zh" lang="zh">红色虚线标出回复返回聊天窗口的路径。</span></figcaption>
-      </figure>
-    </section>
+
     <section id="desktop">
       <h2><span data-lang="en" lang="en">Desktop roaming and reminders</span><span data-lang="zh" lang="zh">桌面漫游与主动提醒</span></h2>
       <figure class="motion">
@@ -70,14 +79,26 @@
       </div>
       <button type="button" id="pause-gestures" class="toggle-motion" hidden></button>
     </section>
-    <section class="technical">
+<section id="workings">
+      <h2><span data-lang="en" lang="en">The MomoTalk chat window</span><span data-lang="zh" lang="zh">桃信聊天窗口</span></h2>
+      <p><span data-lang="en" lang="en">The chat window can send a message to a local plugin over HTTP or talk to the Codex CLI through standard input and output.</span><span data-lang="zh" lang="zh">聊天窗口可以沿两条路径发送消息。一条通过本机 HTTP 接口连接插件，另一条通过标准输入和输出与 Codex CLI 通信。</span></p>
+      
+      <figure class="evidence">
+        <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/momotalk.svg" alt="桃信聊天窗口的两种本地通信路径" data-en="Two local communication paths for the MomoTalk chat window" data-english="/figures/momotalk-en.svg"></button>
+        <figcaption><span data-lang="en" lang="en">Dashed red arrows trace each reply back to the chat window.</span><span data-lang="zh" lang="zh">红色虚线标出回复返回聊天窗口的路径。</span></figcaption>
+      </figure>
+      
+    </section>
+
+
+<section id="facts" class="technical">
       <h2><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></h2>
       <dl class="spec"><div><dt><span data-lang="en" lang="en">Desktop</span><span data-lang="zh" lang="zh">桌面端</span></dt><dd><span data-lang="en" lang="en">Windows · PySide6, ModernGL</span><span data-lang="zh" lang="zh">Windows · PySide6、ModernGL</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Animation</span><span data-lang="zh" lang="zh">角色动画</span></dt><dd><span data-lang="en" lang="en">Skeletal retargeting · Two-bone IK</span><span data-lang="zh" lang="zh">骨骼动作重定向 · 双骨骼逆向运动学</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Interaction</span><span data-lang="zh" lang="zh">桌面交互</span></dt><dd><span data-lang="en" lang="en">Desktop roaming · 12 idle gestures · Click for dialogue, double-click for MomoTalk</span><span data-lang="zh" lang="zh">自动移动 · 12 个待机动作 · 单击说话，双击打开桃信</span></dd></div>
 <div><dt><span data-lang="en" lang="en">MomoTalk</span><span data-lang="zh" lang="zh">桃信</span></dt><dd><span data-lang="en" lang="en">Qwen and Codex keep separate histories and drafts. Codex can suggest actions based on recent work.</span><span data-lang="zh" lang="zh">千问与 Codex 独立保存对话和草稿。Codex 可根据近期任务主动给出建议。</span></dd></div></dl>
-    </section>
-  </article>
+    </section></div>
+ </article>
 </main>
 <dialog id="figure-view" aria-labelledby="figure-caption">
     <div class="modalTop">
@@ -88,6 +109,6 @@
     <div class="figure-scroll"><img alt=""></div>
     <p id="figure-caption"></p>
   </dialog>
-<footer><a href="/#pet">← <span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目列表</span></a><a href="https://github.com/zhx-997/dsh-himari-pet">GitHub ↗</a></footer>
+<footer class="case-wrap"><a href="/#pet">← <span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目列表</span></a><a href="https://github.com/zhx-997/dsh-himari-pet">GitHub ↗</a><a href="/research/modeling/"><span data-lang="en" lang="en">Next project</span><span data-lang="zh" lang="zh">下一个项目</span> →</a></footer>
 </body>
 </html>

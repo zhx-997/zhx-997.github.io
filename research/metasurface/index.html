@@ -11,21 +11,39 @@
 <link rel="stylesheet" href="/journey/article.css?v=motion5">
 <script src="/journey/motion.js?v=motion5" defer></script>
 <script src="/journey/article.js?v=motion5"></script>
+<link rel="stylesheet" href="/journey/case.css?v=silicon9">
+<script defer src="/journey/meta-lab.js?v=silicon9"></script>
+<script defer src="/journey/case.js?v=silicon9"></script>
 </head>
-<body class="paper">
-<header class="mast">
-  <a href="/#meta">← <span data-lang="en" lang="en">Haoxuan Zeng</span><span data-lang="zh" lang="zh">曾浩轩</span><span class="return"> / <span data-lang="en" lang="en">Selected Projects</span><span data-lang="zh" lang="zh">代表项目</span></span></a>
-  <button type="button" id="switch"><span data-lang="en" lang="en">中文</span><span data-lang="zh" lang="zh">English</span></button>
-</header>
+<body class="paper case" data-project="meta">
+<header class="site-bar"><div class="case-wrap">
+    <a class="brand" href="/">Haoxuan Zeng<span><span data-lang="en" lang="en">Microelectronics · Tongji University</span><span data-lang="zh" lang="zh">微电子 · 同济大学</span></span></a>
+    <nav><a href="/#projects"><span data-lang="en" lang="en">Projects</span><span data-lang="zh" lang="zh">项目</span></a><a href="/#experience"><span data-lang="en" lang="en">Experience</span><span data-lang="zh" lang="zh">科研经历</span></a><a href="/#publications"><span data-lang="en" lang="en">Research</span><span data-lang="zh" lang="zh">科研成果</span></a><a href="/#honors"><span data-lang="en" lang="en">Honors</span><span data-lang="zh" lang="zh">荣誉</span></a></nav>
+    <button type="button" id="switch"><span data-lang="en" lang="en">中文</span><span data-lang="zh" lang="zh">English</span></button>
+    <button type="button" id="case-print"><span data-lang="en" lang="en">Print</span><span data-lang="zh" lang="zh">打印</span></button>
+ </div></header>
 <main>
-  <article>
-    <h1><span data-lang="en" lang="en">MetaGen B2 · Optical Metasurface Inverse Design</span><span data-lang="zh" lang="zh">MetaGen B2 · 光学超表面逆设计</span></h1>
-    <p class="credit"><span data-lang="en" lang="en">Since December 2026 · In progress</span><span data-lang="zh" lang="zh">2026 年 12 月至今 · 进行中</span></p>
-    <p class="lead"><span data-lang="en" lang="en">I designed a multi-anchor truncated diffusion model for optical metasurface inverse design. I clustered existing unit-cell patterns by shape with K-means and used the 64 cluster centers as geometric anchors. Given an incident wavelength and a target power distribution, the model starts from the noisy anchors and generates 64 candidate patterns and their heights in two denoising steps. Across 10 design targets, the median speedup over a 100-step MetaGen baseline I trained from scratch was 46.03× for generation and 5.06× including screening and electromagnetic simulation.</span><span data-lang="zh" lang="zh">我设计了一套用于光学超表面逆设计的多锚点截断扩散模型。通过 K-means 对已有单元图案进行聚类，我选取了 64 个聚类中心作为几何锚点。给定入射波长和目标分光比例，模型从加噪后的锚点出发，经两步去噪生成 64 组候选图案及其高度。在 10 组分光目标上，相比自行训练的百步 MetaGen 基线，候选生成的中位加速比为 46.03 倍，计入筛选和电磁仿真后，全流程的中位加速比为 5.06 倍。</span></p>
-    <div class="refs"><a href="https://github.com/zhx-997/metasurface-anchor-diffusion"><span data-lang="en" lang="en">Code</span><span data-lang="zh" lang="zh">源码</span></a>
-      <a href="https://github.com/zhx-997/metasurface-anchor-diffusion/blob/main/docs/evaluation.md"><span data-lang="en" lang="en">Evaluation</span><span data-lang="zh" lang="zh">评估结果</span></a>
-      <a href="https://github.com/zhx-997/metasurface-anchor-diffusion/blob/main/docs/architecture.md"><span data-lang="en" lang="en">Architecture</span><span data-lang="zh" lang="zh">架构</span></a>
-      <a href="#film"><span data-lang="en" lang="en">Animation</span><span data-lang="zh" lang="zh">演示动图</span></a></div>
+ <article>
+  <div class="case-wrap">
+   <a class="all" href="/#meta">← <span data-lang="en" lang="en">All projects</span><span data-lang="zh" lang="zh">全部项目</span></a>
+   <div class="spread">
+    <div class="spread-title"><div class="eyebrow">METAGEN B2   /   SONGUNET   ·   RCWA</div>
+     <h1><span data-lang="en" lang="en">MetaGen B2, inverse design of optical metasurfaces</span><span data-lang="zh" lang="zh">MetaGen B2<br>光学超表面逆设计</span></h1><p class="credit"><span data-lang="en" lang="en">Since December 2026 · In progress</span><span data-lang="zh" lang="zh">2026 年 12 月至今 · 进行中</span></p>
+    </div>
+    <figure class="cover"><a href="#play" aria-label="METAGEN B2   /   SONGUNET   ·   RCWA"><img src="/figures/meta-relief.webp" alt="" fetchpriority="high"></a><figcaption><span data-lang="en" lang="en">An 800 nm example. The mask and height of candidate 38 define the repeating structure.</span><span data-lang="zh" lang="zh">800 nm 样本。由第 38 号候选的二值图案和高度重建周期阵列。</span></figcaption></figure>
+    <div class="prologue"><dl class="metrics"><div><dt>64</dt><dd><span data-lang="en" lang="en">Candidate unit cells per run</span><span data-lang="zh" lang="zh">每次生成的候选单元数</span></dd></div><div><dt>2</dt><dd><span data-lang="en" lang="en">Denoising steps per anchor</span><span data-lang="zh" lang="zh">每个锚点的去噪步数</span></dd></div><div><dt>46.03×</dt><dd><span data-lang="en" lang="en">Median speedup for candidate generation</span><span data-lang="zh" lang="zh">生成 64 个候选的中位加速比</span></dd></div><div><dt>5.06×</dt><dd><span data-lang="en" lang="en">Median speedup including screening and RCWA</span><span data-lang="zh" lang="zh">计入筛选与 RCWA 后的中位加速比</span></dd></div></dl><p class="summary"><span data-lang="en" lang="en">What surface could split light into a given pattern? I start from noisy geometric anchors learned by clustering existing designs. My model generates a binary mask and its height together.</span><span data-lang="zh" lang="zh">给定一种分光方式，怎样找到能实现它的微结构？我用已有图案的聚类中心作为几何锚点，让扩散模型从带噪声的锚点出发，同时生成单元图案和高度。</span></p>
+     <p class="scope"><span data-lang="en" lang="en">Median speedups across ten development targets, relative to a 100-step MetaGen baseline I trained.</span><span data-lang="zh" lang="zh">加速比取 10 组开发目标的中位数，对照为我自行训练的百步 MetaGen 基线。</span></p>
+     <div class="actions"><a href="#play"><span data-lang="en" lang="en">Play with it</span><span data-lang="zh" lang="zh">编辑一个单元</span></a><a href="#architecture"><span data-lang="en" lang="en">How it works</span><span data-lang="zh" lang="zh">工作原理</span></a><a href="#facts"><span data-lang="en" lang="en">Facts and checks</span><span data-lang="zh" lang="zh">参数与验证</span></a></div>
+    </div>
+   </div></div>
+  <div class="contents"><nav class="case-wrap" aria-label="Contents / 目录"><a href="#how"><span data-lang="en" lang="en">Overview</span><span data-lang="zh" lang="zh">项目概述</span></a><a href="#play"><span data-lang="en" lang="en">Unit cell</span><span data-lang="zh" lang="zh">编辑单元</span></a><a href="#meta-anchors"><span data-lang="en" lang="en">Anchors</span><span data-lang="zh" lang="zh">几何锚点</span></a><a href="#meta-screen"><span data-lang="en" lang="en">Screening</span><span data-lang="zh" lang="zh">候选筛选</span></a><a href="#meta-timing"><span data-lang="en" lang="en">Timing</span><span data-lang="zh" lang="zh">推理耗时</span></a><a href="#structure"><span data-lang="en" lang="en">Denoising</span><span data-lang="zh" lang="zh">两步去噪</span></a><a href="#relief"><span data-lang="en" lang="en">Array</span><span data-lang="zh" lang="zh">周期阵列</span></a><a href="#architecture"><span data-lang="en" lang="en">Architecture</span><span data-lang="zh" lang="zh">网络架构</span></a><a href="#workings"><span data-lang="en" lang="en">Simulation</span><span data-lang="zh" lang="zh">仿真对照</span></a><a href="#film"><span data-lang="en" lang="en">Animation</span><span data-lang="zh" lang="zh">动图</span></a><a href="#facts"><span data-lang="en" lang="en">Facts and checks</span><span data-lang="zh" lang="zh">参数与验证</span></a></nav></div>
+  <div class="case-wrap chapters"><section id="how" class="case-block">
+    <h2><span data-lang="en" lang="en">Project overview</span><span data-lang="zh" lang="zh">项目概述</span></h2>
+    <p><span data-lang="en" lang="en">I designed a multi-anchor truncated diffusion model for optical metasurface inverse design. I clustered existing unit-cell patterns by shape with K-means and used the 64 cluster centers as geometric anchors. Given an incident wavelength and a target power distribution, the model starts from the noisy anchors and generates 64 candidate patterns and their heights in two denoising steps. Across 10 design targets, the median speedup over a 100-step MetaGen baseline I trained from scratch was 46.03× for generation and 5.06× including screening and electromagnetic simulation.</span><span data-lang="zh" lang="zh">我设计了一套用于光学超表面逆设计的多锚点截断扩散模型。通过 K-means 对已有单元图案进行聚类，我选取了 64 个聚类中心作为几何锚点。给定入射波长和目标分光比例，模型从加噪后的锚点出发，经两步去噪生成 64 组候选图案及其高度。在 10 组分光目标上，相比自行训练的百步 MetaGen 基线，候选生成的中位加速比为 46.03 倍，计入筛选和电磁仿真后，全流程的中位加速比为 5.06 倍。</span></p>
+    <div class="refs"><a href="https://github.com/zhx-997/metasurface-anchor-diffusion"><span data-lang="en" lang="en">Code</span><span data-lang="zh" lang="zh">源码</span></a><a href="https://github.com/zhx-997/metasurface-anchor-diffusion/blob/main/docs/evaluation.md"><span data-lang="en" lang="en">Evaluation</span><span data-lang="zh" lang="zh">评估结果</span></a><a href="https://github.com/zhx-997/metasurface-anchor-diffusion/blob/main/docs/architecture.md"><span data-lang="en" lang="en">Architecture</span><span data-lang="zh" lang="zh">架构</span></a><a href="#film"><span data-lang="en" lang="en">Animation</span><span data-lang="zh" lang="zh">演示动图</span></a></div>
+   </section>
+<section id="play" data-lab="meta"></section>
+
     <section id="structure">
       <h2><span data-lang="en" lang="en">How the unit-cell pattern changes</span><span data-lang="zh" lang="zh">单元图案如何变化</span></h2>
       <p><span data-lang="en" lang="en">The animation follows anchor 38 at 800 nm. Each of the 4,096 pixels has a continuous value during denoising. At a threshold of 0.5, the first update changes 307 pixels and the second changes 1,251. The final mask assigns 2,006 pixels to silica and leaves the rest as air.</span><span data-lang="zh" lang="zh">以 800 nm 入射光下的 38 号锚点为例。去噪时，64 × 64 个像素各有一个连续值。以 0.5 为阈值对比相邻两帧，第一次去噪改变了 307 格，第二次改变了 1,251 格。最终有 2,006 格达到阈值，对应二氧化硅，其余位置为空气。</span></p>
@@ -67,7 +85,7 @@
       <figcaption><span class="motion-label"><span data-lang="en" lang="en">Two denoising steps turn anchor 38 into a unit-cell pattern and height.</span><span data-lang="zh" lang="zh">38 号锚点经过两次去噪，得到单元图案和高度。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
     </figure>
     </section>
-    <section>
+<section id="workings">
       <h2><span data-lang="en" lang="en">Diffraction at 800 nm</span><span data-lang="zh" lang="zh">800 nm 下的分光结果</span></h2>
       <p><span data-lang="en" lang="en">A forward model selects 13 of 64 candidates for rigorous coupled-wave analysis (RCWA). The left panel shows the target and the middle panel shows the simulation for candidate 38. Larger dots indicate more power in that direction.</span><span data-lang="zh" lang="zh">正向网络从 64 个候选中选出 13 个，我再用严格耦合波分析（RCWA）逐一仿真。图中对比了目标光斑和第 38 号结构的仿真光斑。圆点越大，该方向分到的功率越多。</span></p>
       
@@ -75,14 +93,17 @@
         <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/b2-comparison.svg" alt="目标透射功率、38 号结构仿真功率和偏差最大的五个级次" data-en="Target and simulated power for candidate 38, with the five largest deviations" data-english="/figures/b2-comparison-en.svg"></button>
         <figcaption><span data-lang="en" lang="en">At 800 nm the brightest spot is in the (1, −1) order in both the target and simulation. The right panel compares the power differences for five orders.</span><span data-lang="zh" lang="zh">波长为 800 nm 时，目标与仿真结果中功率最高的光斑都位于 (1, −1) 级。右图列出五个级次的功率差。</span></figcaption>
       </figure>
+      
     </section>
+
+
     <figure class="motion" id="film" data-loop="meta">
       <button type="button" class="enlarge" aria-haspopup="dialog">
         <img src="/figures/motion/meta-01.webp" loading="lazy" width="1120" height="630" alt="候选筛选与光路仿真" data-en="Candidate selection and simulated optical path">
       </button>
       <figcaption><span class="motion-label"><span data-lang="en" lang="en">Candidate selection and simulated optical path</span><span data-lang="zh" lang="zh">候选筛选与光路仿真</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
     </figure>
-    <section class="technical">
+<section id="facts" class="technical">
       <h2><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></h2>
       <dl class="spec"><div><dt><span data-lang="en" lang="en">Task</span><span data-lang="zh" lang="zh">输入与输出</span></dt><dd><span data-lang="en" lang="en">Wavelength and 49 power targets → 64 × 64 binary pattern and unit-cell height</span><span data-lang="zh" lang="zh">根据波长和 49 个衍射级次的目标透射功率，生成 64 × 64 二值图案和单元高度。</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Generation</span><span data-lang="zh" lang="zh">生成过程</span></dt><dd><span data-lang="en" lang="en">Truncated diffusion · 64 geometric anchors · Two denoising steps</span><span data-lang="zh" lang="zh">多锚点截断扩散 · 64 个几何锚点 · 两步去噪</span></dd></div>
@@ -90,8 +111,8 @@
 <div><dt><span data-lang="en" lang="en">Generation time</span><span data-lang="zh" lang="zh">候选生成耗时</span></dt><dd><span data-lang="en" lang="en">48.328 s → 1.048 s for 64 candidates · Median time across 10 targets</span><span data-lang="zh" lang="zh">生成 64 个候选的耗时中位数从 48.328 秒降至 1.048 秒。</span></dd></div>
 <div><dt><span data-lang="en" lang="en">End-to-end time</span><span data-lang="zh" lang="zh">全流程耗时</span></dt><dd><span data-lang="en" lang="en">65.138 s → 14.162 s including screening and RCWA · Median time across 10 targets</span><span data-lang="zh" lang="zh">含筛选与 RCWA 仿真，耗时中位数从 65.138 秒降至 14.162 秒。</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Timing protocol</span><span data-lang="zh" lang="zh">计时方法</span></dt><dd><span data-lang="en" lang="en">100-step EDM trained from scratch vs. two-step M2. Speedups are medians of paired runtime ratios for 10 targets, excluding model loading and warm-up.</span><span data-lang="zh" lang="zh">对照自行训练的百步 EDM 与两步 M2。每组取基线耗时与 M2 耗时之比，再取 10 组的中位数。计时排除加载和预热。</span></dd></div></dl>
-    </section>
-  </article>
+    </section></div>
+ </article>
 </main>
 <dialog id="figure-view" aria-labelledby="figure-caption">
     <div class="modalTop">
@@ -102,6 +123,6 @@
     <div class="figure-scroll"><img alt=""></div>
     <p id="figure-caption"></p>
   </dialog>
-<footer><a href="/#meta">← <span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目列表</span></a><a href="https://github.com/zhx-997/metasurface-anchor-diffusion">GitHub ↗</a></footer>
+<footer class="case-wrap"><a href="/#meta">← <span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目列表</span></a><a href="https://github.com/zhx-997/metasurface-anchor-diffusion">GitHub ↗</a><a href="/research/pressure/"><span data-lang="en" lang="en">Next project</span><span data-lang="zh" lang="zh">下一个项目</span> →</a></footer>
 </body>
 </html>

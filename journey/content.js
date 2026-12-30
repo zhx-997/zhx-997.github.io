@@ -54,6 +54,7 @@ window.addEventListener('pageshow',syncPreviews);
 motionPreference.addEventListener?.('change',()=>{motion=allowMotion();syncPreviews()});
 // Each project pairs an artifact with a view of how it works.
 function visuals(id,url){
+ if(id==='sensor')return '<div class="sensor-preview"><a href="'+url+'#play" aria-label="'+tr('三维结构','3D model')+'"><div data-sensor-cover></div></a><a href="'+url+'#readout"><img src="/figures/pressure-dips'+tr('','-en')+'.svg" loading="lazy" width="660" height="430" alt="'+tr('双模差分读出示意','Differential readout diagram')+'"></a></div>';
  const choices={
    kwt:[[tr('kwt-map.svg','kwt-map-en.svg'),'Stream72 · 整机布线与模块分布','Stream72 · SoC floorplan',1,'#routing'],['kwt-array.gif','4 × 16 乘加阵列','4 × 16 MAC array',1]],
    cpu:[[tr('cpu-flow.svg','cpu-flow-en.svg'),'六级参赛版 · 从 RTL 到时序检查','Six-stage competition core · RTL to timing checks',1,'#eda'],['cpu-system.gif','同一条加载指令的两条路径','A load through both pipelines',1,'#instruction']],
@@ -81,10 +82,11 @@ function renderProject(p){
  const {id,repo,demo,title,meta,description,result,movie}=p;
  const [date,...more]=pair(meta).split(' · ');
  const url=projectLink(p),number=String(projectCatalog.indexOf(p)+1).padStart(2,'0');
- const links=[href(url,tr('项目详情 →','Project details →'))];
+ const links=[href(url,tr('看它如何工作 →','See how it works →'))];
+ if(['cpu','kwt','distill','meta','sensor'].includes(id))links.push(href(url+'#play',id==='sensor'?tr('三维模型','3D model'):tr('交互演示','Play with it')));
  if(movie)links.push(href(url+'#film',tr('演示动图','Animation')));
  if(demo)links.push(href(demo+'?lang='+tr('zh','en'),tr('交互演示','Demo')));
- links.push(href(repo,tr('源码 ↗','Code ↗')));
+ if(repo)links.push(href(repo,tr('源码 ↗','Code ↗')));
  const emphasis={kwt:tr('3,368.48 项','3,368.48 tasks/s'),cpu:tr('20 条 RV32I 指令','20 RV32I instructions'),distill:tr('420 万参数','4.2-million-parameter'),meta:tr('46.03 倍','46.03×'),model:tr('17.12 米','17.12 m')};
  const summary=pair(description)+(result?tr('',' ')+pair(result):'');
  const copy=pair(p.abstract),text=emphasis[id]?copy.replace(emphasis[id],value=>'<strong>'+value+'</strong>'):copy;
@@ -97,10 +99,12 @@ function fillPage(){
  document.title=tr('Haoxuan Zeng 曾浩轩 · 同济大学','Haoxuan Zeng · Tongji University');
  $$('[data-en]').forEach(n=>{n.dataset.zh??=n.textContent;n.textContent=en?n.dataset.en:n.dataset.zh});
  $('#lang').textContent=tr('English','中文');$('#lang').lang=tr('en','zh-CN');$('#lang').setAttribute('aria-label',tr('Switch to English','切换至中文'));
- $('#intro-cpu').href=projectLink(byId.cpu)+'#instruction';
+ $('#sensor-title').href=projectLink(byId.sensor);
+ $('#intro-cpu').href=projectLink(byId.cpu);
  document.dispatchEvent(new Event('dive-language'));
  $('#work').innerHTML=projectCatalog.filter(p=>p.selected).map(renderProject).join('');
  $('#more-work').innerHTML=projectCatalog.filter(p=>!p.selected).map(renderProject).join('');
+ document.dispatchEvent(new Event('sensor-refresh'));
  bindPreviews();
  const honors=[['2026',tr('全国大学生集成电路创新创业大赛 · 叩持电子 SoC 赛道','China College IC Innovation Competition · SoC'),tr('省级二等奖','Provincial second prize')],['2026',tr('全球校园人工智能算法精英大赛 · AI + 医学','Global Campus AI Algorithm Competition · AI in Medicine'),tr('优胜奖','Merit award')],['2026',tr('全国大学生数学建模竞赛','China Undergraduate Mathematical Contest in Modeling'),tr('省级二等奖','Provincial second prize')],[tr('奖学金','Scholarships'),tr('中国中车株机奖学金','CRRC Zhuzhou Locomotive Scholarship'),''],['',tr('同济大学本科生二等奖学金','Tongji University Second-Class Undergraduate Scholarship'),'']];
  $('#awards').innerHTML=honors.map(a=>'<div class="brief"><span class="dates">'+a[0]+'</span><strong>'+a[1]+'</strong><span>'+a[2]+'</span></div>').join('');

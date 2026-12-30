@@ -93,6 +93,28 @@ const projectCatalog = [
     movie: ["800 nm 分光仿真","800 nm diffraction simulation"]
   },
   {
+    "id": "sensor",
+    "slug": "pressure",
+    "selected": true,
+    "title": [
+      "无源双模差分压力传感器",
+      "A Passive Dual-Mode Differential Pressure Sensor"
+    ],
+    "meta": [
+      "PIERS 2027 · 韩国大田 · 摘要已接收",
+      "PIERS 2027 · Daejeon, South Korea · Abstract accepted"
+    ],
+    "description": [
+      "用两个谐振频率的间距读取压力。",
+      "Pressure readout from the spacing of two resonances."
+    ],
+    "abstract": [
+      "单个谐振峰会随压力、温度和介质老化一起漂移。为了分辨压力引起的变化，我设计了一种带微金字塔 PDMS 间隔层的无源微波传感器。顶层两枚错位的铜开口环在同一线极化波照射下产生两个谐振。受压时，间隔层变薄，有效介电常数升高，高频谐振向低频移动，低频谐振相对稳定。取两个反射谷的频率差作为读数，可以抵消两者共同的频移。",
+      "Temperature drift and material aging can shift a single resonance much like pressure does. I designed a passive microwave sensor with a micro-pyramid PDMS spacer and two nested split rings. One linearly polarized wave excites both modes. Compression reduces the spacer thickness and increases its effective permittivity. The higher resonance shifts down while the lower one stays relatively stable. The separation between the two reflection dips rejects a shift shared by both modes."
+    ],
+    "facts": []
+  },
+  {
     slug: "pet",
     id: "pet",
     repo: "https://github.com/zhx-997/dsh-himari-pet",

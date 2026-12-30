@@ -87,14 +87,14 @@ const notes = {
 // Render a linkable, bilingual page at each project's existing address.
 module.exports = function article(p, {domain, text, esc}) {
   const {id,slug,title,meta,repo,report,proof,description,facts,movie}=p;
-  const note=notes[id];
+  const note=notes[id]||{};
   const both=a=>text(a[1],a[0]);
   const fig='/figures/'+note.image;
   const alt=note.alt;
   const url=domain+'/research/'+slug+'/';
   const intro=p.abstract||description;
   const link=(url,cn,en)=>'<a href="'+esc(url)+'">'+text(en,cn)+'</a>';
-  const resources=[link(id==='cpu'?repo+'/tree/main/seven':repo,id==='cpu'?'七级版源码':'源码',id==='cpu'?'Seven-stage code':'Code')];
+  const resources=!repo?[]:[link(id==='cpu'?repo+'/tree/main/seven':repo,id==='cpu'?'七级版源码':'源码',id==='cpu'?'Seven-stage code':'Code')];
   if(id==='distill')resources.push(link('https://www.ijcai.org/proceedings/2026/774','OrthKD 原论文','OrthKD paper'));
   if(id==='kwt')resources.push(link(repo+'/blob/main/CONTEST.md','参赛设计','Competition design'));
   if(proof)resources.push(link(repo+proof[2],proof[0],proof[1]));
@@ -139,7 +139,7 @@ module.exports = function article(p, {domain, text, esc}) {
   };
   const example=examples[id];
   const walkthrough=example?`
-    <section${id==='cpu'?' id="instruction"':''}>
+    <section${id==='cpu'?' id="instruction"':id==='model'?' id="coverage"':' id="array"'}>
       <h2>${text(example[1],example[0])}</h2>
       ${animation(example[2],example.slice(3),id==='model'?{height:548,english:'coverage-motion-en.svg'}:{})}
     </section>`:'';
@@ -187,7 +187,6 @@ module.exports = function article(p, {domain, text, esc}) {
     <section id="architecture">
       <h2>${text('Two teachers and one student','两个教师，一个学生')}</h2>
       <p>${text('ConvNeXt-Small supplies class scores and image features. PanDerm supplies features only. I added two linear heads to project the student’s 960 features to 768 dimensions and applied an orthogonality constraint between the two projections. The team submitted a single convolutional network for the competition.','ConvNeXt-Small 提供分类分数和图像特征，PanDerm 提供图像特征。我在学生网络上加了两个线性投影层，将 960 维特征分别映射到 768 维，并在两路投影之间加入正交约束。团队最终提交了单个卷积网络参赛。')}</p>
-      ${animation('derm-classifier.svg',['推理路径从皮肤镜图像开始，经过五层特征响应，最后输出两个类别的分数。','Five feature maps and the two class scores from the student network.'],{width:1120,height:528})}
     </section>`:id==='pet'?`
     <section id="momotalk">
       <h2>${text('From a desktop bubble to a conversation','从桌面气泡到桃信对话')}</h2>
@@ -205,6 +204,31 @@ module.exports = function article(p, {domain, text, esc}) {
   </dialog>`;
   const rows=facts.map(([key,value,cn,detail])=>'<div><dt>'+text(key,cn)+'</dt><dd>'+text(value,detail)+'</dd></div>').join('\n');
   const demo=movie?'\n    '+animation('motion/'+id+'-01.webp',note.demo,{loop:true}):'';
+  const ui=require('./case.cjs')(p,text,resources);
+  const {overview,play,layers}=ui;
+  function chapters(){
+   if(id==='sensor')return require('./sensor.cjs')({text,overview,play});
+   const workings=`<section id="workings">
+      <h2>${both(note.section)}</h2>
+      <p>${both(note.note)}</p>
+      ${id==='distill'?animation('derm-system.svg',['三个教师网络只在训练时参与，推理时保留学生网络及分类头。','Three teachers guide training. Inference keeps only the student and its classifier.'],{width:1120,height:528}):''}
+      ${illustration(fig,alt,note.caption,note.english)}
+      ${id==='distill'?animation('derm-classifier.svg',['赛后三教师原型导出的学生网络对硅胶仿体图像进行独立推理。图中显示五层特征响应和两类分数。','The student exported from the three-teacher prototype processes a silicone phantom image. The animation shows five feature maps and both class scores.'],{width:1120,height:528}):''}
+    </section>`;
+   const factsBlock=`<section id="facts" class="technical">
+      <h2>${text('Technical details','技术细节')}</h2>
+      <dl class="spec">${rows}</dl>
+    </section>`;
+   const story={
+     kwt:[play,layers,workings,walkthrough,gallery],
+     cpu:[play,layers,walkthrough,workings,process,gallery],
+     meta:[play,process,workings,gallery],
+     distill:[process,workings,play,gallery],
+     pet:[process,gestures,workings,gallery],
+     model:[workings,walkthrough,gallery]
+   }[id];
+   return [overview,...story,demo,factsBlock].join('\n')
+  }
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -217,32 +241,20 @@ module.exports = function article(p, {domain, text, esc}) {
 <link rel="stylesheet" href="/journey/profile.css?v=figures4">
 <link rel="stylesheet" href="/journey/article.css?v=motion5">
 ${movie?'<script src="/journey/motion.js?v=motion5" defer></script>\n':''}<script src="/journey/article.js?v=motion5"></script>${id==='cpu'?'\n<link rel="stylesheet" href="/journey/stack.css?v=stack1">\n<script src="/journey/stack.js?v=stack1" defer></script>':''}
+<link rel="stylesheet" href="/journey/case.css?v=silicon9">
+${ui.scripts}
 </head>
-<body class="paper">
-<header class="mast">
-  <a href="/#${id}">← ${text('Haoxuan Zeng','曾浩轩')}<span class="return"> / ${p.selected?text('Selected Projects','代表项目'):text('Other Projects','其他项目')}</span></a>
-  <button type="button" id="switch">${text('中文','English')}</button>
-</header>
+<body class="paper case" data-project="${id}">
+${ui.mast}
 <main>
-  <article>
-    <h1>${both(title)}</h1>
-    <p class="credit">${both(meta)}</p>
-    <p class="lead">${both(intro)}</p>
-    <div class="refs">${resources.join('\n      ')}</div>${process}
-    <section>
-      <h2>${both(note.section)}</h2>
-      <p>${both(note.note)}</p>
-      ${id==='distill'?animation('derm-system.svg',['三个教师网络只在训练时参与，推理时保留学生网络及分类头。','Three teachers guide training. Inference keeps only the student and its classifier.'],{width:1120,height:528}):''}
-      ${illustration(fig,alt,note.caption,note.english)}
-    </section>${walkthrough}${gallery}${gestures}${demo}
-    <section class="technical">
-      <h2>${text('Technical details','技术细节')}</h2>
-      <dl class="spec">${rows}</dl>
-    </section>
-  </article>
+ <article>
+  ${ui.hero}
+  ${ui.toc}
+  <div class="case-wrap chapters">${chapters()}</div>
+ </article>
 </main>
 ${viewer}
-<footer><a href="/#${id}">← ${text('Back to projects','返回项目列表')}</a><a href="${repo}">GitHub ↗</a></footer>
+${ui.footer}
 </body>
 </html>
 `;

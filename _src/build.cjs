@@ -124,7 +124,7 @@ function record({slug,id,repo,demo,title,meta,abstract,proof,movie}) {
   const movieLink = movie ? ['en','zh'].map(lang=>`<a data-lang="${lang}" lang="${lang}" href="/research/${slug}/?lang=${lang}#film">${lang==='zh'?'观看动画':'View animation'}${icon('external')}</a>`).join('') : '';
   const links = repo
     ? `<a href="/research/${slug}/">${text('Project page','项目简介')}</a><a href="${repo}">GitHub${icon('external')}</a>${recordLink}${demoLink}${movieLink}`
-    : movieLink;
+    : `<a href="/research/${slug}/">${text("Project page","项目介绍")}</a> <a href="/research/${slug}/#play">${text("3D model","三维模型")}</a>`;
   return `<article id="${slug}" class="project">
   ${alias}
   <div class="note">
@@ -184,5 +184,5 @@ for (const p of projects) {
   fs.mkdirSync(folder,{recursive:true});
   fs.writeFileSync(path.join(folder,'index.html'),article(p,{domain,text,esc}));
 }
-redirect('pressure','/#pressure','Haoxuan Zeng');
+
 redirect('publications','/#publications','Haoxuan Zeng');

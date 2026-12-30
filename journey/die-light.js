@@ -59,7 +59,7 @@ precision highp sampler2DArray;
 in vec3 P,N,base;
 in vec2 st;
 in vec4 m;
-uniform highp sampler2D wide,mid,detail;
+uniform highp sampler2D wide,mid,detail,marks;
 uniform highp sampler2D shadow;
 uniform mat4 lightVP;
 uniform float front,runner,radius;
@@ -97,29 +97,55 @@ vec3 silicon(vec3 v,vec3 n,vec3 r){
  float rad=max(abs(P.x),abs(P.z));
  vec3 a=mix(thick,finer,1.-smoothstep(34.,52.,rad));
  a=mix(a,local,1.-smoothstep(7.,10.8,rad));
- float lines=saturate(a.r*.73+.61*a.g+.36*a.b);
- float spec=dot(v,n),thin=dot(x,vec2(.0025,.0013));
- float phase=(1.3-spec)*1.65+thin*.60+.125*sin(.89*t-1.58);
- vec3 tint=.64+.36*cos(6.283*(vec3(.318,.542,.660)+phase));
- float slash=(r.x-.56*r.z-.475+.253*sin(t*.91-1.14));
- float glow=exp(-sq(slash/.143)),rim=exp(-sq((slash-.16)/.028));
- vec3 wires=vec3(.52,.64,.79)*a.r+vec3(.96,.53,.25)*a.g+vec3(.61,.65,.59)*a.b;
- vec3 shine=vec3(.075,.114,.159)+.5*room(r,.21);
- vec3 c=vec3(.0035,.011,.023)+wires*(.14+.78*tint)*shine;
- c+=.7*tint*lines*(.17+.75*glow)+vec3(1.4,1.24,1.1)*(glow*.57+rim*.089)*lines;
- c+=.018*room(r,.23);
- float deep=smoothstep(3.5,6.4,t);
- c+=.095*a.r*vec3(.84,.93,1.15)+a.g*vec3(.11,.10,.087);
- vec2 border=vec2(253.3475)-abs(P.xz-vec2(10.2375,-20.7875));
- float bead=min(border.x,border.y);
- if(bead<2.7)c=vec3(.07,.09,.112)+.17*room(r,.25)+vec3(.36)*exp(-sq((bead-2.2)/.42));
- 
- // Lower tracks carry cooler reflections as the focus approaches the top metal.
- vec3 bottom=vec3(.046,.078,.14)*a.r*(1.-a.g);
- vec3 middle=vec3(.37,.28,.17)*a.g;
- vec3 top=vec3(.91,.73,.45)*a.b;
- vec3 highlight=vec3(1.6,1.25,.88)*glow*(.42*a.g+.94*a.b);
- c=mix(c,(bottom+middle+top)*(.36+.77*room(r,.32))+highlight+vec3(.002,.005,.014),.76*deep);
+ // Different effective grating periods pick up different wavelengths as the die tilts.
+ vec2 q=x-vec2(10.2375,-20.7875);
+ float border=267.3475-max(abs(q.x),abs(q.y));
+ float wave=.0027*q.y+.0011*q.x+.18*sin(q.x*.011+.36*t)+.105*a.g+.095*a.r+.43*dot(n,v)+.17*sin(t*1.70)+.24;
+ vec3 shift=vec3(.07,.39,.73);
+ vec3 color=.63+.37*cos(6.283*(shift+wave));
+ vec3 flare=.62+.38*cos(6.283*(shift+.41+1.43*wave));
+ float reflection=exp(-sq((q.y*.0039+.4-.95*sin(t*.92-.2)-q.x*.0011)*1.75));
+ float s=clamp(.07+.96*a.r+.83*a.g+.43*a.b,0.,1.6);
+ vec3 c=vec3(.047,.046,.052)+(.014+.21*s)*color*color*(.4+1.58*reflection);
+ c+=vec3(.095,.093,.09)*s+.25*flare*(a.b+a.g*.66)+.04*reflection;
+ c+=a.r*a.g*.29*(.5+color)+vec3(.019,.017,.014)*s*s;
+ c+=.0035*(hash(floor(x*17.))-.5);
+ // Etched presentation frame. Only the interior samples real routing.
+ if(border<14.){
+   vec3 foil=.031+pow(color,vec3(1.6))*(.046+.145*reflection);
+   float rim=267.3475-max(abs(q.x),abs(q.y));
+   float seam=min(rim, (534.695-abs(q.x)-abs(q.y)-4.6)*.705);
+   float dots=1.-smoothstep(.02,.32,fwidth(P.x));
+   float mesh=step(.23,fract(q.x*4.6))*step(.23,fract(q.y*4.6));
+   foil*=mix(1.,.48+.86*mesh,dots);
+   if(seam>9.5)foil=vec3(.013,.015,.019);
+   if(seam>11.3)foil=vec3(.10,.11,.14)+.112*color+.04*cos(31.*seam);
+   if(seam<.5)foil*=.4;
+   vec2 word=vec2((q.x+265.3)/81.,(q.y-259.0)/6.75);
+   vec2 logo=vec2((q.x-225.5)/39.,(q.y+265.6)/6.75);
+   float a1=texture(marks,word*vec2(.971,.473)).a;
+   float a2=texture(marks,logo*vec2(.478,.473)+vec2(0.,.50)).a;
+   if(max(abs(word.x-.5),abs(word.y-.5))<.5)foil=mix(foil,vec3(.44,.445,.48),a1*.86);
+   if(max(abs(logo.x-.5),abs(logo.y-.5))<.5)foil=mix(foil,vec3(.37,.4,.415),a2*.86);
+   c=foil;
+ }
+ // Locations of predict.direction[0..7] in the seven-stage final DEF (micrometres).
+ float show=smoothstep(1.07,1.59,t)*(1.-smoothstep(2.56,2.98,t));
+ if(show>.0){
+   vec2 loc[8]=vec2[8](vec2(318.32,380.8),vec2(304.52,372.64),vec2(293.94,378.08),vec2(296.24,380.8),vec2(305.44,394.4),vec2(305.44,375.36),vec2(288.88,391.68),vec2(296.24,391.68));
+   vec2 pos=vec2(243.11+x.x,232.56-x.y);
+   float mark=1000.;
+   for(int i=0;i<8;i++){
+     vec2 ds=abs(pos-loc[i]-vec2(3.68,1.36))-vec2(3.68,1.36);
+     mark=min(mark,max(ds.x,ds.y));
+   }
+   float aa=max(.03,fwidth(pos.x)*.65);
+   float m=1.-smoothstep(-aa,aa,mark);
+   vec2 b=abs(pos-vec2(307.28,384.88))-vec2(26.,20.);
+   float frame=abs(max(b.x,b.y));
+   c=mix(c,vec3(.033,.029,.024),show*.56*(1.-smoothstep(0.,aa,max(b.x,b.y))));
+   c+=show*(m*vec3(1.55,.675,.066)+vec3(.76,.59,.33)*(1.-smoothstep(.52,.65+aa,frame)));
+ }
  return c;
 }
 void main(){
@@ -132,19 +158,13 @@ void main(){
  vec3 a=pow(base,vec3(2.2)),glow=vec3(0.);
  float sh=shadowPCF(n);
  if(kind==7.){
-  // Soft studio shadow under the die, with a short contact shadow.
-  vec2 q=abs(P.xz-vec2(10.2375,-20.7875)-vec2(9.,9.))-vec2(253.3475);
-  float edge=max(q.x,q.y);
-  float falloff=.14*exp(-.5*sq(max(edge,0.)/21.))+.26*exp(-.5*sq(max(edge+5.,0.)/7.));
-  float broad=.04*exp(-.5*sq(length(P.xz)/362.));
-  vec3 paper=vec3(.969,.966,.954)-vec3(falloff+broad);
-  frag=vec4(paper,.0);
+  frag=vec4(1.,1.,1.,0.);
   return;
  }
  if(kind==1.){
   vec3 sheet=silicon(v,n,r);
-  float macro=1.-smoothstep(1.3,5.4,t);
-  sheet=mix(sheet,pow(max(sheet,vec3(.0)),vec3(1.32))*vec3(.37,.42,.47),macro);
+  float macro=1.-smoothstep(5.4,6.21,t);
+  sheet=mix(sheet,pow(max(sheet,vec3(.0)),vec3(1.05))*vec3(1.04,1.03,1.025),macro);
   float e=smoothstep(6.27,7.66,t);
   vec3 floorColor=vec3(.037,.041,.047)+vec3(.035,.034,.033)*sh;
   vec3 c=mix(sheet,floorColor,e)*mix(1.,.39+.61*sh,e);
@@ -162,8 +182,8 @@ void main(){
  }else if(kind==2.||kind==3.){
   float b=noise(vec2((P.x+.019*P.z)*219.,(P.z+P.y)*15.));
   a*=.816+.096*grain+.165*b;
-  float mono=smoothstep(7.2,10.7,t);
-  a=mix(a,vec3(.65,.68,.71)*(.81+.19*grain),mono);
+  float mono=smoothstep(6.6,8.32,t);
+  a=mix(a,vec3(.76,.76,.76)*(.68+.32*grain),mono);
   rough+=.14*mono;
   rough+=b*.038;
   glow+=vec3(.31,.28,.235)*exp(-abs(cut)*125.)*.5;
@@ -192,7 +212,7 @@ void main(){
  c+=Fr*room(r,rough)*(.69-.17*rough)*(.35+.65*sh)*(.76+.24*n.y);
  if(kind==2.||kind==3.){
   float gray=dot(c,vec3(.27,.61,.12));
-  c=mix(c,vec3(gray)*vec3(.98,1.,1.03),.91*smoothstep(7.45,10.3,t));
+  c=mix(c,vec3(gray)*vec3(.98,1.,1.03),.91*smoothstep(6.6,8.32,t));
  }
  c+=glow;
  if((kind==2.||kind==3.)&&t<7.23)c=mix(silicon(v,n,r),c,smoothstep(6.23,7.23,t));
@@ -228,11 +248,11 @@ void main(){
  float z=distAt(uv),D=lens.y;
  if(texture(image,uv).a<.5){frag=vec4(texture(image,uv).rgb,1.);return;}
  float defocus=abs(1.-D/z)*lens.z;
- float blur=clamp(defocus*resolution.y*.0155,.60,resolution.y*.016);
+ float blur=clamp(defocus*resolution.y*.0065,.48,2.2);
  vec3 direction=Z+(uv.x-.5)*2.*X+(uv.y-.5-lens.w)*2.*Y;
  vec3 d=normalize(direction);
  vec4 prev=previous*vec4(eye+z*direction,1.);
- vec2 velocity=clamp(uv-(.5+.5*prev.xy/prev.w),vec2(-.008),vec2(.008));
+ vec2 velocity=vec2(0.);
  vec3 col=unpackAt(uv)*2.,bloom=vec3(0.);
  float total=2.,ao=0.;
  vec2 q=vec2(.354,.935);
@@ -254,7 +274,7 @@ void main(){
  }
  col/=total;
  col*=1.-min(.48,ao*.079);
- col+=bloom*.004;
+ col+=bloom*.0013;
  vec2 mid=uv-.5;
  col*=1.10-.39*dot(mid,mid);
  col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);
@@ -300,7 +320,7 @@ function makeLens(canvas){
   return uniform
  }
  const sun=program(vertex,depth),shade=program(vertex,surface),film=program(screen,post);
- shade.use({});shade.tex('shadow',0);shade.tex('wide',4);shade.tex('mid',5);shade.tex('detail',6);
+ shade.use({});shade.tex('shadow',0);shade.tex('wide',4);shade.tex('mid',5);shade.tex('detail',6);shade.tex('marks',7);
  film.use({});film.tex('image',2);film.tex('rangeMap',3);
  const scene=model(window.workshop.bench);
  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,scene.data,g.STATIC_DRAW);
@@ -323,6 +343,15 @@ function makeLens(canvas){
   g.texImage2D(flat,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,cn);
   g.generateMipmap(flat)
  }
+ // A rendering-only nameplate outside the active GDS region.
+ const type=document.createElement('canvas');type.width=1024;type.height=192;
+ const ink=type.getContext('2d');ink.fillStyle='#fff';
+ const glyphs={H:[17,17,17,31,17,17,17],A:[14,17,17,31,17,17,17],O:[14,17,17,17,17,17,14],X:[17,17,10,4,10,17,17],U:[17,17,17,17,17,17,14],N:[17,25,25,21,19,19,17],Z:[31,1,2,4,8,16,31],E:[31,16,16,30,16,16,31],G:[14,17,16,23,17,17,14],C:[14,17,16,16,16,17,14],P:[30,17,17,30,16,16,16],1:[4,12,4,4,4,4,14],7:[31,1,2,4,8,8,8]};
+ for(const [n,title] of ['HAOXUAN ZENG','CPU117'].entries())Array.from(title).forEach((c,i)=>{
+   (glyphs[c]||[]).forEach((v,j)=>{for(let a=0;a<5;a++)if(v&(16>>a))ink.fillRect((i*6+a)*14,n*96+j*13,14,13)})
+ });
+ create(flat,7,g.LINEAR_MIPMAP_LINEAR);
+ g.texImage2D(flat,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,type);g.generateMipmap(flat);
  const fb=g.FRAMEBUFFER;
  function check(){if(g.checkFramebufferStatus(fb)!==g.FRAMEBUFFER_COMPLETE)throw Error('Incomplete render target')}
  function attach(texture,n,w,h,depth){
@@ -339,7 +368,7 @@ function makeLens(canvas){
  let w,h;
  function draw(pass,trans,t){
   for(const {key,first,size} of scene.parts){
-   if(key==='mount'&&t>4.7||key.startsWith('trace')&&t<6.23)continue;
+   if(key==='mount'&&t>6.23||key.startsWith('trace')&&t<=6.23)continue;
    pass('object',identity);
    g.drawArrays(g.TRIANGLES,first,size)
   }

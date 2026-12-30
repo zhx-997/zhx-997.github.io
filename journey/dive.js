@@ -6,7 +6,14 @@
  const stage=get('.stage'),field=get('.field'),canvas=get('canvas'),still=get('.die-still');
  const legends=[...stage.querySelectorAll('.legend')],range=get('input'),ruler=get('.ruler');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const ends=[3.15,6.56,10.95,14.67,Infinity],stops=[0,4.55,7.8,12,16.9];
+ const ends=[1.25,2.94,5.39,12.7,Infinity],stops=[0,1.95,4.46,9.32,16.9];
+ const path=[[0,0],[2.5,1.24],[4.8,2.64],[7.5,4.1],[8.5,4.99],[10.2,6.4],[12.9,10],[14.8,13],[17,17]];
+ function lensAt(x) {
+   const n=path.findIndex(([k])=>x<=k);
+   if(n<1)return 0;
+   const [a,b]=path[n-1],[c,d]=path[n];
+   return b+(d-b)*(x-a)/(c-a);
+ }
  const clamp=n=>Math.min(Math.max(0,n),17);
  const language=()=>document.documentElement.lang==='en';
  let camera=null,index=-1,at=0,raf=0,settle=0,drag=null,last=-1,loaded=false,sharp=true,err=false;
@@ -44,21 +51,22 @@
    raf=0;
    const {travel,start}=size(),y=scrollY-start;
    if(!reduce.matches&&travel)at=clamp(y*17/travel);
-   const next=ends.findIndex(v=>at<v);
+   const cursor=lensAt(at),next=ends.findIndex(v=>cursor<v);
    if(next!==index){
-     index=next;
+     index=next;stage.dataset.scene=index;
      legends.forEach((node,i)=>{node.hidden=i!==index});
-     if(!camera)still.src='/figures/cpu117/view'+index+'.webp';
+     if(!camera)still.src='/figures/cpu117/die-shot-'+index+'.webp';
    }
    range.value=Math.round(at*100);
    range.style.setProperty('--pct',(at*100/17)+'%');
    range.setAttribute('aria-valuetext',legends[index].firstElementChild.textContent);
    if(!camera||y < -stage.clientHeight-50||y>travel+stage.clientHeight+45)return;
-   const t=reduce.matches?stops[index]:at;
+   const t=reduce.matches?stops[index]:cursor;
    if(Math.abs(last-t)<.001)return;
    last=t;
    try{
      const w=field.clientWidth,h=field.clientHeight;
+     if(!w||!h)return;
      const ratio=Math.min(devicePixelRatio||1,(sharp?1600:1080)/Math.max(w,h),Math.sqrt((sharp?1650000:760000)/(w*h)));
      const width=Math.round(w*ratio),height=Math.round(h*ratio);
      if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
@@ -110,7 +118,7 @@
    const dir={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[event.key];
    if(!dir)return;
    event.preventDefault();
-   go(reduce.matches?stops[Math.min(4,Math.max(0,index+dir))]:at+.35*dir)
+   go(reduce.matches?[0,3.8,8,12.4,16.9][Math.min(4,Math.max(0,index+dir))]:at+.35*dir)
  });
  window.addEventListener('scroll',()=>{if(!reduce.matches)request()},{passive:true});
  window.addEventListener('resize',()=>request(true));

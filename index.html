@@ -11,11 +11,11 @@
 <meta property="og:title" content="Haoxuan Zeng · 曾浩轩">
 <meta property="og:image" content="https://zhx-997.github.io/haoxuan-zeng.webp">
 <link rel="stylesheet" href="journey/profile.css?v=dive4">
-<link rel="stylesheet" href="/journey/intro.css?v=folio6">
+<link rel="stylesheet" href="/journey/intro.css?v=silicon9">
 <script src="/journey/forge.js" defer></script>
-<script src="/journey/die-geometry.js?v=dive4" defer></script>
-<script src="/journey/die-light.js?v=dive4" defer></script>
-<script src="/journey/dive.js?v=dive4" defer></script>
+<script src="/journey/die-geometry.js?v=silicon9" defer></script>
+<script src="/journey/die-light.js?v=silicon9" defer></script>
+<script src="/journey/dive.js?v=silicon9" defer></script>
 </head>
 <body id="top">
 <a href="#main" class="sr" data-en="Skip to content">跳至正文</a>
@@ -52,33 +52,33 @@
   </div>
 </section>
 <section class="dive" id="silicon" aria-label="CPU117 · 版图 / Layout">
-  <div class="stage">
+  <div class="stage" data-scene="0">
     <div class="field">
-      <img class="die-still" alt="" width="960" height="540" src="/figures/cpu117/view0.webp">
+      <img class="die-still" alt="" width="960" height="540" src="/figures/cpu117/die-shot-0.webp">
       <canvas aria-hidden="true"></canvas>
     </div>
-    <a class="skip" href="#projects" data-en="Skip to projects ↓">跳至项目 ↓</a>
+    <a class="skip" href="#projects" data-en="Skip">跳过</a>
     <div class="annotation">
       <div class="legend">
-        <h2>CPU117</h2>
-        <p data-en="I led the design of this RISC-V processor in TSMC 65 nm LP. This rendering shows my seven-stage redesign in SKY130.">这是我带队设计的 RISC-V 处理器。参赛版采用台积电 65 nm LP，图中是赛后七级版的 SKY130 版图。</p>
+        <h2 data-en="A CPU I designed">CPU117</h2>
+        <p data-en="CPU117 is a seven-stage RISC-V processor with 20 RV32I instructions and dynamic branch prediction.">这是我设计的七级流水线 RISC-V 处理器，支持 20 条 RV32I 指令，具备动态分支预测功能。</p>
       </div>
       <div class="legend" hidden>
-        <h2 data-en="Half a millimeter">半毫米见方</h2>
-        <p data-en="32,949 cells in 184 rows. Of these, 22,038 fill gaps between the others.">32,949 个单元排成 184 行，其中 22,038 个用来填补空隙。</p>
+        <h2 data-en="8 predictor entries">8 项分支预测表</h2>
+        <p data-en="Each highlighted flip-flop records whether the last branch in its entry was taken.">每一项用一个触发器记录上次是否跳转。图中亮起的就是这 8 个触发器。</p>
       </div>
       <div class="legend" hidden>
-        <h2 data-en="Five layers of wiring">五层布线</h2>
-        <p data-en="The wires follow the actual layout. I spaced the layers farther apart to show the paths between them.">走线取自原版图。图中拉开了层间距，露出连接上下两层的过孔。</p>
+        <h2 data-en="My name">我的名字</h2>
+        <p data-en="I signed the lower-left corner of the model.">我在模型的左下角签了名。</p>
       </div>
       <div class="legend" hidden>
-        <h2 data-en="One inverter">一个反相器</h2>
-        <p data-en="One of 209 in this layout. A 1 goes in and a 0 comes out, or vice versa.">这是 209 个反相器中的一个。输入 1，输出 0，反过来也一样。</p>
+        <h2 data-en="Five metal layers">五层金属互连</h2>
+        <p data-en="Wide tracks on top deliver power. Finer wires below carry signals between logic cells.">顶层的粗线为芯片供电。往下看，是连接逻辑单元的信号线。</p>
       </div>
       <div class="legend" hidden>
-        <h2 data-en="One transistor">一只晶体管</h2>
-        <p data-en="The gate, shown in orange, turns this transistor on and off.">橙色的细条是栅极，控制着这只晶体管的通断。</p>
-        <a id="intro-cpu" href="/research/riscv/?lang=zh#instruction" data-en="Follow a load instruction →">看一条加载指令如何执行 →</a>
+        <h2 data-en="One transistor">一个晶体管</h2>
+        <p data-en="The orange strip is the gate. This transistor belongs to the inverter that drives bit 31 of the memory-stage result.">橙色部分是栅极。这个晶体管所在的反相器输出访存结果的最高位。</p>
+        <a id="intro-cpu" href="/research/riscv/?lang=zh" data-en="See how it works →">看它如何工作 →</a>
       </div>
     </div>
     <div class="ruler" hidden><span></span><i></i></div>
@@ -128,7 +128,7 @@
 <section class="chapter" id="publications"><div class="wrap">
   <div class="heading"><h2 data-en="Research Outputs">科研成果</h2></div>
   <article class="pathrow" id="pressure"><div class="dates">PIERS 2027<br><span data-en="Daejeon, South Korea">韩国大田</span></div>
-    <div><h3 lang="en">A Passive Dual-Mode Differential Pressure Sensor Based on a Micro-Pyramid PDMS Spacer</h3>
+    <div><h3 lang="en"><a id="sensor-title" href="/research/pressure/">A Passive Dual-Mode Differential Pressure Sensor Based on a Micro-Pyramid PDMS Spacer</a></h3>
     <p><strong>Hao Xuan Zeng</strong>, Mei Song Tong <span class="accept" data-en="Abstract accepted">摘要已接收</span></p></div>
   </article>
 </div></section>
@@ -142,6 +142,7 @@
 </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Haoxuan Zeng</span><a href="https://github.com/zhx-997">GitHub</a><a href="https://zhx-997.github.io/likes/">Likes</a><a href="#top" data-en="Back to top">回到顶部</a></div></footer>
-<script src="journey/projects.js?v=folio6"></script>
-<script src="journey/content.js?v=folio6"></script>
+<script src="journey/projects.js?v=silicon9"></script>
+<script src="journey/content.js?v=silicon9"></script>
+<script src="/journey/sensor.js?v=silicon9"></script>
 </body></html>

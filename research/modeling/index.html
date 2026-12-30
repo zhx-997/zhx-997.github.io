@@ -10,21 +10,37 @@
 <link rel="stylesheet" href="/journey/profile.css?v=figures4">
 <link rel="stylesheet" href="/journey/article.css?v=motion5">
 <script src="/journey/article.js?v=motion5"></script>
+<link rel="stylesheet" href="/journey/case.css?v=silicon9">
+<script defer src="/journey/case.js?v=silicon9"></script>
 </head>
-<body class="paper">
-<header class="mast">
-  <a href="/#model">← <span data-lang="en" lang="en">Haoxuan Zeng</span><span data-lang="zh" lang="zh">曾浩轩</span><span class="return"> / <span data-lang="en" lang="en">Other Projects</span><span data-lang="zh" lang="zh">其他项目</span></span></a>
-  <button type="button" id="switch"><span data-lang="en" lang="en">中文</span><span data-lang="zh" lang="zh">English</span></button>
-</header>
+<body class="paper case" data-project="model">
+<header class="site-bar"><div class="case-wrap">
+    <a class="brand" href="/">Haoxuan Zeng<span><span data-lang="en" lang="en">Microelectronics · Tongji University</span><span data-lang="zh" lang="zh">微电子 · 同济大学</span></span></a>
+    <nav><a href="/#projects"><span data-lang="en" lang="en">Projects</span><span data-lang="zh" lang="zh">项目</span></a><a href="/#experience"><span data-lang="en" lang="en">Experience</span><span data-lang="zh" lang="zh">科研经历</span></a><a href="/#publications"><span data-lang="en" lang="en">Research</span><span data-lang="zh" lang="zh">科研成果</span></a><a href="/#honors"><span data-lang="en" lang="en">Honors</span><span data-lang="zh" lang="zh">荣誉</span></a></nav>
+    <button type="button" id="switch"><span data-lang="en" lang="en">中文</span><span data-lang="zh" lang="zh">English</span></button>
+    <button type="button" id="case-print"><span data-lang="en" lang="en">Print</span><span data-lang="zh" lang="zh">打印</span></button>
+ </div></header>
 <main>
-  <article>
-    <h1><span data-lang="en" lang="en">Radio Interference Localization and Search Planning for a Quadruped Robot</span><span data-lang="zh" lang="zh">无线电干扰源的快速自动定位与清除</span></h1>
-    <p class="credit"><span data-lang="en" lang="en">September 2026 · China Undergraduate Mathematical Contest in Modeling · Problem B · Provincial second prize</span><span data-lang="zh" lang="zh">2026 年 9 月 · 全国大学生数学建模竞赛 · B 题 · 省级二等奖</span></p>
-    <p class="lead"><span data-lang="en" lang="en">A quadruped robot measures radio bearings with an uncertainty of ±1° and must approach within 20 m for optical detection. For an omnidirectional source, we arranged seven stations to cover a circular search area with a radius of 1,800 m. We represented each bearing as a sector and intersected the sectors to bound the possible source locations. To minimize the farthest distance the sensor must cover, we placed the robot at the center of the smallest circle enclosing this region. With the first three observations in case C, this reduced the distance to the farthest vertex from 21.52 m at the midpoint of the longest side to 17.12 m, bringing the entire region within range.</span><span data-lang="zh" lang="zh">四足机器人需要先找到无线电干扰源，再靠近到 20 米以内用光学传感器确认位置。针对全向信号，我们在半径 1,800 米的圆形区域内布设七个测站，覆盖整个搜索区。考虑到测向误差为 ±1°，我们取多次测向扇区的交集，用最小覆盖圆的圆心作为探测点。在算例 C 中，前三次观测得到的候选区域是一个三角形。与停在最长边中点相比，采用圆心后，探测点到最远顶点的距离从 21.52 米降至 17.12 米，三个顶点都进入了探测范围。</span></p>
-    <div class="refs"><a href="https://github.com/zhx-997/CUMCM-2026-B"><span data-lang="en" lang="en">Code</span><span data-lang="zh" lang="zh">源码</span></a>
-      <a href="https://github.com/zhx-997/CUMCM-2026-B/blob/main/tex/report.tex"><span data-lang="en" lang="en">Documentation</span><span data-lang="zh" lang="zh">技术文档</span></a>
-      <a href="https://zhx-997.github.io/CUMCM-2026-B/"><span data-lang="en" lang="en">Interactive demo</span><span data-lang="zh" lang="zh">交互演示</span></a></div>
-    <section>
+ <article>
+  <div class="case-wrap">
+   <a class="all" href="/#model">← <span data-lang="en" lang="en">All projects</span><span data-lang="zh" lang="zh">全部项目</span></a>
+   <div class="spread">
+    <div class="spread-title"><div class="eyebrow">CUMCM 2026   /   PROBLEM B</div>
+     <h1><span data-lang="en" lang="en">Radio Interference Localization and Search Planning for a Quadruped Robot</span><span data-lang="zh" lang="zh">无线电干扰源的快速自动定位与清除</span></h1><p class="credit"><span data-lang="en" lang="en">September 2026 · China Undergraduate Mathematical Contest in Modeling · Problem B · Provincial second prize</span><span data-lang="zh" lang="zh">2026 年 9 月 · 全国大学生数学建模竞赛 · B 题 · 省级二等奖</span></p>
+    </div>
+    <figure class="cover"><a href="#workings" aria-label="CUMCM 2026   /   PROBLEM B"><img data-lang="zh" src="/figures/coverage-motion.svg" alt=""><img data-lang="en" src="/figures/coverage-motion-en.svg" alt=""></a><figcaption><span data-lang="en" lang="en">Seven stations cover a search area of radius 1,800 m.</span><span data-lang="zh" lang="zh">七个测站在半径 1,800 米的区域内巡测。</span></figcaption></figure>
+    <div class="prologue"><p class="summary"><span data-lang="en" lang="en">A robot must get within 20 m of a radio source to confirm it optically. We kept the bearing uncertainty on the map and used it to choose the next observation point.</span><span data-lang="zh" lang="zh">四足机器人要靠近干扰源 20 米以内，才能用光学传感器确认位置。我们把每次测向的误差保留在地图上，再决定下一步走到哪里。</span></p>
+     <p class="scope"><span data-lang="en" lang="en">In case C the smallest enclosing circle reduced the worst distance from 21.52 m to 17.12 m.</span><span data-lang="zh" lang="zh">算例 C 中，用最小覆盖圆的圆心作为探测点，最远顶点的距离从 21.52 米降到 17.12 米。</span></p>
+     <div class="actions"><a href="https://zhx-997.github.io/CUMCM-2026-B/"><span data-lang="en" lang="en">Open demo</span><span data-lang="zh" lang="zh">交互演示</span></a><a href="#how"><span data-lang="en" lang="en">How it works</span><span data-lang="zh" lang="zh">工作原理</span></a><a href="#facts"><span data-lang="en" lang="en">Facts and checks</span><span data-lang="zh" lang="zh">参数与验证</span></a></div>
+    </div>
+   </div></div>
+  <div class="contents"><nav class="case-wrap" aria-label="Contents / 目录"><a href="#how"><span data-lang="en" lang="en">Overview</span><span data-lang="zh" lang="zh">项目概述</span></a><a href="#workings"><span data-lang="en" lang="en">Observation point</span><span data-lang="zh" lang="zh">探测点</span></a><a href="#coverage"><span data-lang="en" lang="en">Seven stations</span><span data-lang="zh" lang="zh">七站覆盖</span></a><a href="#facts"><span data-lang="en" lang="en">Facts and checks</span><span data-lang="zh" lang="zh">参数与验证</span></a></nav></div>
+  <div class="case-wrap chapters"><section id="how" class="case-block">
+    <h2><span data-lang="en" lang="en">Project overview</span><span data-lang="zh" lang="zh">项目概述</span></h2>
+    <p><span data-lang="en" lang="en">A quadruped robot measures radio bearings with an uncertainty of ±1° and must approach within 20 m for optical detection. For an omnidirectional source, we arranged seven stations to cover a circular search area with a radius of 1,800 m. We represented each bearing as a sector and intersected the sectors to bound the possible source locations. To minimize the farthest distance the sensor must cover, we placed the robot at the center of the smallest circle enclosing this region. With the first three observations in case C, this reduced the distance to the farthest vertex from 21.52 m at the midpoint of the longest side to 17.12 m, bringing the entire region within range.</span><span data-lang="zh" lang="zh">四足机器人需要先找到无线电干扰源，再靠近到 20 米以内用光学传感器确认位置。针对全向信号，我们在半径 1,800 米的圆形区域内布设七个测站，覆盖整个搜索区。考虑到测向误差为 ±1°，我们取多次测向扇区的交集，用最小覆盖圆的圆心作为探测点。在算例 C 中，前三次观测得到的候选区域是一个三角形。与停在最长边中点相比，采用圆心后，探测点到最远顶点的距离从 21.52 米降至 17.12 米，三个顶点都进入了探测范围。</span></p>
+    <div class="refs"><a href="https://github.com/zhx-997/CUMCM-2026-B"><span data-lang="en" lang="en">Code</span><span data-lang="zh" lang="zh">源码</span></a><a href="https://github.com/zhx-997/CUMCM-2026-B/blob/main/tex/report.tex"><span data-lang="en" lang="en">Documentation</span><span data-lang="zh" lang="zh">技术文档</span></a><a href="https://zhx-997.github.io/CUMCM-2026-B/"><span data-lang="en" lang="en">Interactive demo</span><span data-lang="zh" lang="zh">交互演示</span></a></div>
+   </section>
+<section id="workings">
       <h2><span data-lang="en" lang="en">Choosing where to search</span><span data-lang="zh" lang="zh">测向后的搜索位置</span></h2>
       <p><span data-lang="en" lang="en">For a given observation point, the farthest point in the feasible polygon must be one of its vertices. We can therefore minimize the detection range needed by finding the smallest circle that contains all vertices. The figure compares two choices for case C.</span><span data-lang="zh" lang="zh">对任何给定的探测点，候选区域内距离它最远的位置一定出现在多边形顶点上。于是，选择探测点的问题可以转化为寻找一个半径最小、能盖住所有顶点的圆。下图对照了算例 C 的两种选择。</span></p>
       
@@ -32,8 +48,10 @@
         <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/geometry.svg" alt="最长边中点与最小覆盖圆圆心的定位误差比较" data-en="Longest-side midpoint and smallest enclosing circle" data-english="/figures/geometry-en.svg"></button>
         <figcaption><span data-lang="en" lang="en">The distance to the farthest vertex drops from 21.52 m to 17.12 m.</span><span data-lang="zh" lang="zh">最远顶点与机器人的距离从 21.52 米降到 17.12 米。</span></figcaption>
       </figure>
+      
     </section>
-    <section>
+
+    <section id="coverage">
       <h2><span data-lang="en" lang="en">Seven-station coverage</span><span data-lang="zh" lang="zh">全向干扰源的七站巡测</span></h2>
       <figure class="motion">
       <button type="button" class="enlarge" aria-haspopup="dialog">
@@ -42,14 +60,16 @@
       <figcaption><span class="motion-label"><span data-lang="en" lang="en">The robot starts at the center and visits six stations around it. The shaded area shows cumulative coverage, counting overlaps only once.</span><span data-lang="zh" lang="zh">机器人从圆心出发，依次经过外围六个测站。浅蓝色表示已覆盖区域，重叠部分只计一次。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
     </figure>
     </section>
-    <section class="technical">
+
+
+<section id="facts" class="technical">
       <h2><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></h2>
       <dl class="spec"><div><dt><span data-lang="en" lang="en">Contest</span><span data-lang="zh" lang="zh">赛题</span></dt><dd><span data-lang="en" lang="en">CUMCM 2026 · Problem B</span><span data-lang="zh" lang="zh">2026 年全国大学生数学建模竞赛 B 题</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Bearing uncertainty</span><span data-lang="zh" lang="zh">测向误差</span></dt><dd><span data-lang="en" lang="en">±1°</span><span data-lang="zh" lang="zh">±1°</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Omnidirectional search</span><span data-lang="zh" lang="zh">全向源搜索</span></dt><dd><span data-lang="en" lang="en">7 stations · 968.902 m covering radius</span><span data-lang="zh" lang="zh">七站布局 · 覆盖半径 968.902 米</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Localization</span><span data-lang="zh" lang="zh">定位结果</span></dt><dd><span data-lang="en" lang="en">Worst-case distance, 21.52 m to 17.12 m</span><span data-lang="zh" lang="zh">算例 C 最远距离由 21.52 米降至 17.12 米</span></dd></div></dl>
-    </section>
-  </article>
+    </section></div>
+ </article>
 </main>
 <dialog id="figure-view" aria-labelledby="figure-caption">
     <div class="modalTop">
@@ -60,6 +80,6 @@
     <div class="figure-scroll"><img alt=""></div>
     <p id="figure-caption"></p>
   </dialog>
-<footer><a href="/#model">← <span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目列表</span></a><a href="https://github.com/zhx-997/CUMCM-2026-B">GitHub ↗</a></footer>
+<footer class="case-wrap"><a href="/#model">← <span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目列表</span></a><a href="https://github.com/zhx-997/CUMCM-2026-B">GitHub ↗</a><a href="/research/kwt/"><span data-lang="en" lang="en">Next project</span><span data-lang="zh" lang="zh">下一个项目</span> →</a></footer>
 </body>
 </html>

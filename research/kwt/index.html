@@ -11,23 +11,41 @@
 <link rel="stylesheet" href="/journey/article.css?v=motion5">
 <script src="/journey/motion.js?v=motion5" defer></script>
 <script src="/journey/article.js?v=motion5"></script>
+<link rel="stylesheet" href="/journey/case.css?v=silicon9">
+<script defer src="/journey/kwt-lab.js?v=silicon9"></script>
+<script defer src="/journey/chip-stack.js?v=silicon9"></script>
+<script defer src="/journey/case.js?v=silicon9"></script>
 </head>
-<body class="paper">
-<header class="mast">
-  <a href="/#kwt">← <span data-lang="en" lang="en">Haoxuan Zeng</span><span data-lang="zh" lang="zh">曾浩轩</span><span class="return"> / <span data-lang="en" lang="en">Selected Projects</span><span data-lang="zh" lang="zh">代表项目</span></span></a>
-  <button type="button" id="switch"><span data-lang="en" lang="en">中文</span><span data-lang="zh" lang="zh">English</span></button>
-</header>
+<body class="paper case" data-project="kwt">
+<header class="site-bar"><div class="case-wrap">
+    <a class="brand" href="/">Haoxuan Zeng<span><span data-lang="en" lang="en">Microelectronics · Tongji University</span><span data-lang="zh" lang="zh">微电子 · 同济大学</span></span></a>
+    <nav><a href="/#projects"><span data-lang="en" lang="en">Projects</span><span data-lang="zh" lang="zh">项目</span></a><a href="/#experience"><span data-lang="en" lang="en">Experience</span><span data-lang="zh" lang="zh">科研经历</span></a><a href="/#publications"><span data-lang="en" lang="en">Research</span><span data-lang="zh" lang="zh">科研成果</span></a><a href="/#honors"><span data-lang="en" lang="en">Honors</span><span data-lang="zh" lang="zh">荣誉</span></a></nav>
+    <button type="button" id="switch"><span data-lang="en" lang="en">中文</span><span data-lang="zh" lang="zh">English</span></button>
+    <button type="button" id="case-print"><span data-lang="en" lang="en">Print</span><span data-lang="zh" lang="zh">打印</span></button>
+ </div></header>
 <main>
-  <article>
-    <h1><span data-lang="en" lang="en">KWT-1 Accelerator for the Hummingbird E203</span><span data-lang="zh" lang="zh">蜂鸟 E203 · KWT-1 关键词识别加速器</span></h1>
-    <p class="credit"><span data-lang="en" lang="en">Fall 2026 · Embedded Chip and System Design Contest · ASIC team lead</span><span data-lang="zh" lang="zh">2026 年秋 · 嵌入式大赛 ASIC 赛道 · 队长</span></p>
-    <p class="lead"><span data-lang="en" lang="en">I led the design of a fixed-point matrix accelerator for the Hummingbird E203 to compute the first linear layer in each feed-forward block of the KWT-1 keyword spotting model. Our competition design used an 8 × 16 multiply–accumulate array in SMIC 40 nm HVT. I worked on the MAC unit and used Synopsys VCS for SoC simulation and Design Compiler for synthesis and timing analysis. The design met a 150 MHz clock constraint. In post-contest work, Stream72 introduced grouped prefetching. Across 7,200 layer tasks from 600 inputs, simulated throughput was 3,368.48 tasks/s at 150 MHz. The highest per-layer normalized RMSE against the floating-point reference was 0.112%.</span><span data-lang="zh" lang="zh">我带队为蜂鸟 E203 处理器设计了定点矩阵加速电路，用于计算 KWT-1 关键词识别模型中前馈网络的第一层。参赛版采用中芯国际 40 nm HVT 工艺和 8 × 16 乘加阵列。我参与乘加单元设计，使用 Synopsys VCS 进行整机仿真，用 Design Compiler 完成逻辑综合和时序分析，满足 150 MHz 的时钟约束。赛后重构的 Stream72 采用分组预取。在 600 条输入、7,200 项单层任务的整机仿真中，按 150 MHz 折算，吞吐量为每秒 3,368.48 项，各层相对浮点参考的归一化均方根误差最高为 0.112%。</span></p>
-    <div class="refs"><a href="https://github.com/zhx-997/server5-10user"><span data-lang="en" lang="en">Code</span><span data-lang="zh" lang="zh">源码</span></a>
-      <a href="https://github.com/zhx-997/server5-10user/blob/main/CONTEST.md"><span data-lang="en" lang="en">Competition design</span><span data-lang="zh" lang="zh">参赛设计</span></a>
-      <a href="https://github.com/zhx-997/server5-10user/blob/main/analysis/stream72/README.md#固定任务的阵列对照"><span data-lang="en" lang="en">Throughput comparison</span><span data-lang="zh" lang="zh">吞吐量对照</span></a>
-      <a href="https://github.com/zhx-997/server5-10user/blob/main/soc/stream72/README.md"><span data-lang="en" lang="en">Documentation</span><span data-lang="zh" lang="zh">技术文档</span></a>
-      <a href="#film"><span data-lang="en" lang="en">Animation</span><span data-lang="zh" lang="zh">演示动图</span></a></div>
-    <section>
+ <article>
+  <div class="case-wrap">
+   <a class="all" href="/#kwt">← <span data-lang="en" lang="en">All projects</span><span data-lang="zh" lang="zh">全部项目</span></a>
+   <div class="spread">
+    <div class="spread-title"><div class="eyebrow">KWT-1   /   E203   ·   STREAM72</div>
+     <h1><span data-lang="en" lang="en">A KWT-1 accelerator for the Hummingbird E203</span><span data-lang="zh" lang="zh">蜂鸟 E203 · KWT‑1<br>关键词识别加速器</span></h1><p class="credit"><span data-lang="en" lang="en">Fall 2026 · Embedded Chip and System Design Contest · ASIC team lead</span><span data-lang="zh" lang="zh">2026 年秋 · 嵌入式大赛 ASIC 赛道 · 队长</span></p>
+    </div>
+    <figure class="cover"><a href="#layers" aria-label="KWT-1   /   E203   ·   STREAM72"><div data-chip-cover="kwt"></div></a><figcaption><span data-lang="en" lang="en">Stream72 system routing rendered from metal density in the Nangate45 layout.</span><span data-lang="zh" lang="zh">Stream72 整机布线。按 Nangate45 版图的金属密度重绘。</span></figcaption></figure>
+    <div class="prologue"><dl class="metrics"><div><dt>4 × 16</dt><dd><span data-lang="en" lang="en">Rows and columns of the MAC array</span><span data-lang="zh" lang="zh">行列并行的乘加阵列</span></dd></div><div><dt>7,200</dt><dd><span data-lang="en" lang="en">Layer tasks across 600 inputs and 12 layers</span><span data-lang="zh" lang="zh">600 条输入，每条计算 12 层</span></dd></div><div><dt>3,368.48</dt><dd><span data-lang="en" lang="en">Layer tasks/s including transfer and writeback</span><span data-lang="zh" lang="zh">每秒完成的单层任务，含传输与写回</span></dd></div><div><dt>0.112%</dt><dd><span data-lang="en" lang="en">Highest normalized RMSE across layers</span><span data-lang="zh" lang="zh">各层归一化均方根误差的最大值</span></dd></div></dl><p class="summary"><span data-lang="en" lang="en">I led the design of a fixed-point matrix accelerator for the E203. In Stream72, I grouped the transfers so the array can work on one group while the next moves into SRAM.</span><span data-lang="zh" lang="zh">我带队设计了蜂鸟 E203 的定点矩阵加速电路。赛后重构时，我把数据按组装入 SRAM，让阵列在下一组数据传输时计算当前这一组。</span></p>
+     <p class="scope"><span data-lang="en" lang="en">Stream72 system simulation at an assumed 150 MHz. The error compares layer outputs against a floating-point reference.</span><span data-lang="zh" lang="zh">数据来自 Stream72 整机仿真，按 150 MHz 折算。误差衡量单层定点输出与浮点参考的差异。</span></p>
+     <div class="actions"><a href="#play"><span data-lang="en" lang="en">Play with it</span><span data-lang="zh" lang="zh">试算一个点积</span></a><a href="#layers"><span data-lang="en" lang="en">3D layout</span><span data-lang="zh" lang="zh">三维版图</span></a><a href="#facts"><span data-lang="en" lang="en">Facts and checks</span><span data-lang="zh" lang="zh">参数与验证</span></a></div>
+    </div>
+   </div></div>
+  <div class="contents"><nav class="case-wrap" aria-label="Contents / 目录"><a href="#how"><span data-lang="en" lang="en">Overview</span><span data-lang="zh" lang="zh">项目概述</span></a><a href="#play"><span data-lang="en" lang="en">MAC array</span><span data-lang="zh" lang="zh">乘加阵列</span></a><a href="#layers"><span data-lang="en" lang="en">3D layout</span><span data-lang="zh" lang="zh">三维版图</span></a><a href="#workings"><span data-lang="en" lang="en">Prefetching</span><span data-lang="zh" lang="zh">分组预取</span></a><a href="#routing"><span data-lang="en" lang="en">Floorplan</span><span data-lang="zh" lang="zh">模块分布</span></a><a href="#film"><span data-lang="en" lang="en">Animation</span><span data-lang="zh" lang="zh">动图</span></a><a href="#facts"><span data-lang="en" lang="en">Facts and checks</span><span data-lang="zh" lang="zh">参数与验证</span></a></nav></div>
+  <div class="case-wrap chapters"><section id="how" class="case-block">
+    <h2><span data-lang="en" lang="en">Project overview</span><span data-lang="zh" lang="zh">项目概述</span></h2>
+    <p><span data-lang="en" lang="en">I led the design of a fixed-point matrix accelerator for the Hummingbird E203 to compute the first linear layer in each feed-forward block of the KWT-1 keyword spotting model. Our competition design used an 8 × 16 multiply–accumulate array in SMIC 40 nm HVT. I worked on the MAC unit and used Synopsys VCS for SoC simulation and Design Compiler for synthesis and timing analysis. The design met a 150 MHz clock constraint. In post-contest work, Stream72 introduced grouped prefetching. Across 7,200 layer tasks from 600 inputs, simulated throughput was 3,368.48 tasks/s at 150 MHz. The highest per-layer normalized RMSE against the floating-point reference was 0.112%.</span><span data-lang="zh" lang="zh">我带队为蜂鸟 E203 处理器设计了定点矩阵加速电路，用于计算 KWT-1 关键词识别模型中前馈网络的第一层。参赛版采用中芯国际 40 nm HVT 工艺和 8 × 16 乘加阵列。我参与乘加单元设计，使用 Synopsys VCS 进行整机仿真，用 Design Compiler 完成逻辑综合和时序分析，满足 150 MHz 的时钟约束。赛后重构的 Stream72 采用分组预取。在 600 条输入、7,200 项单层任务的整机仿真中，按 150 MHz 折算，吞吐量为每秒 3,368.48 项，各层相对浮点参考的归一化均方根误差最高为 0.112%。</span></p>
+    <div class="refs"><a href="https://github.com/zhx-997/server5-10user"><span data-lang="en" lang="en">Code</span><span data-lang="zh" lang="zh">源码</span></a><a href="https://github.com/zhx-997/server5-10user/blob/main/CONTEST.md"><span data-lang="en" lang="en">Competition design</span><span data-lang="zh" lang="zh">参赛设计</span></a><a href="https://github.com/zhx-997/server5-10user/blob/main/analysis/stream72/README.md#固定任务的阵列对照"><span data-lang="en" lang="en">Throughput comparison</span><span data-lang="zh" lang="zh">吞吐量对照</span></a><a href="https://github.com/zhx-997/server5-10user/blob/main/soc/stream72/README.md"><span data-lang="en" lang="en">Documentation</span><span data-lang="zh" lang="zh">技术文档</span></a><a href="#film"><span data-lang="en" lang="en">Animation</span><span data-lang="zh" lang="zh">演示动图</span></a></div>
+   </section>
+<section id="play" data-lab="kwt"></section>
+<section id="layers" data-chip="kwt"></section>
+<section id="workings">
       <h2><span data-lang="en" lang="en">Stream72 · Overlapping transfer and computation</span><span data-lang="zh" lang="zh">赛后重构 · 分组预取</span></h2>
       <p><span data-lang="en" lang="en">The original schedule delayed the first read until the last input arrived in shared SRAM. Stream72 tracks readiness for each group. The array can read a complete group while the loader writes the remaining inputs. This raised throughput by 48.19% across 24 fixed tasks on the same 4 × 16 array.</span><span data-lang="zh" lang="zh">原方案先把数据全部写入共享 SRAM，再启动乘加阵列。Stream72 按组记录哪些数据已经写完。只要当前计算所需的数据已经就绪，阵列就可以发起读取，其余数据继续写入。在同一 4 × 16 阵列的 24 项固定任务上，分组预取使吞吐量提高了 48.19%。</span></p>
       
@@ -35,8 +53,10 @@
         <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/schedule.svg" alt="Stream72 两种装载策略的周期对照" data-en="Stream72 load and compute schedule under two loading policies"></button>
         <figcaption><span data-lang="en" lang="en">Layer 0 of the worst test set. The first read moved from cycle 30,392 to cycle 6,241, saving 21,455 cycles for this layer.</span><span data-lang="zh" lang="zh">以 worst 测试集第 0 层为例，首次读取从第 30,392 拍提前到第 6,241 拍，整层节省了 21,455 个周期。</span></figcaption>
       </figure>
+      
     </section>
-    <section>
+
+    <section id="array">
       <h2><span data-lang="en" lang="en">Multiply–accumulate array</span><span data-lang="zh" lang="zh">乘加阵列</span></h2>
       <figure class="motion">
       <button type="button" class="enlarge" aria-haspopup="dialog">
@@ -45,6 +65,7 @@
       <figcaption><span class="motion-label"><span data-lang="en" lang="en">Four inputs and sixteen weights produce 64 products in parallel. The curve traces the first dot product as it accumulates to 2,637,310.</span><span data-lang="zh" lang="zh">4 行输入与 16 列权重并行相乘。曲线显示第一个点积的累加过程，最终结果为 2,637,310。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
     </figure>
     </section>
+
     <section class="layout-figures kwt" id="routing">
       <h2><span data-lang="en" lang="en">Routing and pin detail after the redesign</span><span data-lang="zh" lang="zh">赛后版的整机布线与引脚局部</span></h2>
       <div class="sheets">
@@ -58,13 +79,14 @@
       </figure>
       </div>
     </section>
+
     <figure class="motion" id="film" data-loop="kwt">
       <button type="button" class="enlarge" aria-haspopup="dialog">
         <img src="/figures/motion/kwt-01.webp" loading="lazy" width="1120" height="630" alt="语音输入、数据装载与关键词识别" data-en="From speech input to keyword prediction">
       </button>
       <figcaption><span class="motion-label"><span data-lang="en" lang="en">From speech input to keyword prediction</span><span data-lang="zh" lang="zh">语音输入、数据装载与关键词识别</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
     </figure>
-    <section class="technical">
+<section id="facts" class="technical">
       <h2><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></h2>
       <dl class="spec"><div><dt><span data-lang="en" lang="en">Competition</span><span data-lang="zh" lang="zh">参赛版</span></dt><dd><span data-lang="en" lang="en">SMIC 40 nm HVT · VCS simulation and Design Compiler (DC) synthesis</span><span data-lang="zh" lang="zh">SMIC 40 nm HVT · VCS 整机仿真、Design Compiler（DC）综合</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Competition timing</span><span data-lang="zh" lang="zh">参赛版时序</span></dt><dd><span data-lang="en" lang="en">8 × 16 MAC array · Met 150 MHz setup and hold constraints at synthesis</span><span data-lang="zh" lang="zh">8 × 16 乘加阵列，综合后在 150 MHz 约束下通过建立和保持时间检查。</span></dd></div>
@@ -75,8 +97,8 @@
 <div><dt><span data-lang="en" lang="en">Numerical accuracy</span><span data-lang="zh" lang="zh">赛后版计算精度</span></dt><dd><span data-lang="en" lang="en">600 inputs across 12 layers · Highest per-layer NRMSE vs. floating point was 0.111691%, at layer 4.</span><span data-lang="zh" lang="zh">600 条输入逐层与浮点参考比较，12 层中第 4 层的归一化均方根误差最大，为 0.111691%。</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Energy estimate</span><span data-lang="zh" lang="zh">能耗估算</span></dt><dd><span data-lang="en" lang="en">31.45% less energy per task with prefetching on the 4 × 16 array, estimated from gate-level switching activity across 24 fixed tasks</span><span data-lang="zh" lang="zh">4 × 16 阵列上，按 24 项固定任务的门级开关活动估算，分组预取使单任务能耗降低 31.45%</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Stream72 RTL</span><span data-lang="zh" lang="zh">赛后版 RTL 验证</span></dt><dd><span data-lang="en" lang="en">7,200 tasks · 91,238,400 output words matched the reference</span><span data-lang="zh" lang="zh">7,200 项任务，91,238,400 个输出字与参考值逐一相符</span></dd></div></dl>
-    </section>
-  </article>
+    </section></div>
+ </article>
 </main>
 <dialog id="figure-view" aria-labelledby="figure-caption">
     <div class="modalTop">
@@ -87,6 +109,6 @@
     <div class="figure-scroll"><img alt=""></div>
     <p id="figure-caption"></p>
   </dialog>
-<footer><a href="/#kwt">← <span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目列表</span></a><a href="https://github.com/zhx-997/server5-10user">GitHub ↗</a></footer>
+<footer class="case-wrap"><a href="/#kwt">← <span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目列表</span></a><a href="https://github.com/zhx-997/server5-10user">GitHub ↗</a><a href="/research/riscv/"><span data-lang="en" lang="en">Next project</span><span data-lang="zh" lang="zh">下一个项目</span> →</a></footer>
 </body>
 </html>

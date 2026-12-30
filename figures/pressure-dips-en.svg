@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 430">
+<rect width="660" height="430" fill="#fff"/>
+<g font-family="Arial,Microsoft YaHei,sans-serif" fill="#25333d" font-size="19">
+<text x="50" y="47" font-size="23" font-weight="600">Differential readout</text>
+<text x="601" y="47" text-anchor="end" fill="#586469">Schematic</text>
+<path d="M50 66H603" stroke="#b4bdbe"/>
+<path d="M51 111V350H604" stroke="#89989b" fill="none" stroke-width="1.5"/>
+<text x="51" y="95">Reflection amplitude</text>
+<text x="604" y="391" text-anchor="end">Frequency →</text>
+<path d="M60 138H102C165 138 142 292 174 292S185 138 246 138H433C494 138 473 292 505 292S516 138 577 138H598" fill="none" stroke="#a1abad" stroke-dasharray="6 6" stroke-width="3"/>
+<path d="M60 138H102C165 138 142 292 174 292S185 138 246 138H330C391 138 370 292 402 292S413 138 474 138H598" fill="none" stroke="#1d4d59" stroke-width="4"/>
+<path d="M439 234H492M447 227L439 234 447 241" stroke="#ad5429" stroke-width="2.5" fill="none"/>
+<text x="466" y="217" fill="#ad5429" text-anchor="middle" font-size="17">Pressure</text>
+<circle cx="174" cy="292" r="6" fill="#1d4d59"/><circle cx="402" cy="292" r="6" fill="#ad5429"/>
+<text x="174" y="325" text-anchor="middle">Reference</text><text x="402" y="325" text-anchor="middle">Sensing</text>
+<path d="M195 269V281M195 275H381M381 269V281" stroke="#263c43" fill="none" stroke-width="1.5"/>
+<text x="288" y="260" text-anchor="middle" font-family="Georgia,serif" font-size="26">Δf</text>
+</g></svg>
