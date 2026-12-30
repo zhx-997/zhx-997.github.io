@@ -52,28 +52,42 @@ document.addEventListener('visibilitychange',syncPreviews);
 
 window.addEventListener('pageshow',syncPreviews);
 motionPreference.addEventListener?.('change',()=>{motion=allowMotion();syncPreviews()});
+// Each project pairs an artifact with a view of how it works.
+function visuals(id,url){
+ const choices={
+   kwt:[['routing.png','Stream72 · 整机布线','Stream72 · SoC routing'],['kwt-array.gif','4 × 16 乘加阵列','4 × 16 MAC array',1]],
+   cpu:[['cpu117-wiring.svg','七级版 · 五层金属互连','Seven-stage core · Metal stack'],['cpu-system.gif','同一条加载指令的两条路径','A load through both pipelines',1,'#instruction']],
+   distill:[['motion/distill-thumb.webp','皮肤镜工作站仿真','Simulated dermoscopy workstation',1,'#film'],['derm-system.svg','学生网络与三教师蒸馏','Student and three teachers',1,'#architecture']],
+   meta:[['motion/meta-thumb.webp','800 nm 分光仿真','Diffraction at 800 nm',1,'#film'],['meta-system.gif','多锚点条件扩散架构','Multi-anchor diffusion',1,'#architecture']],
+   pet:[['pet.webp','桌宠与待机动作','Desktop companion',1],['momotalk.png','桃信 · 对话示例','MomoTalk · Example conversation',0,'#momotalk']],
+   model:[[tr('geometry.svg','geometry-en.svg'),'探测点的选择','Choosing an observation point'],[tr('coverage-motion.svg','coverage-motion-en.svg'),'七站巡测路线','Seven-station coverage',1]]
+ };
+ return '<div class="project-visuals">'+choices[id].map(([src,zh,eng,motion,hash])=>{
+  const label=tr(zh,eng);
+  return '<figure><a class="showcase" href="'+url+(hash||'')+'" aria-label="'+label+'"><img class="'+(motion?'animation':'drawing')+'" src="/figures/'+src+'" loading="lazy" decoding="async" alt="'+label+'">'+(motion?'<canvas hidden aria-hidden="true"></canvas>':'')+'</a><figcaption>'+label+'</figcaption></figure>'
+ }).join('')+'</div>'
+}
 function renderProject(p){
  const {id,repo,demo,title,meta,description,result,movie}=p;
  const [date,...more]=pair(meta).split(' · ');
- const url=projectLink(p);
- const links=[href(url,tr('项目简介','Project page'))];
+ const url=projectLink(p),number=String(projectCatalog.indexOf(p)+1).padStart(2,'0');
+ const links=[href(url,tr('项目详情 →','Project details →'))];
  if(movie)links.push(href(url+'#film',tr('演示动图','Animation')));
- if(demo)links.push(href(demo+'?lang='+tr('zh','en'),tr('演示','Demo')));
- links.push(href(repo,tr('源码','Code')));
- const head='<h3>'+href(url,pair(title))+'</h3>';
- const source={cpu:'cpu-system.gif',kwt:'kwt-array.gif',pet:'hands.webp',model:tr('coverage-motion.svg','coverage-motion-en.svg'),distill:'motion/distill-thumb.webp',meta:'motion/meta-thumb.webp'}[id];
- const icon='<a class="showcase" href="'+url+'" aria-label="'+pair(title)+tr(' · 项目简介',' · Project page')+'"><img class="animation" loading="lazy" alt="" src="/figures/'+source+'"><canvas hidden aria-hidden="true"></canvas></a>';
- const emphasis={kwt:'48.19%',cpu:tr('23 组测试','23 tests'),distill:tr('420 万参数','4.2-million-parameter'),meta:'53.84%',model:tr('17.12 米','17.12 m'),pet:tr('478 个面部关键点','478 facial landmarks')};
+ if(demo)links.push(href(demo+'?lang='+tr('zh','en'),tr('交互演示','Demo')));
+ links.push(href(repo,tr('源码 ↗','Code ↗')));
+ const emphasis={kwt:tr('3,368.48 项','3,368.48 tasks/s'),cpu:tr('20 条 RV32I 指令','20 RV32I instructions'),distill:tr('420 万参数','4.2-million-parameter'),meta:tr('46.03 倍','46.03×'),model:tr('17.12 米','17.12 m')};
  const summary=pair(description)+(result?tr('',' ')+pair(result):'');
- const text=pair(p.abstract).replace(emphasis[id],value=>'<strong>'+value+'</strong>');
- return '<article class="feature" id="'+id+'">'+icon+'<div class="project-copy"><div class="title-row">'+head+'<span class="project-date">'+date+'</span></div><div class="byline" data-date="'+date+'">'+more.map(s=>/优胜奖|二等奖|Merit award|second prize/.test(s)?'<strong class="prize">'+s+'</strong>':'<span>'+s+'</span>').join(' · ')+'</div><p class="project-abstract">'+text+'</p><p class="for-print">'+summary+'</p><div class="refs">'+links.join('')+'</div></div></article>'
+ const copy=pair(p.abstract),text=emphasis[id]?copy.replace(emphasis[id],value=>'<strong>'+value+'</strong>'):copy;
+ const credit=more.map(s=>/优胜奖|二等奖|Merit award|second prize/.test(s)?'<strong class="prize">'+s+'</strong>':'<span>'+s+'</span>').join(' · ');
+ return '<article class="feature" id="'+id+'"><div class="project-header"><span class="serial" aria-hidden="true">'+number+'</span><div class="title-row"><h3>'+href(url,pair(title))+'</h3><span class="project-date">'+date+'</span></div><div class="byline" data-date="'+date+'">'+credit+'</div></div>'+
+   visuals(id,url)+'<div class="project-copy"><p class="project-abstract">'+text+'</p><p class="for-print">'+summary+'</p><div class="refs">'+links.join('')+'</div></div></article>'
 }
 function fillPage(){
  document.documentElement.lang=en?'en':'zh-CN';
  document.title=tr('Haoxuan Zeng 曾浩轩 · 同济大学','Haoxuan Zeng · Tongji University');
  $$('[data-en]').forEach(n=>{n.dataset.zh??=n.textContent;n.textContent=en?n.dataset.en:n.dataset.zh});
  $('#lang').textContent=tr('English','中文');$('#lang').lang=tr('en','zh-CN');$('#lang').setAttribute('aria-label',tr('Switch to English','切换至中文'));
- $('#intro-cpu').href=projectLink(byId.cpu);
+ $('#intro-cpu').href=projectLink(byId.cpu)+'#instruction';
  document.dispatchEvent(new Event('dive-language'));
  $('#work').innerHTML=projectCatalog.filter(p=>p.selected).map(renderProject).join('');
  $('#more-work').innerHTML=projectCatalog.filter(p=>!p.selected).map(renderProject).join('');

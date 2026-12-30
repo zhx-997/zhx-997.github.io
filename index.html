@@ -11,7 +11,7 @@
 <meta property="og:title" content="Haoxuan Zeng · 曾浩轩">
 <meta property="og:image" content="https://zhx-997.github.io/haoxuan-zeng.webp">
 <link rel="stylesheet" href="journey/profile.css?v=dive4">
-<link rel="stylesheet" href="/journey/intro.css?v=dive4">
+<link rel="stylesheet" href="/journey/intro.css?v=folio5">
 <script src="/journey/forge.js" defer></script>
 <script src="/journey/die-geometry.js?v=dive4" defer></script>
 <script src="/journey/die-light.js?v=dive4" defer></script>
@@ -62,25 +62,25 @@
     <div class="annotation">
       <div class="legend">
         <h2>CPU117</h2>
-        <p data-en="I led the design of this RISC-V processor. This is the layout of the seven-stage version.">这是我带队设计的 RISC-V 处理器 CPU117。图中是赛后重构的七级版版图。</p>
+        <p data-en="I led the design of this RISC-V processor in TSMC 65 nm LP. This rendering shows my seven-stage redesign in SKY130.">这是我带队设计的 RISC-V 处理器。参赛版采用台积电 65 nm LP，图中是赛后七级版的 SKY130 版图。</p>
       </div>
       <div class="legend" hidden>
-        <h2 data-en="Standard cells">标准单元</h2>
-        <p data-en="Synthesis maps the RTL to logic gates and flip-flops. Each row holds a set of these cells.">综合工具把 RTL 映射成逻辑门和触发器，布局工具再把这些单元排成一行行。</p>
+        <h2 data-en="Half a millimeter">半毫米见方</h2>
+        <p data-en="32,949 cells in 184 rows. Of these, 22,038 fill gaps between the others.">32,949 个单元排成 184 行，其中 22,038 个用来填补空隙。</p>
       </div>
       <div class="legend" hidden>
-        <h2 data-en="Five metal layers">五层金属互连</h2>
-        <p data-en="Vias connect the routing on M1 through M5. Vertical spacing is exaggerated to show the connections.">从 M5 往下看，层与层之间的金属柱是过孔。为看清连接关系，图中放大了层间距。</p>
+        <h2 data-en="Five layers of wiring">五层布线</h2>
+        <p data-en="The wires follow the actual layout. I spaced the layers farther apart to show the paths between them.">走线取自原版图。图中拉开了层间距，露出连接上下两层的过孔。</p>
       </div>
       <div class="legend" hidden>
         <h2 data-en="One inverter">一个反相器</h2>
-        <p data-en="Under the wires, a PMOS and an NMOS share an input. Together they invert the logic level.">布线下方是一个反相器。PMOS 和 NMOS 共用一个输入端，输出与输入电平相反。</p>
+        <p data-en="One of 209 in this layout. A 1 goes in and a 0 comes out, or vice versa.">这是 209 个反相器中的一个。输入 1，输出 0，反过来也一样。</p>
       </div>
       <div class="legend" hidden>
-        <h2 data-en="A 150 nm gate">150 nm 的栅长</h2>
-        <p data-en="The highlighted strip is the NMOS gate. Its voltage controls conduction between source and drain.">亮起的细条是 NMOS 的栅极。栅极电压控制源极和漏极之间的导通状态。</p>
+        <h2 data-en="One transistor">一只晶体管</h2>
+        <p data-en="The gate, shown in orange, turns this transistor on and off.">橙色的细条是栅极，控制着这只晶体管的通断。</p>
+        <a id="intro-cpu" href="/research/riscv/?lang=zh#instruction" data-en="Follow a load instruction →">看一条加载指令如何执行 →</a>
       </div>
-      <a id="intro-cpu" href="/research/riscv/?lang=zh" data-en="CPU117 design and verification ↗">设计与验证 ↗</a>
     </div>
     <div class="ruler" hidden><span></span><i></i></div>
     <div class="scrub">
@@ -129,6 +129,6 @@
 </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Haoxuan Zeng</span><a href="https://github.com/zhx-997">GitHub</a><a href="https://zhx-997.github.io/likes/">Likes</a><a href="#top" data-en="Back to top">回到顶部</a></div></footer>
-<script src="journey/projects.js?v=dive4"></script>
-<script src="journey/content.js?v=dive4"></script>
+<script src="journey/projects.js?v=folio5"></script>
+<script src="journey/content.js?v=folio5"></script>
 </body></html>

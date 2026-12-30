@@ -7,19 +7,23 @@ const projectCatalog = [
     id: "kwt",
     repo: "https://github.com/zhx-997/server5-10user",
     report: "/blob/main/soc/stream72/README.md",
-    title: ["KWT-1 关键词识别加速器","KWT-1 Accelerator for Keyword Spotting","ASIC · Hardware / Software Co-design · Timing Analysis"],
+    title: ["蜂鸟 E203 · KWT-1 关键词识别加速器","KWT-1 Accelerator for the Hummingbird E203","ASIC · Hardware / Software Co-design · Timing Analysis"],
     facts: [
       ["Competition","SMIC 40 nm HVT · VCS simulation and Design Compiler (DC) synthesis","参赛版","SMIC 40 nm HVT · VCS 整机仿真、Design Compiler（DC）综合"],
+      ["Competition timing","8 × 16 MAC array · Met 150 MHz setup and hold constraints at synthesis","参赛版时序","8 × 16 乘加阵列，综合后在 150 MHz 约束下通过建立和保持时间检查。"],
+      ["Competition verification","12 fixed tasks at 150 MHz · 72.30 tasks/s including GPIO loading · All 152,064 words matched the fixed-point reference.","参赛版验证","12 项固定任务，含 GPIO 装载，按 150 MHz 折算为 72.30 项/秒。152,064 个写回字与定点参考逐位一致。"],
       ["Redesign","Stream72 · Nangate45 · Yosys and OpenROAD","赛后重构","Stream72 · Nangate45 · Yosys 综合、OpenROAD 布局布线"],
       ["Stream72","32-bit system bus · 72 accelerator SRAM macros","存储系统","32 位系统总线 · 加速器使用 72 块 SRAM 宏"],
+      ["Stream72 throughput","4 × 16 array · 3,368.48 FC1 tasks/s across 7,200 tasks at 150 MHz, including data transfer and writeback.","赛后版吞吐量","4 × 16 阵列，按 150 MHz 折算，7,200 项单层任务平均每秒完成 3,368.48 项，包含数据传输和结果写回。"],
+      ["Numerical accuracy","600 inputs across 12 layers · Highest per-layer NRMSE vs. floating point was 0.111691%, at layer 4.","赛后版计算精度","600 条输入逐层与浮点参考比较，12 层中第 4 层的归一化均方根误差最大，为 0.111691%。"],
       ["Energy estimate","31.45% less energy per task with prefetching on the 4 × 16 array, estimated from gate-level switching activity across 24 fixed tasks","能耗估算","4 × 16 阵列上，按 24 项固定任务的门级开关活动估算，分组预取使单任务能耗降低 31.45%"],
-      ["Stream72 RTL","7,200 tasks · 91,238,400 output words matched the reference","整机 RTL 验证","7,200 项任务，91,238,400 个输出字与参考值逐一相符"]
+      ["Stream72 RTL","7,200 tasks · 91,238,400 output words matched the reference","赛后版 RTL 验证","7,200 项任务，91,238,400 个输出字与参考值逐一相符"]
     ],
     selected: true,
     meta: ["2026 年秋 · 嵌入式大赛 ASIC 赛道 · 队长","Fall 2026 · Embedded Chip and System Design Contest · ASIC team lead"],
-    abstract: ["KWT-1 在识别语音关键词时，需要反复计算前馈网络中的矩阵乘法。我带队为蜂鸟 E203 设计了加速器，让处理器通过一条自定义指令启动前馈网络的第一层计算。我参与了乘加单元设计，用 Design Compiler 完成综合，并分析不同工艺角下的关键路径。赛后重构的 Stream72 在第一组数据到齐后就开始计算，同时预取下一组。在相同的 4 × 16 乘加阵列上，24 项任务的仿真吞吐量比全部装载后再计算提高了 48.19%。","KWT-1 repeatedly multiplies matrices in its feed-forward network to recognize spoken keywords. I led a team that built an accelerator for the first linear layer, triggered by a custom Hummingbird E203 instruction. I helped design the multiply–accumulate unit, synthesized the design and analyzed timing across process corners. After the competition, I reworked the data path so Stream72 could compute on one group of inputs while fetching the next. Across 24 simulated tasks on the same 4 × 16 array, this raised throughput by 48.19% over loading all inputs before computation."],
-    description: ["我参与设计蜂鸟 E203 加速器的乘加单元，用 Design Compiler 完成综合，分析不同工艺角下的时序。","I helped design the multiply–accumulate unit for KWT-1 on the Hummingbird E203, ran synthesis in Design Compiler and analyzed critical paths across process corners."],
-    result: ["赛后在同一 4 × 16 阵列上仿真 24 项任务，分组预取比一次性装载的吞吐量高 48.19%。","After the contest, grouped prefetching increased simulated throughput by 48.19% over loading all data first, using the same 4 × 16 array and 24 tasks."],
+    abstract: ["我带队为蜂鸟 E203 处理器设计了定点矩阵加速电路，用于计算 KWT-1 关键词识别模型中前馈网络的第一层。参赛版采用中芯国际 40 nm HVT 工艺和 8 × 16 乘加阵列。我参与乘加单元设计，使用 Synopsys VCS 进行整机仿真，用 Design Compiler 完成逻辑综合和时序分析，满足 150 MHz 的时钟约束。赛后重构的 Stream72 采用分组预取。在 600 条输入、7,200 项单层任务的整机仿真中，按 150 MHz 折算，吞吐量为每秒 3,368.48 项，各层相对浮点参考的归一化均方根误差最高为 0.112%。","I led the design of a fixed-point matrix accelerator for the Hummingbird E203 to compute the first linear layer in each feed-forward block of the KWT-1 keyword spotting model. Our competition design used an 8 × 16 multiply–accumulate array in SMIC 40 nm HVT. I worked on the MAC unit and used Synopsys VCS for SoC simulation and Design Compiler for synthesis and timing analysis. The design met a 150 MHz clock constraint. In post-contest work, Stream72 introduced grouped prefetching. Across 7,200 layer tasks from 600 inputs, simulated throughput was 3,368.48 tasks/s at 150 MHz. The highest per-layer normalized RMSE against the floating-point reference was 0.112%."],
+    description: ["我带队设计了蜂鸟 E203 的定点矩阵加速器，采用中芯国际 40 nm HVT 工艺，用 VCS 仿真、Design Compiler 综合。","I led the SMIC 40 nm HVT accelerator design for E203, using VCS and Design Compiler."],
+    result: ["赛后版按 150 MHz 折算每秒完成 3,368 项单层任务，最大分层 NRMSE 为 0.112%。","At 150 MHz, the redesign simulated 3,368 layer tasks/s with a maximum per-layer NRMSE of 0.112%."],
     proof: ["吞吐量对照","Throughput comparison","/blob/main/analysis/stream72/README.md#固定任务的阵列对照"],
     movie: ["从语音输入到关键词识别","From speech input to keyword prediction"]
   },
@@ -28,19 +32,19 @@ const projectCatalog = [
     id: "cpu",
     repo: "https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU",
     report: "/blob/main/docs/CPU117-seven-stage.tex",
-    title: ["CPU117 · RISC-V 流水线处理器","CPU117 · Pipelined RISC-V Processor","RTL · Verification · Synthesis · Place and Route"],
+    title: ["CPU117 · 七级流水线 RISC-V 处理器","CPU117 · Seven-Stage RISC-V Processor","RTL · Verification · Synthesis · Place and Route"],
     facts: [
-      ["Competition","Six stages · RV32I subset · TSMC 65 nm LP","参赛版","六级流水线 · RV32I 子集 · TSMC 65 nm LP"],
+      ["Competition","Six stages · 16 RV32I instructions · TSMC 65 nm LP","参赛版","六级流水线 · 16 条 RV32I 指令 · 台积电 65 nm LP"],
       ["EDA tools","VCS, Verdi, Design Compiler (DC) and Innovus","参赛工具","VCS 仿真、Verdi 调试、Design Compiler（DC）综合、Innovus 布局布线"],
-      ["Redesign","Seven stages · SKY130 HD · Yosys and OpenROAD","赛后重构","七级流水线 · SKY130 HD · Yosys 综合、OpenROAD 布局布线"],
+      ["Redesign","Seven stages · 20 RV32I instructions · SKY130 HD · Yosys and OpenROAD","赛后重构","七级流水线 · 20 条 RV32I 指令 · SKY130 HD · Yosys 综合、OpenROAD 布局布线"],
       ["Seven-stage RTL","23 programs · 5,057 instruction commits checked","七级验证","23 组程序全部通过，核对 5,057 次指令提交"],
       ["Physical design","80 MHz constraint · DRC and LVS clean","七级版图","80 MHz 时钟约束 · DRC、LVS 通过"]
     ],
     selected: true,
     meta: ["2026 年夏 · 集创赛 SoC 赛道 · 队长 · 省级二等奖","Summer 2026 · China College IC Innovation Competition · SoC team lead · Provincial second prize"],
-    abstract: ["CPU117 是我带队设计的 RISC-V 处理器，支持 RV32I 指令子集。参赛版采用六级流水线，通过动态分支预测选择下一条指令的地址。我参与了 RTL 设计、综合和布局布线。赛后，我把取指拆成请求和返回两级，并把访存结果直接送到分支比较器，让依赖加载结果的分支提前一拍完成判断。七级版在 RTL、综合后和布线后仿真中均通过 23 组测试，RTL 仿真共核对了 5,057 次指令提交。","I led the design of CPU117, a RISC-V processor that implements a subset of RV32I. Our six-stage competition design used dynamic branch prediction to select the next fetch address. I worked on RTL, synthesis and physical design. After the competition, I split fetch into request and response stages and forwarded load results directly to the branch comparator. A dependent branch could then resolve one cycle earlier. The seven-stage core passed all 23 tests in RTL, post-synthesis and post-route simulations. We checked 5,057 instruction commits at RTL."],
-    description: ["我带队设计了支持动态分支预测的六级 RISC-V 处理器，参与 RTL 设计、综合和布局布线。","I led the design of a six-stage RISC-V processor with dynamic branch prediction and worked on RTL, synthesis, and place and route."],
-    result: ["赛后将取指拆为请求和返回两级。七级版本在 RTL、综合后和布线后仿真中均通过 23 组测试。","I then split instruction fetch into request and response stages. The seven-stage design passed all 23 tests in RTL, post-synthesis and post-route simulations."],
+    abstract: ["我为 32 位 RISC-V 处理器 CPU117 设计了七级流水线，支持 20 条 RV32I 指令，并用 8 项预测表实现动态分支预测。集创赛期间，我带队完成了六级版从 RTL 设计到布局布线的全流程。我们采用台积电 65 nm LP 工艺，用 Synopsys VCS 和 Verdi 仿真调试、Design Compiler 做逻辑综合、Cadence Innovus 完成布局布线和时序优化。赛后，我把取指拆为请求和返回两级，在 SKY130 上实现了七级版。RTL、综合后和布线后仿真均通过 23 组测试。","I designed a seven-stage pipeline for CPU117, a 32-bit RISC-V processor that supports 20 RV32I instructions and uses an eight-entry table for dynamic branch prediction. I led the original six-stage competition design from RTL through physical implementation in TSMC 65 nm LP. We used Synopsys VCS and Verdi for simulation and debugging, Design Compiler for synthesis, and Cadence Innovus for placement, routing and timing optimization. After the contest, I split instruction fetch into request and response stages and implemented the seven-stage core in SKY130. It passed all 23 tests at RTL, after synthesis and after routing."],
+    description: ["我带队完成了台积电 65 nm LP 六级处理器的 RTL 设计、仿真、综合和布局布线。","I led the six-stage TSMC 65 nm LP design from RTL through simulation, synthesis and routing."],
+    result: ["赛后设计的七级版支持 20 条 RV32I 指令和动态分支预测，通过 23 组测试。","My seven-stage redesign supports 20 RV32I instructions and dynamic branch prediction. It passed all 23 tests."],
     proof: ["验证记录","Test results","/blob/main/seven/README.md#各阶段结果"],
     movie: ["一条加载指令从取指到写回","A load instruction from fetch to writeback"]
   },
@@ -49,18 +53,20 @@ const projectCatalog = [
     id: "distill",
     repo: "https://github.com/zhx-997/DermTriage",
     report: "/blob/main/docs/grouped.md",
-    title: ["DermTriage · 皮肤镜图像分类","DermTriage · Dermoscopic Image Classification","Computer Vision · Knowledge Distillation · PyTorch"],
+    title: ["DermTriage · 皮肤镜图像中的黑色素瘤识别","DermTriage · Melanoma Recognition in Dermoscopic Images","Computer Vision · Knowledge Distillation · PyTorch"],
     facts: [
+      ["Two-teacher design","ConvNeXt-Small and PanDerm · Two orthogonal feature projections","双教师架构","ConvNeXt-Small 与 PanDerm · 两路特征投影间施加正交约束"],
+      ["Competition entry","Single convolutional network · I designed the student network.","参赛版本","团队提交单个卷积网络，我负责学生网络设计。"],
       ["Backbone","MobileNetV3-Large","学生网络","MobileNetV3-Large"],
       ["Exported model","4,204,594 parameters","推理模型","4,204,594 个参数"],
-      ["Training","Grouped distillation · 3 projection heads","训练方法","分组蒸馏 · 三个投影分支"],
+      ["Post-contest prototype","Grouped distillation · Three teachers and three projection heads","赛后原型","三教师分组蒸馏 · 三个投影分支"],
       ["Alignment","Six reference images · Cosine similarity","特征对齐","六张参照图 · 余弦相似度"]
     ],
     selected: true,
     meta: ["2026 年秋 · 全球校园人工智能算法精英大赛 · AI + 医学 · 优胜奖","Fall 2026 · Global Campus AI Algorithm Competition · AI in Medicine · Merit award"],
-    abstract: ["在皮肤镜图像分类中，多个模型联合推理会增加计算开销。为把多个模型学到的特征迁移到一个小模型中，我负责设计轻量学生网络，和学长一起复现了 OrthKD 双教师蒸馏方法。团队用单个卷积网络参赛。赛后，我用三个教师网络分别计算输入图像和六张参照图的相似度，训练学生网络拟合平均值和组间差异。三教师原型用 12 张图像验证了训练、导出和独立推理流程。推理时只需运行约 420 万参数的 MobileNetV3-Large。","To classify dermoscopic images with a single compact model, I designed the student network and worked with a senior student to reproduce OrthKD with two teachers. Our competition entry used one convolutional network. After the contest, I built a prototype in which three teachers compare each image with six reference images. The student learns their mean similarity scores and the differences between teacher groups. I tested training, export and standalone inference on 12 images. Only the 4.2-million-parameter MobileNetV3-Large student runs at inference."],
-    description: ["我负责轻量学生网络设计，和学长复现了 OrthKD 双教师蒸馏方法。参赛版本采用单个卷积网络。","I designed the student network and reproduced OrthKD with a senior student. Our competition entry used a single convolutional network."],
-    result: ["赛后实现的三教师蒸馏原型在推理时只运行约 420 万参数的 MobileNetV3-Large。","After the contest, I tested training and export for a three-teacher prototype. Only the 4.2-million-parameter MobileNetV3-Large student runs at inference."],
+    abstract: ["OrthKD 是发表于 IJCAI 2026 的双教师知识蒸馏方法，最初用于糖尿病视网膜病变筛查。我与论文作者之一基于 OrthKD 共同设计了用于黑色素瘤识别的轻量化架构。我负责学生网络设计，在 MobileNetV3-Large 上加入两个投影分支，分别学习 ConvNeXt-Small 和 PanDerm 从皮肤镜图像中提取的特征。推理时移除两个分支，只需运行约 420 万参数的学生网络。赛后，我将双教师架构扩展为三教师分组蒸馏原型。","OrthKD is a two-teacher knowledge distillation method introduced at IJCAI 2026 for diabetic retinopathy screening. I worked with one of the paper’s authors to design a lightweight architecture based on OrthKD for melanoma recognition in dermoscopic images. I designed the student network, adding two projection heads to MobileNetV3-Large to learn features from ConvNeXt-Small and PanDerm separately. Both heads are removed at inference, leaving a 4.2-million-parameter student. After the competition, I extended the architecture to a three-teacher prototype with grouped distillation."],
+    description: ["我与 OrthKD（IJCAI 2026）论文作者之一共同设计了黑色素瘤识别架构，负责轻量学生网络。","I co-designed a melanoma classifier with one of the authors of OrthKD (IJCAI 2026) and designed its student network."],
+    result: ["推理时仅运行约 420 万参数的 MobileNetV3-Large。","Only the 4.2-million-parameter MobileNetV3-Large student runs at inference."],
     proof: ["分组蒸馏实验","Distillation experiments","/blob/main/docs/grouped.md"],
     movie: ["皮肤镜工作站模拟与模型推理","Simulated dermoscopy workstation and inference"]
   },
@@ -70,14 +76,17 @@ const projectCatalog = [
     repo: "https://github.com/zhx-997/metasurface-anchor-diffusion",
     title: ["MetaGen B2 · 光学超表面逆设计","MetaGen B2 · Optical Metasurface Inverse Design","MetaGen B2 · Diffraction · RCWA"],
     facts: [
-      ["Task","Optical diffraction · MetaGen B2","任务","光学衍射 · MetaGen B2"],
+      ["Task","Wavelength and 49 power targets → 64 × 64 binary pattern and unit-cell height","输入与输出","根据波长和 49 个衍射级次的目标透射功率，生成 64 × 64 二值图案和单元高度。"],
       ["Generation","64 geometric anchors · Two denoising steps","生成过程","64 个几何锚点 · 两步去噪"],
       ["Screening","On all 10 development targets, the shortlist retained the best of 64 candidates as ranked by RCWA.","候选筛选","在 10 个开发目标上，筛选结果均保留了 64 个候选中 RCWA 误差最低的结构。"],
-      ["Design error","The mean relative L1 error was 53.843% across the 10 development targets. None met the 10% threshold.","设计误差","10 个开发目标的平均相对 L1 误差为 53.843%，达到 10% 误差阈值的目标为 0 个。"]
+      ["Generation time","48.328 s → 1.048 s for 64 candidates · Median time across 10 targets","候选生成耗时","生成 64 个候选的耗时中位数从 48.328 秒降至 1.048 秒。"],
+      ["End-to-end time","65.138 s → 14.162 s including screening and RCWA · Median time across 10 targets","全流程耗时","含筛选与 RCWA 仿真，耗时中位数从 65.138 秒降至 14.162 秒。"],
+      ["Timing protocol","100-step EDM trained from scratch vs. two-step M2. Speedups are medians of paired runtime ratios for 10 targets, excluding model loading and warm-up.","计时方法","对照自行训练的百步 EDM 与两步 M2。每组取基线耗时与 M2 耗时之比，再取 10 组的中位数。计时排除加载和预热。"]
     ],
     meta: ["2026 年 12 月至今 · 进行中","Since December 2026 · In progress"],
-    abstract: ["超表面逆设计的目标是根据入射波长和 49 个衍射级次的目标透射功率，反推单元的 64 × 64 二值图案和高度。我将已有图案按几何形状聚成 64 类，以各类的代表结构为起点，用条件扩散模型经两步去噪生成 64 个候选。正向网络从中选出 13 个，再用严格耦合波分析（RCWA）仿真。在 10 个开发目标上，筛选均保留了全部 64 个候选中误差最低的结构。平均相对 L1 误差为 53.84%，10 个目标均未达到 10% 的误差要求。","Given a wavelength and a target power distribution across 49 diffraction orders, the task is to find a 64 × 64 binary pattern and height that reproduce it. I clustered layouts by geometry and used two steps of conditional diffusion to generate one candidate from each of 64 anchors. A forward model shortlisted 13 for rigorous coupled-wave analysis (RCWA). When checked against simulations of all 64 candidates, the shortlist retained the best design for each of 10 development targets. Mean relative L1 error remained 53.84%, and no design met the 10% threshold."],
-    description: ["给定波长和 49 个衍射级次的目标透射功率，我用条件扩散模型生成 64 × 64 二值图案和单元高度。正向网络从 64 个候选中选出 13 个，再用严格耦合波分析（RCWA）逐一仿真。","Given a wavelength and target power in 49 diffraction orders, my diffusion model generates a 64 × 64 binary pattern and a unit-cell height. A forward model selects 13 of 64 candidates for RCWA simulation."],
+    abstract: ["我设计了一套基于几何锚点的两步条件扩散架构，用于光学超表面逆设计。与自行训练的百步 MetaGen 基线相比，模型生成 64 个候选结构的中位加速比为 46.03 倍。我用 K-means 从已有图案中提取 64 个几何锚点。模型根据波长和目标分光比例，从各个锚点出发，经过两步去噪生成单元图案和高度。在 10 组分光目标上，计入候选筛选和电磁仿真后，全流程的中位加速比为 5.06 倍。","I designed a two-step conditional diffusion architecture for optical metasurface inverse design. Across 10 development targets, it generated 64 candidates per target with a median speedup of 46.03× over a 100-step MetaGen baseline trained from scratch. I used K-means to extract 64 geometric anchors from existing patterns. Starting from each anchor, the model predicts a pattern and height in two denoising steps, conditioned on the wavelength and target power distribution. Including candidate screening and electromagnetic simulation, the median end-to-end speedup was 5.06×."],
+    description: ["我设计了基于几何锚点的两步条件扩散架构。","I designed a two-step diffusion architecture using geometric anchors."],
+    result: ["在 10 组分光目标上，相比自行训练的百步 MetaGen 基线，候选生成的中位加速比为 46.03 倍，全流程为 5.06 倍。","Across 10 targets, median speedups over our 100-step MetaGen baseline were 46.03× for generation and 5.06× end to end."],
     selected: true,
     report: "/blob/main/docs/architecture.md",
     proof: ["评估结果","Evaluation","/blob/main/docs/evaluation.md"],
@@ -92,12 +101,12 @@ const projectCatalog = [
     facts: [
       ["Desktop","Windows · PySide6, ModernGL","桌面端","Windows · PySide6、ModernGL"],
       ["Animation","Skeletal retargeting · Two-bone IK","角色动画","骨骼动作重定向 · 双骨骼逆向运动学"],
-      ["Interaction","12 idle gestures · Keyboard and mouse input","交互","12 个待机动作 · 键盘与鼠标联动"],
-      ["MomoTalk","Proactive notifications and chat · Qwen / Codex","桃信","主动消息与连续对话 · 千问 / Codex"]
+      ["Interaction","Desktop roaming · 12 idle gestures · Click for dialogue, double-click for MomoTalk","桌面交互","自动移动 · 12 个待机动作 · 单击说话，双击打开桃信"],
+      ["MomoTalk","Qwen and Codex keep separate histories and drafts. Codex can suggest actions based on recent work.","桃信","千问与 Codex 独立保存对话和草稿。Codex 可根据近期任务主动给出建议。"]
     ],
     meta: ["个人项目 · Windows","Personal project · Windows"],
-    abstract: ["我在开源项目 BApet 的基础上开发了 Windows 桌宠和配套的直播工作台。敲键盘或移动鼠标时，程序先确定角色手腕的目标位置，再根据上臂和前臂的长度，用双骨骼逆向运动学算出手肘位置，让整条手臂随输入动作自然弯曲。工作台还可以用摄像头捕捉的 478 个面部关键点驱动角色表情，向 OBS 输出透明画面。双击桌宠即可打开桃信，千问和 Codex 各自保留对话记录和草稿。","I extended the open-source BApet project with a Windows desktop companion and a streaming workspace. Keyboard and mouse input set a target position for each wrist. A two-bone inverse kinematics solver uses the lengths of the upper arm and forearm to position the elbow as the hand moves to a key or the mouse. The workspace also maps 478 facial landmarks from a webcam to the character’s expressions and outputs a transparent feed to OBS. Double-clicking the companion opens MomoTalk, which keeps separate conversations and drafts for Qwen and Codex."],
-    description: ["我用 Python 和 ModernGL 开发了一个 3D 桌宠，让角色的手部动作跟随键盘和鼠标输入。","I built a 3D desktop companion with Python and ModernGL. The character’s hands follow keyboard and mouse input."]
+    abstract: ["我基于 BApet 开发了 Windows 3D 桌宠和聊天应用「桃信」。小人会在桌面上四处走动，偶尔停下来，用气泡聊两句。接入 Codex 后，她还能根据最近的工作和对话主动提醒我，给出建议。点击气泡或双击桌宠就能打开桃信，接着刚才的话题聊。切换千问和 Codex 时，两边各自保留会话和草稿。配套的直播工作台支持键鼠联动、摄像头面捕和 OBS 透明输出。","I extended BApet into a Windows desktop companion with a chat app called MomoTalk. The character roams the desktop and occasionally stops to talk. With Codex enabled, she can draw on recent tasks and conversations to offer a reminder or suggestion. Clicking a bubble or double-clicking the character opens MomoTalk so the conversation can continue. Qwen and Codex keep separate histories and drafts. The companion also shares its 3D model with a streaming workspace that tracks keyboard, mouse and facial movements for transparent OBS output."],
+    description: ["我开发了能在桌面上移动的 3D 桌宠。她会根据近期任务主动给出建议，点击气泡即可在桃信中继续对话。","I built a roaming 3D desktop companion that suggests next steps based on recent tasks. Clicking a message opens the conversation in MomoTalk."]
   },
   {
     slug: "modeling",

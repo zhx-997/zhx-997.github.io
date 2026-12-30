@@ -5,10 +5,10 @@ const notes = {
   kwt: {
     image: 'schedule.svg',
     alt: ['Stream72 两种装载策略的周期对照','Stream72 load and compute schedule under two loading policies'],
-    section:['分组预取','Overlapping data transfer and computation'],
+    section:['赛后重构 · 分组预取','Stream72 · Overlapping transfer and computation'],
     note:[
-      '原方案先把数据全部写入共享 SRAM，再启动乘加阵列。Stream72 按组记录哪些数据已经写完。只要当前计算所需的数据已经就绪，阵列就可以发起读取，其余数据继续写入。',
-      'The original schedule delayed the first read until the last input arrived in shared SRAM. Stream72 tracks readiness for each group. The array can read a complete group while the loader writes the remaining inputs.'
+      '原方案先把数据全部写入共享 SRAM，再启动乘加阵列。Stream72 按组记录哪些数据已经写完。只要当前计算所需的数据已经就绪，阵列就可以发起读取，其余数据继续写入。在同一 4 × 16 阵列的 24 项固定任务上，分组预取使吞吐量提高了 48.19%。',
+      'The original schedule delayed the first read until the last input arrived in shared SRAM. Stream72 tracks readiness for each group. The array can read a complete group while the loader writes the remaining inputs. This raised throughput by 48.19% across 24 fixed tasks on the same 4 × 16 array.'
     ],
     caption:[
       '以 worst 测试集第 0 层为例，首次读取从第 30,392 拍提前到第 6,241 拍，整层节省了 21,455 个周期。',
@@ -43,7 +43,7 @@ const notes = {
   distill: {
     image:'distillation.svg',english:'distillation-en.svg',
     alt:['三个教师网络的训练分支和学生网络推理路径','Three teachers, their training branches and the student inference path'],
-    section:['训练时的三个分支','Three branches during training'],
+    section:['赛后扩展 · 三教师分组蒸馏','After the contest · Three-teacher distillation'],
     note:[
       '对每张输入图像，三个教师网络分别计算它和六张参照图的相似度。学生网络用一个分支学习三个教师的平均结果，另外两个分支学习各组与平均结果的差异。',
       'Each teacher compares the input with six reference images. One student branch learns the average similarity across the three teachers. Two other branches learn how each group differs from that average.'
@@ -63,8 +63,8 @@ const notes = {
       'A forward model selects 13 of 64 candidates for rigorous coupled-wave analysis (RCWA). The left panel shows the target and the middle panel shows the simulation for candidate 38. Larger dots indicate more power in that direction.'
     ],
     caption:[
-      '方框标出了偏差最大的 (2, −2) 级。目标功率占比为 10.31%，仿真值为 1.04%，相差 9.27 个百分点。',
-      'The largest gap occurs in the boxed (2, −2) order. Its simulated power share was 1.04%, or 9.27 percentage points below the 10.31% target.'
+      '波长为 800 nm 时，目标与仿真结果中功率最高的光斑都位于 (1, −1) 级。右图列出五个级次的功率差。',
+      'At 800 nm the brightest spot is in the (1, −1) order in both the target and simulation. The right panel compares the power differences for five orders.'
     ],
     demo:['候选筛选与光路仿真','Candidate selection and simulated optical path']
   },
@@ -95,6 +95,8 @@ module.exports = function article(p, {domain, text, esc}) {
   const intro=p.abstract||description;
   const link=(url,cn,en)=>'<a href="'+esc(url)+'">'+text(en,cn)+'</a>';
   const resources=[link(id==='cpu'?repo+'/tree/main/seven':repo,id==='cpu'?'七级版源码':'源码',id==='cpu'?'Seven-stage code':'Code')];
+  if(id==='distill')resources.push(link('https://www.ijcai.org/proceedings/2026/774','OrthKD 原论文','OrthKD paper'));
+  if(id==='kwt')resources.push(link(repo+'/blob/main/CONTEST.md','参赛设计','Competition design'));
   if(proof)resources.push(link(repo+proof[2],proof[0],proof[1]));
   if(report&&report!==proof?.[2])resources.push(link(repo+report,id==='meta'?'架构':'技术文档',id==='meta'?'Architecture':'Documentation'));
   if(p.demo)resources.push(link(p.demo,'交互演示','Interactive demo'));
@@ -137,7 +139,7 @@ module.exports = function article(p, {domain, text, esc}) {
   };
   const example=examples[id];
   const walkthrough=example?`
-    <section>
+    <section${id==='cpu'?' id="instruction"':''}>
       <h2>${text(example[1],example[0])}</h2>
       ${animation(example[2],example.slice(3),id==='model'?{height:548,english:'coverage-motion-en.svg'}:{})}
     </section>`:'';
@@ -149,6 +151,24 @@ module.exports = function article(p, {domain, text, esc}) {
         <figure><img loading="lazy" src="/figures/hands.webp" width="360" height="360" alt=""><figcaption>${text('Keyboard and mouse input','键盘与鼠标联动')}</figcaption></figure>
       </div>
       <button type="button" id="pause-gestures" class="toggle-motion" hidden></button>
+    </section>`:'';
+  const process = id==='meta'?`
+    <section id="architecture">
+      <h2>${text('Two-step generation from geometric anchors','从几何锚点到两步生成')}</h2>
+      <p>${text('I kept the SongUNet backbone from MetaGen and changed how sampling starts. K-means supplies the starting patterns. During training I align each pattern with its nearest anchor under periodic shifts and use both geometry and RCWA feedback to update the generator.','我沿用 MetaGen 的 SongUNet 主干，重新设计了采样起点和去噪流程。训练时，先对图案做周期平移，找到最匹配的几何锚点，再用几何监督和 RCWA 仿真反馈更新同一个生成器。')}</p>
+      ${illustration('/figures/b2-system.svg',['多锚点条件扩散架构，实线表示数据流，虚线表示参数更新。','Multi-anchor conditional diffusion. Solid arrows track data, dashed arrows track parameter updates.'],['推理时固定网络参数，64 个锚点共用同一个生成器。','At inference, all 64 anchors share one frozen generator.'],'b2-system-en.svg')}
+      ${animation('meta-system.gif',['从几何监督到电磁反馈，再到候选筛选。','Training with geometry and electromagnetic feedback, followed by candidate screening.'],{width:1280,height:720})}
+      ${animation('meta-denoising.gif',['38 号锚点经过两次去噪，得到单元图案和高度。','Two denoising steps turn anchor 38 into a unit-cell pattern and height.'],{width:1152,height:488})}
+    </section>`:id==='distill'?`
+    <section id="architecture">
+      <h2>${text('Two teachers and one student','两个教师，一个学生')}</h2>
+      <p>${text('ConvNeXt-Small supplies class scores and image features. PanDerm supplies features only. I added two linear heads to project the student’s 960 features to 768 dimensions and applied an orthogonality constraint between the two projections. The team submitted a single convolutional network for the competition.','ConvNeXt-Small 提供分类分数和图像特征，PanDerm 提供图像特征。我在学生网络上加了两个线性投影层，将 960 维特征分别映射到 768 维，并在两路投影之间加入正交约束。团队最终提交了单个卷积网络参赛。')}</p>
+      ${animation('derm-classifier.svg',['推理路径从皮肤镜图像开始，经过五层特征响应，最后输出两个类别的分数。','Five feature maps and the two class scores from the student network.'],{width:1120,height:528})}
+    </section>`:id==='pet'?`
+    <section id="momotalk">
+      <h2>${text('From a desktop bubble to a conversation','从桌面气泡到桃信对话')}</h2>
+      <p>${text('The character moves on her own. Drag to move her, click to hear a line if a local voice pack is installed, or double-click to continue in MomoTalk. With proactive messages enabled, Codex can suggest a follow-up to a recent task. Unread suggestions shrink into an envelope after 45 seconds.','小人会在桌面上自动移动，也可以用鼠标拖到别处。单击会弹出台词，装上本地语音包后还会播放配音。开启 Codex 主动消息后，她会根据近期任务给出建议。气泡停留 45 秒后收成信封，点开就能继续聊。')}</p>
+      ${illustration('/figures/momotalk.png',['桃信聊天窗口示例','MomoTalk conversation example'],['点击消息气泡或双击桌宠打开桃信。千问和 Codex 各自保留对话与草稿。','Open MomoTalk from a message or by double-clicking the companion. Each model has its own history and draft.'])}
     </section>`:'';
   const viewer=`<dialog id="figure-view" aria-labelledby="figure-caption">
     <div class="modalTop">
@@ -184,10 +204,11 @@ ${movie?'<script src="/journey/motion.js?v=motion5" defer></script>\n':''}<scrip
     <h1>${both(title)}</h1>
     <p class="credit">${both(meta)}</p>
     <p class="lead">${both(intro)}</p>
-    <div class="refs">${resources.join('\n      ')}</div>
+    <div class="refs">${resources.join('\n      ')}</div>${process}
     <section>
       <h2>${both(note.section)}</h2>
       <p>${both(note.note)}</p>
+      ${id==='distill'?animation('derm-system.svg',['三个教师网络只在训练时参与，推理时保留学生网络及分类头。','Three teachers guide training. Inference keeps only the student and its classifier.'],{width:1120,height:528}):''}
       ${illustration(fig,alt,note.caption,note.english)}
     </section>${walkthrough}${gallery}${gestures}${demo}
     <section class="technical">

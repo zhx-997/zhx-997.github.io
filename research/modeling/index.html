@@ -27,6 +27,7 @@
     <section>
       <h2><span data-lang="en" lang="en">Choosing where to search</span><span data-lang="zh" lang="zh">测向后的搜索位置</span></h2>
       <p><span data-lang="en" lang="en">For a given observation point, the farthest point in the feasible polygon must be one of its vertices. We can therefore minimize the detection range needed by finding the smallest circle that contains all vertices. The figure compares two choices for case C.</span><span data-lang="zh" lang="zh">对任何给定的探测点，候选区域内距离它最远的位置一定出现在多边形顶点上。于是，选择探测点的问题可以转化为寻找一个半径最小、能盖住所有顶点的圆。下图对照了算例 C 的两种选择。</span></p>
+      
       <figure class="evidence">
         <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/geometry.svg" alt="最长边中点与最小覆盖圆圆心的定位误差比较" data-en="Longest-side midpoint and smallest enclosing circle" data-english="/figures/geometry-en.svg"></button>
         <figcaption><span data-lang="en" lang="en">The distance to the farthest vertex drops from 21.52 m to 17.12 m.</span><span data-lang="zh" lang="zh">最远顶点与机器人的距离从 21.52 米降到 17.12 米。</span></figcaption>

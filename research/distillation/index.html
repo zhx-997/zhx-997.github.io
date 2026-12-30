@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-en="DermTriage · Dermoscopic Image Classification · Haoxuan Zeng">DermTriage · 皮肤镜图像分类 · 曾浩轩</title>
-<meta name="description" content="To classify dermoscopic images with a single compact model, I designed the student network and worked with a senior student to reproduce OrthKD with two teachers. Our competition entry used one convolutional network. After the contest, I built a prototype in which three teachers compare each image with six reference images. The student learns their mean similarity scores and the differences between teacher groups. I tested training, export and standalone inference on 12 images. Only the 4.2-million-parameter MobileNetV3-Large student runs at inference.">
+<title data-en="DermTriage · Melanoma Recognition in Dermoscopic Images · Haoxuan Zeng">DermTriage · 皮肤镜图像中的黑色素瘤识别 · 曾浩轩</title>
+<meta name="description" content="OrthKD is a two-teacher knowledge distillation method introduced at IJCAI 2026 for diabetic retinopathy screening. I worked with one of the paper’s authors to design a lightweight architecture based on OrthKD for melanoma recognition in dermoscopic images. I designed the student network, adding two projection heads to MobileNetV3-Large to learn features from ConvNeXt-Small and PanDerm separately. Both heads are removed at inference, leaving a 4.2-million-parameter student. After the competition, I extended the architecture to a three-teacher prototype with grouped distillation.">
 <link rel="canonical" href="https://zhx-997.github.io/research/distillation/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/journey/profile.css?v=figures4">
@@ -19,15 +19,32 @@
 </header>
 <main>
   <article>
-    <h1><span data-lang="en" lang="en">DermTriage · Dermoscopic Image Classification</span><span data-lang="zh" lang="zh">DermTriage · 皮肤镜图像分类</span></h1>
+    <h1><span data-lang="en" lang="en">DermTriage · Melanoma Recognition in Dermoscopic Images</span><span data-lang="zh" lang="zh">DermTriage · 皮肤镜图像中的黑色素瘤识别</span></h1>
     <p class="credit"><span data-lang="en" lang="en">Fall 2026 · Global Campus AI Algorithm Competition · AI in Medicine · Merit award</span><span data-lang="zh" lang="zh">2026 年秋 · 全球校园人工智能算法精英大赛 · AI + 医学 · 优胜奖</span></p>
-    <p class="lead"><span data-lang="en" lang="en">To classify dermoscopic images with a single compact model, I designed the student network and worked with a senior student to reproduce OrthKD with two teachers. Our competition entry used one convolutional network. After the contest, I built a prototype in which three teachers compare each image with six reference images. The student learns their mean similarity scores and the differences between teacher groups. I tested training, export and standalone inference on 12 images. Only the 4.2-million-parameter MobileNetV3-Large student runs at inference.</span><span data-lang="zh" lang="zh">在皮肤镜图像分类中，多个模型联合推理会增加计算开销。为把多个模型学到的特征迁移到一个小模型中，我负责设计轻量学生网络，和学长一起复现了 OrthKD 双教师蒸馏方法。团队用单个卷积网络参赛。赛后，我用三个教师网络分别计算输入图像和六张参照图的相似度，训练学生网络拟合平均值和组间差异。三教师原型用 12 张图像验证了训练、导出和独立推理流程。推理时只需运行约 420 万参数的 MobileNetV3-Large。</span></p>
+    <p class="lead"><span data-lang="en" lang="en">OrthKD is a two-teacher knowledge distillation method introduced at IJCAI 2026 for diabetic retinopathy screening. I worked with one of the paper’s authors to design a lightweight architecture based on OrthKD for melanoma recognition in dermoscopic images. I designed the student network, adding two projection heads to MobileNetV3-Large to learn features from ConvNeXt-Small and PanDerm separately. Both heads are removed at inference, leaving a 4.2-million-parameter student. After the competition, I extended the architecture to a three-teacher prototype with grouped distillation.</span><span data-lang="zh" lang="zh">OrthKD 是发表于 IJCAI 2026 的双教师知识蒸馏方法，最初用于糖尿病视网膜病变筛查。我与论文作者之一基于 OrthKD 共同设计了用于黑色素瘤识别的轻量化架构。我负责学生网络设计，在 MobileNetV3-Large 上加入两个投影分支，分别学习 ConvNeXt-Small 和 PanDerm 从皮肤镜图像中提取的特征。推理时移除两个分支，只需运行约 420 万参数的学生网络。赛后，我将双教师架构扩展为三教师分组蒸馏原型。</span></p>
     <div class="refs"><a href="https://github.com/zhx-997/DermTriage"><span data-lang="en" lang="en">Code</span><span data-lang="zh" lang="zh">源码</span></a>
+      <a href="https://www.ijcai.org/proceedings/2026/774"><span data-lang="en" lang="en">OrthKD paper</span><span data-lang="zh" lang="zh">OrthKD 原论文</span></a>
       <a href="https://github.com/zhx-997/DermTriage/blob/main/docs/grouped.md"><span data-lang="en" lang="en">Distillation experiments</span><span data-lang="zh" lang="zh">分组蒸馏实验</span></a>
       <a href="#film"><span data-lang="en" lang="en">Animation</span><span data-lang="zh" lang="zh">演示动图</span></a></div>
+    <section id="architecture">
+      <h2><span data-lang="en" lang="en">Two teachers and one student</span><span data-lang="zh" lang="zh">两个教师，一个学生</span></h2>
+      <p><span data-lang="en" lang="en">ConvNeXt-Small supplies class scores and image features. PanDerm supplies features only. I added two linear heads to project the student’s 960 features to 768 dimensions and applied an orthogonality constraint between the two projections. The team submitted a single convolutional network for the competition.</span><span data-lang="zh" lang="zh">ConvNeXt-Small 提供分类分数和图像特征，PanDerm 提供图像特征。我在学生网络上加了两个线性投影层，将 960 维特征分别映射到 768 维，并在两路投影之间加入正交约束。团队最终提交了单个卷积网络参赛。</span></p>
+      <figure class="motion">
+      <button type="button" class="enlarge" aria-haspopup="dialog">
+        <img src="/figures/derm-classifier.svg" loading="lazy" width="1120" height="528" alt="推理路径从皮肤镜图像开始，经过五层特征响应，最后输出两个类别的分数。" data-en="Five feature maps and the two class scores from the student network.">
+      </button>
+      <figcaption><span class="motion-label"><span data-lang="en" lang="en">Five feature maps and the two class scores from the student network.</span><span data-lang="zh" lang="zh">推理路径从皮肤镜图像开始，经过五层特征响应，最后输出两个类别的分数。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
+    </figure>
+    </section>
     <section>
-      <h2><span data-lang="en" lang="en">Three branches during training</span><span data-lang="zh" lang="zh">训练时的三个分支</span></h2>
+      <h2><span data-lang="en" lang="en">After the contest · Three-teacher distillation</span><span data-lang="zh" lang="zh">赛后扩展 · 三教师分组蒸馏</span></h2>
       <p><span data-lang="en" lang="en">Each teacher compares the input with six reference images. One student branch learns the average similarity across the three teachers. Two other branches learn how each group differs from that average.</span><span data-lang="zh" lang="zh">对每张输入图像，三个教师网络分别计算它和六张参照图的相似度。学生网络用一个分支学习三个教师的平均结果，另外两个分支学习各组与平均结果的差异。</span></p>
+      <figure class="motion">
+      <button type="button" class="enlarge" aria-haspopup="dialog">
+        <img src="/figures/derm-system.svg" loading="lazy" width="1120" height="528" alt="三个教师网络只在训练时参与，推理时保留学生网络及分类头。" data-en="Three teachers guide training. Inference keeps only the student and its classifier.">
+      </button>
+      <figcaption><span class="motion-label"><span data-lang="en" lang="en">Three teachers guide training. Inference keeps only the student and its classifier.</span><span data-lang="zh" lang="zh">三个教师网络只在训练时参与，推理时保留学生网络及分类头。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
+    </figure>
       <figure class="evidence">
         <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/distillation.svg" alt="三个教师网络的训练分支和学生网络推理路径" data-en="Three teachers, their training branches and the student inference path" data-english="/figures/distillation-en.svg"></button>
         <figcaption><span data-lang="en" lang="en">The projection layer maps 960 features to three six-dimensional vectors. Export removes this layer, leaving a 4.2-million-parameter MobileNetV3-Large for inference.</span><span data-lang="zh" lang="zh">训练时，投影层把 960 维特征映射成三组 6 维向量。导出时移除投影层，推理只运行约 420 万参数的 MobileNetV3-Large。</span></figcaption>
@@ -41,9 +58,11 @@
     </figure>
     <section class="technical">
       <h2><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></h2>
-      <dl class="spec"><div><dt><span data-lang="en" lang="en">Backbone</span><span data-lang="zh" lang="zh">学生网络</span></dt><dd><span data-lang="en" lang="en">MobileNetV3-Large</span><span data-lang="zh" lang="zh">MobileNetV3-Large</span></dd></div>
+      <dl class="spec"><div><dt><span data-lang="en" lang="en">Two-teacher design</span><span data-lang="zh" lang="zh">双教师架构</span></dt><dd><span data-lang="en" lang="en">ConvNeXt-Small and PanDerm · Two orthogonal feature projections</span><span data-lang="zh" lang="zh">ConvNeXt-Small 与 PanDerm · 两路特征投影间施加正交约束</span></dd></div>
+<div><dt><span data-lang="en" lang="en">Competition entry</span><span data-lang="zh" lang="zh">参赛版本</span></dt><dd><span data-lang="en" lang="en">Single convolutional network · I designed the student network.</span><span data-lang="zh" lang="zh">团队提交单个卷积网络，我负责学生网络设计。</span></dd></div>
+<div><dt><span data-lang="en" lang="en">Backbone</span><span data-lang="zh" lang="zh">学生网络</span></dt><dd><span data-lang="en" lang="en">MobileNetV3-Large</span><span data-lang="zh" lang="zh">MobileNetV3-Large</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Exported model</span><span data-lang="zh" lang="zh">推理模型</span></dt><dd><span data-lang="en" lang="en">4,204,594 parameters</span><span data-lang="zh" lang="zh">4,204,594 个参数</span></dd></div>
-<div><dt><span data-lang="en" lang="en">Training</span><span data-lang="zh" lang="zh">训练方法</span></dt><dd><span data-lang="en" lang="en">Grouped distillation · 3 projection heads</span><span data-lang="zh" lang="zh">分组蒸馏 · 三个投影分支</span></dd></div>
+<div><dt><span data-lang="en" lang="en">Post-contest prototype</span><span data-lang="zh" lang="zh">赛后原型</span></dt><dd><span data-lang="en" lang="en">Grouped distillation · Three teachers and three projection heads</span><span data-lang="zh" lang="zh">三教师分组蒸馏 · 三个投影分支</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Alignment</span><span data-lang="zh" lang="zh">特征对齐</span></dt><dd><span data-lang="en" lang="en">Six reference images · Cosine similarity</span><span data-lang="zh" lang="zh">六张参照图 · 余弦相似度</span></dd></div></dl>
     </section>
   </article>

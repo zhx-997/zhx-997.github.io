@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-en="CPU117 · Pipelined RISC-V Processor · Haoxuan Zeng">CPU117 · RISC-V 流水线处理器 · 曾浩轩</title>
-<meta name="description" content="I led the design of CPU117, a RISC-V processor that implements a subset of RV32I. Our six-stage competition design used dynamic branch prediction to select the next fetch address. I worked on RTL, synthesis and physical design. After the competition, I split fetch into request and response stages and forwarded load results directly to the branch comparator. A dependent branch could then resolve one cycle earlier. The seven-stage core passed all 23 tests in RTL, post-synthesis and post-route simulations. We checked 5,057 instruction commits at RTL.">
+<title data-en="CPU117 · Seven-Stage RISC-V Processor · Haoxuan Zeng">CPU117 · 七级流水线 RISC-V 处理器 · 曾浩轩</title>
+<meta name="description" content="I designed a seven-stage pipeline for CPU117, a 32-bit RISC-V processor that supports 20 RV32I instructions and uses an eight-entry table for dynamic branch prediction. I led the original six-stage competition design from RTL through physical implementation in TSMC 65 nm LP. We used Synopsys VCS and Verdi for simulation and debugging, Design Compiler for synthesis, and Cadence Innovus for placement, routing and timing optimization. After the contest, I split instruction fetch into request and response stages and implemented the seven-stage core in SKY130. It passed all 23 tests at RTL, after synthesis and after routing.">
 <link rel="canonical" href="https://zhx-997.github.io/research/riscv/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/journey/profile.css?v=figures4">
@@ -21,9 +21,9 @@
 </header>
 <main>
   <article>
-    <h1><span data-lang="en" lang="en">CPU117 · Pipelined RISC-V Processor</span><span data-lang="zh" lang="zh">CPU117 · RISC-V 流水线处理器</span></h1>
+    <h1><span data-lang="en" lang="en">CPU117 · Seven-Stage RISC-V Processor</span><span data-lang="zh" lang="zh">CPU117 · 七级流水线 RISC-V 处理器</span></h1>
     <p class="credit"><span data-lang="en" lang="en">Summer 2026 · China College IC Innovation Competition · SoC team lead · Provincial second prize</span><span data-lang="zh" lang="zh">2026 年夏 · 集创赛 SoC 赛道 · 队长 · 省级二等奖</span></p>
-    <p class="lead"><span data-lang="en" lang="en">I led the design of CPU117, a RISC-V processor that implements a subset of RV32I. Our six-stage competition design used dynamic branch prediction to select the next fetch address. I worked on RTL, synthesis and physical design. After the competition, I split fetch into request and response stages and forwarded load results directly to the branch comparator. A dependent branch could then resolve one cycle earlier. The seven-stage core passed all 23 tests in RTL, post-synthesis and post-route simulations. We checked 5,057 instruction commits at RTL.</span><span data-lang="zh" lang="zh">CPU117 是我带队设计的 RISC-V 处理器，支持 RV32I 指令子集。参赛版采用六级流水线，通过动态分支预测选择下一条指令的地址。我参与了 RTL 设计、综合和布局布线。赛后，我把取指拆成请求和返回两级，并把访存结果直接送到分支比较器，让依赖加载结果的分支提前一拍完成判断。七级版在 RTL、综合后和布线后仿真中均通过 23 组测试，RTL 仿真共核对了 5,057 次指令提交。</span></p>
+    <p class="lead"><span data-lang="en" lang="en">I designed a seven-stage pipeline for CPU117, a 32-bit RISC-V processor that supports 20 RV32I instructions and uses an eight-entry table for dynamic branch prediction. I led the original six-stage competition design from RTL through physical implementation in TSMC 65 nm LP. We used Synopsys VCS and Verdi for simulation and debugging, Design Compiler for synthesis, and Cadence Innovus for placement, routing and timing optimization. After the contest, I split instruction fetch into request and response stages and implemented the seven-stage core in SKY130. It passed all 23 tests at RTL, after synthesis and after routing.</span><span data-lang="zh" lang="zh">我为 32 位 RISC-V 处理器 CPU117 设计了七级流水线，支持 20 条 RV32I 指令，并用 8 项预测表实现动态分支预测。集创赛期间，我带队完成了六级版从 RTL 设计到布局布线的全流程。我们采用台积电 65 nm LP 工艺，用 Synopsys VCS 和 Verdi 仿真调试、Design Compiler 做逻辑综合、Cadence Innovus 完成布局布线和时序优化。赛后，我把取指拆为请求和返回两级，在 SKY130 上实现了七级版。RTL、综合后和布线后仿真均通过 23 组测试。</span></p>
     <div class="refs"><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/tree/main/seven"><span data-lang="en" lang="en">Seven-stage code</span><span data-lang="zh" lang="zh">七级版源码</span></a>
       <a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/blob/main/seven/README.md#各阶段结果"><span data-lang="en" lang="en">Test results</span><span data-lang="zh" lang="zh">验证记录</span></a>
       <a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU/blob/main/docs/CPU117-seven-stage.tex"><span data-lang="en" lang="en">Documentation</span><span data-lang="zh" lang="zh">技术文档</span></a>
@@ -31,12 +31,13 @@
     <section>
       <h2><span data-lang="en" lang="en">A branch that depends on a load</span><span data-lang="zh" lang="zh">加载指令后的分支判断</span></h2>
       <p><span data-lang="en" lang="en">A branch immediately after a load needs the value being read from memory. The pipeline stalls for one cycle, then forwards the result to the branch comparator one cycle before writeback.</span><span data-lang="zh" lang="zh">分支指令紧跟在加载指令后面，需要用到刚从内存读出的数。流水线停顿一拍，随后把访存结果直接送到分支比较器，提前一拍完成比较。</span></p>
+      
       <figure class="evidence">
         <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/seven-load-branch.svg" alt="七级流水线的加载与分支仿真波形" data-en="Load and branch waveform from the seven-stage pipeline"></button>
         <figcaption><span data-lang="en" lang="en">A bubble enters at cycle 579. At cycle 580 the comparator sees the loaded value, 171. The load retires at cycle 581.</span><span data-lang="zh" lang="zh">第 579 拍插入气泡。第 580 拍，访存返回的 171 已出现在比较器输入端。第 581 拍，加载指令提交。</span></figcaption>
       </figure>
     </section>
-    <section>
+    <section id="instruction">
       <h2><span data-lang="en" lang="en">A load through two pipelines</span><span data-lang="zh" lang="zh">同一条加载指令的两条路径</span></h2>
       <figure class="motion">
       <button type="button" class="enlarge" aria-haspopup="dialog">
@@ -63,9 +64,9 @@
     </figure>
     <section class="technical">
       <h2><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></h2>
-      <dl class="spec"><div><dt><span data-lang="en" lang="en">Competition</span><span data-lang="zh" lang="zh">参赛版</span></dt><dd><span data-lang="en" lang="en">Six stages · RV32I subset · TSMC 65 nm LP</span><span data-lang="zh" lang="zh">六级流水线 · RV32I 子集 · TSMC 65 nm LP</span></dd></div>
+      <dl class="spec"><div><dt><span data-lang="en" lang="en">Competition</span><span data-lang="zh" lang="zh">参赛版</span></dt><dd><span data-lang="en" lang="en">Six stages · 16 RV32I instructions · TSMC 65 nm LP</span><span data-lang="zh" lang="zh">六级流水线 · 16 条 RV32I 指令 · 台积电 65 nm LP</span></dd></div>
 <div><dt><span data-lang="en" lang="en">EDA tools</span><span data-lang="zh" lang="zh">参赛工具</span></dt><dd><span data-lang="en" lang="en">VCS, Verdi, Design Compiler (DC) and Innovus</span><span data-lang="zh" lang="zh">VCS 仿真、Verdi 调试、Design Compiler（DC）综合、Innovus 布局布线</span></dd></div>
-<div><dt><span data-lang="en" lang="en">Redesign</span><span data-lang="zh" lang="zh">赛后重构</span></dt><dd><span data-lang="en" lang="en">Seven stages · SKY130 HD · Yosys and OpenROAD</span><span data-lang="zh" lang="zh">七级流水线 · SKY130 HD · Yosys 综合、OpenROAD 布局布线</span></dd></div>
+<div><dt><span data-lang="en" lang="en">Redesign</span><span data-lang="zh" lang="zh">赛后重构</span></dt><dd><span data-lang="en" lang="en">Seven stages · 20 RV32I instructions · SKY130 HD · Yosys and OpenROAD</span><span data-lang="zh" lang="zh">七级流水线 · 20 条 RV32I 指令 · SKY130 HD · Yosys 综合、OpenROAD 布局布线</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Seven-stage RTL</span><span data-lang="zh" lang="zh">七级验证</span></dt><dd><span data-lang="en" lang="en">23 programs · 5,057 instruction commits checked</span><span data-lang="zh" lang="zh">23 组程序全部通过，核对 5,057 次指令提交</span></dd></div>
 <div><dt><span data-lang="en" lang="en">Physical design</span><span data-lang="zh" lang="zh">七级版图</span></dt><dd><span data-lang="en" lang="en">80 MHz constraint · DRC and LVS clean</span><span data-lang="zh" lang="zh">80 MHz 时钟约束 · DRC、LVS 通过</span></dd></div></dl>
     </section>
