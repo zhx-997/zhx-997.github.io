@@ -19,7 +19,11 @@ const notes = {
       'Layer 0 of the worst test set. The first read moved from cycle 30,392 to cycle 6,241, saving 21,455 cycles for this layer.'
     ],
     demo:['语音输入、数据装载与关键词识别','From speech input to keyword prediction'],
-    extras:[['/figures/routing.png','整机布线图','System layout'],['/figures/interconnect.png','引脚局部','Pin detail']]
+    gallery:['赛后版的整机布线与引脚局部','Routing and pin detail after the redesign'],
+    extras:[
+      ['routing.png',1568,1568,'蜂鸟 E203 与 Stream72 的整机布线，显示 M2、M3 和 M5 三层金属。','Routing of the E203 and Stream72 after the redesign. The view shows metal layers M2, M3 and M5.'],
+      ['interconnect.png',1568,896,'加速器西侧 g_rdata[0] 引脚附近的 14 × 8 µm 区域。深蓝色方块是连接 M4 和 M5 的过孔。','A 14 × 8 µm area around g_rdata[0] on the west side of the accelerator. Dark blue squares mark vias between M4 and M5.']
+    ]
   },
   cpu: {
     image:'seven-load-branch.svg',
@@ -38,7 +42,11 @@ const notes = {
       'A bubble enters at cycle 579. At cycle 580 the comparator sees the loaded value, 171. The load retires at cycle 581.'
     ],
     demo:['一条加载指令在六级和七级流水线中的执行过程','Following a load through the six- and seven-stage pipelines'],
-    extras:[['/figures/cpu117-wiring.svg','五层金属互连','Metal layers'],['/figures/seven-placement.svg','单元布局','Cell placement']]
+    gallery:['七级版的布局与布线','Placement and routing of the seven-stage core'],
+    extras:[
+      ['seven-placement.svg',1320,605,'七级版采用 SKY130 HD 标准单元库，核心区利用率为 45.75%。','The seven-stage core uses SKY130 HD standard cells with 45.75% core utilization.'],
+      ['cpu117-wiring.svg',1240,1040,'反相器 _6091_ 周围 50 × 50 µm 区域的五层金属互连。图中拉开了层间距，便于查看各层走线。','Metal layers M1 through M5 in a 50 × 50 µm window around inverter _6091_. Vertical spacing is exaggerated to show the routing.']
+    ]
   },
   distill: {
     image:'distillation.svg',english:'distillation-en.svg',
@@ -107,8 +115,37 @@ module.exports = function article(p, {domain, text, esc}) {
   if(report&&report!==proof?.[2])resources.push(link(repo+report,id==='meta'?'架构':'技术文档',id==='meta'?'Architecture':'Documentation'));
   if(p.demo)resources.push(link(p.demo,'交互演示','Interactive demo'));
   if(movie)resources.push(link('#film','观看演示','Watch demo'));
-  if(id==='pet')resources.push(link(repo+'/blob/main/HimariLive/Himari-Hands.mp4','键鼠联动','Keyboard demo'),link(repo+'#桃信','桃信说明','MomoTalk'),link(repo+'/blob/main/docs/media/Himari-Gestures.mp4','演示视频','Gestures'));
-  const extra=(note.extras||[]).map(a=>link(...a));
+  if(id==='pet')resources.push(link(repo+'#桃信','桃信说明','MomoTalk'));
+  function illustration(src,alt,caption,english,size=''){
+    return `<figure class="evidence">
+        <button type="button" class="enlarge" aria-haspopup="dialog"><img src="${src}" alt="${esc(alt[0])}" data-en="${esc(alt[1])}"${english?' data-english="/figures/'+english+'"':''}${size}></button>
+        <figcaption>${both(caption)}</figcaption>
+      </figure>`;
+  }
+  const gallery=note.extras?`
+    <section class="layout-figures ${id}">
+      <h2>${both(note.gallery)}</h2>
+      <div class="sheets">
+      ${note.extras.map(([file,w,h,zh,en])=>illustration('/figures/'+file,[zh,en],[zh,en],null,` width="${w}" height="${h}" loading="lazy" decoding="async"`)).join('\n      ')}
+      </div>
+    </section>`:'';
+  const gestures=id==='pet'?`
+    <section class="gestures">
+      <h2>${text('Desktop interaction','桌面交互')}</h2>
+      <div class="sheets">
+        <figure><img loading="lazy" src="/figures/pet.webp" width="284" height="360" alt=""><figcaption>${text('Idle gestures','待机动作')}</figcaption></figure>
+        <figure><img loading="lazy" src="/figures/hands.webp" width="360" height="360" alt=""><figcaption>${text('Keyboard and mouse input','键盘与鼠标联动')}</figcaption></figure>
+      </div>
+      <button type="button" id="pause-gestures" hidden></button>
+    </section>`:'';
+  const viewer=`<dialog id="figure-view" aria-labelledby="figure-caption">
+    <div class="modalTop">
+      <button type="button" id="figure-scale" aria-pressed="false">${text('Zoom in','放大')}</button>
+      <button type="button" id="figure-close" autofocus>${text('Close','关闭')}</button>
+    </div>
+    <div class="figure-scroll"><img alt=""></div>
+    <p id="figure-caption"></p>
+  </dialog>`;
   const rows=facts.map(([key,value,cn,detail])=>'<div><dt>'+text(key,cn)+'</dt><dd>'+text(value,detail)+'</dd></div>').join('\n');
   const times=(chapters||[]).map(([t,zh,en])=>'<button type="button" data-time="'+t+'">'+text(en,zh)+'</button>').join('');
   const demo=movie?`
@@ -126,9 +163,9 @@ module.exports = function article(p, {domain, text, esc}) {
 <meta name="description" content="${esc(intro[1])}">
 <link rel="canonical" href="${url}">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/journey/profile.css?v=projects2">
-<link rel="stylesheet" href="/journey/article.css?v=projects2">
-<script src="/journey/article.js?v=projects2"></script>
+<link rel="stylesheet" href="/journey/profile.css?v=figures4">
+<link rel="stylesheet" href="/journey/article.css?v=figures4">
+<script src="/journey/article.js?v=figures4"></script>
 </head>
 <body class="paper">
 <header class="mast">
@@ -144,18 +181,15 @@ module.exports = function article(p, {domain, text, esc}) {
     <section>
       <h2>${both(note.section)}</h2>
       <p>${both(note.note)}</p>
-      <figure class="evidence">
-        <a href="${fig}" target="_blank" rel="noopener"${note.english?' data-english="/figures/'+note.english+'"':''}><img src="${fig}" alt="${esc(alt[0])}" data-en="${esc(alt[1])}"></a>
-        <figcaption>${both(note.caption)}</figcaption>
-      </figure>
-      ${extra.length?'<div class="refs">'+extra.join('')+'</div>':''}
-    </section>${demo}
+      ${illustration(fig,alt,note.caption,note.english)}
+    </section>${gallery}${gestures}${demo}
     <details>
       <summary>${text('Technical details','技术细节')}</summary>
       <dl class="spec">${rows}</dl>
     </details>
   </article>
 </main>
+${viewer}
 <footer><a href="/#${id}">← ${text('Back to projects','返回项目列表')}</a><a href="${repo}">GitHub ↗</a></footer>
 </body>
 </html>

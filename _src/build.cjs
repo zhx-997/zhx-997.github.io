@@ -55,8 +55,8 @@ const page = (url,titles,html,desc) => {
   <meta property="og:url" content="${domain}${url}">
   <meta property="og:type" content="website">
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
-  <script src="/site.js?v=28e3"></script>
-  <link rel="stylesheet" href="/site.css?v=28e3">
+  <script src="/site.js?v=inline4"></script>
+  <link rel="stylesheet" href="/site.css?v=inline4">
 </head>
 <body id="top">
   <a class="skip" href="#main">${text('Skip to content','跳到正文')}</a>
@@ -95,14 +95,21 @@ const evidence = {
   riscv:['seven-exit.svg','Branch waveform','分支波形','CPU117 branch recovery','CPU117 分支纠错'],
   kwt:['routing.png','Chip layout','整机布线图','E203 and Stream72 after routing','蜂鸟 E203 与 Stream72 整机布线'],
   distillation:['distillation.svg','Training diagram','训练流程图','Grouped multi-teacher distillation','多教师分组蒸馏'],
+  metasurface:['b2-comparison.svg','Diffraction at 800 nm','800 nm 下的分光结果','Target and simulated diffraction patterns at 800 nm','800 nm 下的目标光斑与仿真光斑'],
+  pet:['momotalk.svg','MomoTalk communication paths','桃信通信路径','Two local communication paths for MomoTalk','桃信聊天窗口的两种本地通信路径'],
   modeling:['geometry.svg','Search geometry','定位几何图','Radio source localization','无线电干扰源定位']
 };
 function preview(slug) {
   if (!evidence[slug]) return '';
   const [file,en,zh,altEn,altZh] = evidence[slug];
   const cn = '/figures/'+file;
-  const intl = ['distillation','modeling'].includes(slug)?cn.replace('.svg','-en.svg'):cn;
-  return `<a class="expand plate-link" href="${intl}" data-src-zh="${cn}" data-src-en="${intl}" data-caption-en="${esc(altEn)}" data-caption-zh="${esc(altZh)}">${text(en,zh)}${icon('zoom')}</a>`;
+  const intl = ['distillation','modeling','metasurface','pet'].includes(slug)?cn.replace('.svg','-en.svg'):cn;
+  return `<figure class="inline-preview">
+      <button type="button" class="expand plate" aria-haspopup="dialog" data-src-zh="${cn}" data-src-en="${intl}" data-caption-en="${esc(altEn)}" data-caption-zh="${esc(altZh)}">
+        <img src="${intl}" loading="lazy" decoding="async" alt="${esc(altEn)}" data-zh="${esc(altZh)}">${icon('zoom')}
+      </button>
+      <figcaption>${text(en,zh)}</figcaption>
+    </figure>`;
 }
 function record({slug,id,repo,demo,title,meta,description,result,proof,movie}) {
   const name = text(title[1],title[0]);
@@ -116,7 +123,7 @@ function record({slug,id,repo,demo,title,meta,description,result,proof,movie}) {
   const recordLink = proof ? `<a href="${repo+proof[2]}">${text(proof[1],proof[0])}${icon('external')}</a>` : '';
   const movieLink = movie ? ['en','zh'].map(lang=>`<a data-lang="${lang}" lang="${lang}" href="/?lang=${lang}&demo=${id}#${id}">${lang==='zh'?'观看动画':'View animation'}${icon('external')}</a>`).join('') : '';
   const links = repo
-    ? `<a href="/research/${slug}/">${text('Project page','项目简介')}</a><a href="${repo}">GitHub${icon('external')}</a>${recordLink}${demoLink}${movieLink}${preview(slug)}`
+    ? `<a href="/research/${slug}/">${text('Project page','项目简介')}</a><a href="${repo}">GitHub${icon('external')}</a>${recordLink}${demoLink}${movieLink}`
     : movieLink;
   return `<article id="${slug}" class="project">
   ${alias}
@@ -125,7 +132,7 @@ function record({slug,id,repo,demo,title,meta,description,result,proof,movie}) {
     <div class="role">${text(meta[1],meta[0])}</div>
     <p>${text(description[1],description[0])}</p>
     ${result?`<p>${text(result[1],result[0])}</p>`:''}
-    <div class="project-links">${links}</div>
+    <div class="project-links">${links}</div>${preview(slug)}
   </div>
 </article>`;
 }

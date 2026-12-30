@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://zhx-997.github.io/">
 <meta property="og:title" content="Haoxuan Zeng · 曾浩轩">
 <meta property="og:image" content="https://zhx-997.github.io/haoxuan-zeng.webp">
-<link rel="stylesheet" href="journey/profile.css?v=folio3">
+<link rel="stylesheet" href="journey/profile.css?v=folio4">
 </head>
 <body id="top">
 <a href="#main" class="sr" data-en="Skip to content">跳至正文</a>
@@ -40,18 +40,42 @@
       <div class="refs intro-links">
         <a href="https://github.com/zhx-997">GitHub</a>
         <button type="button" id="print-cv" data-en="Print CV">打印简历</button>
-        <a href="#courses" data-en="Coursework">相关课程</a>
+
       </div>
       <div class="print-contact"><a href="https://zhx-997.github.io/">zhx-997.github.io</a>　·　<a href="https://github.com/zhx-997">github.com/zhx-997</a></div>
     </div>
   </div>
-  <figure class="plate">
-    <button id="view-wiring" type="button" aria-haspopup="dialog" aria-describedby="wiring-note"><img src="figures/cpu117-wiring.svg" width="1240" height="1040" fetchpriority="high" alt="CPU117 · M1–M5"></button>
-    <figcaption>
-      <span class="introduction"><span data-en="This is ">这是我带队设计的 RISC-V 处理器 </span><a id="intro-cpu" href="/research/riscv/?lang=zh">CPU117</a><span data-en=", a RISC-V processor I designed with my team.">。</span></span>
-      <span id="wiring-note" data-en="Seven-stage redesign · Five metal layers · 50 × 50 µm">七级版局部布线 · 五层金属 · 50 × 50 µm</span>
-    </figcaption>
-  </figure>
+  <section class="plate" aria-labelledby="cpu-title">
+    <div class="chip-copy">
+      <h2 id="cpu-title">CPU117</h2>
+      <p data-en="I led the design of this six-stage RISC-V processor. After the competition, I split instruction fetch into request and response stages to create the seven-stage version shown here.">这是我在集创赛中带队设计的 RISC-V 处理器。赛后，我把取指拆成请求和返回两级，将流水线从六级扩展到七级。</p>
+      <div class="refs">
+        <a id="intro-cpu" href="/research/riscv/?lang=zh" data-en="Project details">项目介绍</a>
+        <button type="button" data-watch="cpu" aria-haspopup="dialog"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5 13 8l-9 5.5Z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg><span data-en="Watch an instruction">指令执行演示</span></button>
+      </div>
+    </div>
+    <div class="chip-drawing">
+      <div class="chip-pair">
+        <button id="view-placement" type="button" aria-haspopup="dialog" aria-labelledby="placement-note">
+          <img src="figures/cpu-print.svg" width="500" height="500" alt="">
+        </button>
+        <button id="view-wiring" type="button" aria-haspopup="dialog" aria-labelledby="wiring-note">
+          <img src="figures/cpu117-wiring.svg" width="1240" height="1040" alt="CPU117 · M1–M5">
+        </button>
+        <!-- Window in die coordinates: x 218.11–268.11, y 207.56–257.56 µm. SVG y points down. -->
+        <svg class="callout" viewBox="0 0 620 240" aria-hidden="true" fill="none">
+          <path d="M125.83 118.34 341.84 75.23M125.83 138.07 341.84 181.4" stroke="#fff" stroke-width="3"/>
+          <path d="M125.83 118.34 341.84 75.23M125.83 138.07 341.84 181.4" stroke="#536787" stroke-width="1.15" stroke-dasharray="4 3"/>
+          <rect x="106.09" y="118.34" width="19.74" height="19.74" stroke="#fff" stroke-width="6"/>
+          <rect x="106.09" y="118.34" width="19.74" height="19.74" stroke="#123bb1" stroke-width="3" fill="#315bd1" fill-opacity=".18"/>
+        </svg>
+      </div>
+      <div class="chip-labels">
+        <span id="placement-note" data-en="Cell placement">七级版单元布局</span>
+        <span id="wiring-note" data-en="M1–M5 · 50 × 50 µm">五层金属布线 · 50 × 50 µm</span>
+      </div>
+    </div>
+  </section>
 </section>
 <section class="chapter" id="projects"><div class="wrap">
   <div class="heading"><h2 data-en="Selected Projects">代表项目</h2>
@@ -92,14 +116,7 @@
 </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Haoxuan Zeng</span><a href="https://github.com/zhx-997">GitHub</a><a href="https://zhx-997.github.io/likes/">Likes</a><a href="#top" data-en="Back to top">回到顶部</a></div></footer>
-<template id="degree"><div class="planbody">
-      <p data-en="The four-year 2024 curriculum totals 165.5 credits. General education accounts for 32, common foundations for 36.5, major foundations for 23, required major courses for 14, electives for 19 and practical work for 41.">按 2024 级修订版培养方案，四年共 165.5 学分。通识教育 32 学分，公共基础 36.5 学分，专业基础 23 学分，专业必修 14 学分，专业选修 19 学分，实践环节 41 学分。</p>
-      <p data-en="The 19 major elective credits cover microelectronics technology and design (7), electronic science and technology (7), and cross-disciplinary study (5). Practical work includes circuit labs, digital systems, embedded design and a graduation project.">19 学分的专业选修分为微电子工艺及设计类（A 组 7 学分）、电子科学与技术类（B 组 7 学分）和跨专业选修（C 组 5 学分，可按要求用 A/B 组课程替代）。实践环节包括电路实验、数字系统课程设计与实践、嵌入式系统课程设计和毕业设计等。</p>
-      <p data-en="The department lists five research areas. They cover IC design, fundamental micro- and nanoelectronics, chip manufacturing and design automation, intelligent sensing chips and systems, and radio propagation channels.">电子科学与技术系的研究覆盖五个方向，分别是集成电路设计、微纳电子学基础研究、芯片制造与设计自动化、智能感知芯片与系统和电波传播信道研究。</p>
-      <p class="meta" data-en="Source · Tongji University, Microelectronics Science and Engineering, 2024 curriculum, September 2026 revision.">依据《2024 级微电子科学与工程专业培养方案》2026 年 9 月修订版及同级选课说明整理。</p>
-      <div class="refs"><a href="https://est.tongji.edu.cn/xgk/list.htm" data-en="Department overview">系所介绍</a><a href="https://see.tongji.edu.cn/__local/2/D0/E6/BC34E2580CEB504C545871D2858_9F312AF0_28BAE.pdf#page=4" data-en="Selected courses (PDF)">学院课程选列（PDF）</a></div>
-    </div></template>
 <dialog id="viewer" aria-labelledby="modalTitle"><div class="modalTop"><span id="modalTitle"></span><button id="close" data-en="Close">关闭</button></div><div id="modalBody"></div></dialog>
 <script src="journey/projects.js?v=print01"></script>
-<script src="journey/content.js?v=folio3"></script>
+<script src="journey/content.js?v=folio4"></script>
 </body></html>

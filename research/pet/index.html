@@ -7,9 +7,9 @@
 <meta name="description" content="I built a 3D desktop companion with Python and ModernGL. The character’s hands follow keyboard and mouse input.">
 <link rel="canonical" href="https://zhx-997.github.io/research/pet/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/journey/profile.css?v=projects2">
-<link rel="stylesheet" href="/journey/article.css?v=projects2">
-<script src="/journey/article.js?v=projects2"></script>
+<link rel="stylesheet" href="/journey/profile.css?v=figures4">
+<link rel="stylesheet" href="/journey/article.css?v=figures4">
+<script src="/journey/article.js?v=figures4"></script>
 </head>
 <body class="paper">
 <header class="mast">
@@ -23,17 +23,22 @@
     <p class="lead"><span data-lang="en" lang="en">I built a 3D desktop companion with Python and ModernGL. The character’s hands follow keyboard and mouse input.</span><span data-lang="zh" lang="zh">我用 Python 和 ModernGL 开发了一个 3D 桌宠，让角色的手部动作跟随键盘和鼠标输入。</span></p>
     <div class="refs"><a href="https://github.com/zhx-997/dsh-himari-pet"><span data-lang="en" lang="en">Code</span><span data-lang="zh" lang="zh">源码</span></a>
       <a href="https://github.com/zhx-997/dsh-himari-pet/blob/main/HimariLive/assets/motion.js"><span data-lang="en" lang="en">Documentation</span><span data-lang="zh" lang="zh">技术文档</span></a>
-      <a href="https://github.com/zhx-997/dsh-himari-pet/blob/main/HimariLive/Himari-Hands.mp4"><span data-lang="en" lang="en">Keyboard demo</span><span data-lang="zh" lang="zh">键鼠联动</span></a>
-      <a href="https://github.com/zhx-997/dsh-himari-pet#桃信"><span data-lang="en" lang="en">MomoTalk</span><span data-lang="zh" lang="zh">桃信说明</span></a>
-      <a href="https://github.com/zhx-997/dsh-himari-pet/blob/main/docs/media/Himari-Gestures.mp4"><span data-lang="en" lang="en">Gestures</span><span data-lang="zh" lang="zh">演示视频</span></a></div>
+      <a href="https://github.com/zhx-997/dsh-himari-pet#桃信"><span data-lang="en" lang="en">MomoTalk</span><span data-lang="zh" lang="zh">桃信说明</span></a></div>
     <section>
       <h2><span data-lang="en" lang="en">The MomoTalk chat window</span><span data-lang="zh" lang="zh">桃信聊天窗口</span></h2>
       <p><span data-lang="en" lang="en">The chat window can send a message to a local plugin over HTTP or talk to the Codex CLI through standard input and output.</span><span data-lang="zh" lang="zh">聊天窗口可以沿两条路径发送消息。一条通过本机 HTTP 接口连接插件，另一条通过标准输入和输出与 Codex CLI 通信。</span></p>
       <figure class="evidence">
-        <a href="/figures/momotalk.svg" target="_blank" rel="noopener" data-english="/figures/momotalk-en.svg"><img src="/figures/momotalk.svg" alt="桃信聊天窗口的两种本地通信路径" data-en="Two local communication paths for the MomoTalk chat window"></a>
+        <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/momotalk.svg" alt="桃信聊天窗口的两种本地通信路径" data-en="Two local communication paths for the MomoTalk chat window" data-english="/figures/momotalk-en.svg"></button>
         <figcaption><span data-lang="en" lang="en">Dashed red arrows trace each reply back to the chat window.</span><span data-lang="zh" lang="zh">红色虚线标出回复返回聊天窗口的路径。</span></figcaption>
       </figure>
-      
+    </section>
+    <section class="gestures">
+      <h2><span data-lang="en" lang="en">Desktop interaction</span><span data-lang="zh" lang="zh">桌面交互</span></h2>
+      <div class="sheets">
+        <figure><img loading="lazy" src="/figures/pet.webp" width="284" height="360" alt=""><figcaption><span data-lang="en" lang="en">Idle gestures</span><span data-lang="zh" lang="zh">待机动作</span></figcaption></figure>
+        <figure><img loading="lazy" src="/figures/hands.webp" width="360" height="360" alt=""><figcaption><span data-lang="en" lang="en">Keyboard and mouse input</span><span data-lang="zh" lang="zh">键盘与鼠标联动</span></figcaption></figure>
+      </div>
+      <button type="button" id="pause-gestures" hidden></button>
     </section>
     <details>
       <summary><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></summary>
@@ -44,6 +49,14 @@
     </details>
   </article>
 </main>
+<dialog id="figure-view" aria-labelledby="figure-caption">
+    <div class="modalTop">
+      <button type="button" id="figure-scale" aria-pressed="false"><span data-lang="en" lang="en">Zoom in</span><span data-lang="zh" lang="zh">放大</span></button>
+      <button type="button" id="figure-close" autofocus><span data-lang="en" lang="en">Close</span><span data-lang="zh" lang="zh">关闭</span></button>
+    </div>
+    <div class="figure-scroll"><img alt=""></div>
+    <p id="figure-caption"></p>
+  </dialog>
 <footer><a href="/#pet">← <span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目列表</span></a><a href="https://github.com/zhx-997/dsh-himari-pet">GitHub ↗</a></footer>
 </body>
 </html>

@@ -17,13 +17,12 @@
       img.dataset.en ??= img.alt;
       img.alt = img.dataset[lang];
     }
-    for (const link of document.querySelectorAll('a.expand')) {
+    for (const link of document.querySelectorAll('a.expand,button.expand')) {
       const href = link.getAttribute('data-src-'+lang);
-      if (href && link.getAttribute('href')!==href) {
-        link.href=href;
-        const img=link.querySelector('img');
-        if (img) img.src=href;
-      }
+      if (!href) continue;
+      if (link.tagName==='A') link.href=href;
+      const img=link.querySelector('img');
+      if (img && img.getAttribute('src')!==href) img.src=href;
     }
     for (const a of document.querySelectorAll('a[href^="/"]')) {
       const u = new URL(a.href);
@@ -73,15 +72,16 @@
         frame.scrollLeft = x*img.width-frame.clientWidth/2;
         frame.scrollTop = y*img.height-frame.clientHeight/2;
       }
-      for (const link of document.querySelectorAll('a.expand')) {
+      for (const link of document.querySelectorAll('a.expand,button.expand')) {
         link.onclick = event => {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
-          viewer.classList.toggle('drawing',link.pathname.endsWith('.svg')||link.pathname.endsWith('/pipeline6.png'));
-          img.src=link.href;
+          const src=link.getAttribute('data-src-'+root.lang)||link.href;
+          viewer.classList.toggle('drawing',src.endsWith('.svg')||src.endsWith('/pipeline6.png'));
+          img.src=src;
           img.alt=link.getAttribute('data-caption-'+root.lang);
           document.querySelector('#view-caption').textContent=img.alt;
-          document.querySelector('#view-file').href=link.href;
+          document.querySelector('#view-file').href=src;
           setZoom(false);
           viewer.showModal();
           frame.scrollTo(0,0);

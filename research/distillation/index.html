@@ -7,9 +7,9 @@
 <meta name="description" content="I designed the student network for dermoscopic image classification and reproduced OrthKD with a senior student. Our competition entry used a single convolutional network. After the contest I tested a grouped distillation prototype with three teachers.">
 <link rel="canonical" href="https://zhx-997.github.io/research/distillation/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/journey/profile.css?v=projects2">
-<link rel="stylesheet" href="/journey/article.css?v=projects2">
-<script src="/journey/article.js?v=projects2"></script>
+<link rel="stylesheet" href="/journey/profile.css?v=figures4">
+<link rel="stylesheet" href="/journey/article.css?v=figures4">
+<script src="/journey/article.js?v=figures4"></script>
 </head>
 <body class="paper">
 <header class="mast">
@@ -28,10 +28,9 @@
       <h2><span data-lang="en" lang="en">Three branches during training</span><span data-lang="zh" lang="zh">训练时的三个分支</span></h2>
       <p><span data-lang="en" lang="en">Each teacher compares the input with six reference images. One student branch learns the average similarity across the three teachers. Two other branches learn how each group differs from that average.</span><span data-lang="zh" lang="zh">对每张输入图像，三个教师网络分别计算它和六张参照图的相似度。学生网络用一个分支学习三个教师的平均结果，另外两个分支学习各组与平均结果的差异。</span></p>
       <figure class="evidence">
-        <a href="/figures/distillation.svg" target="_blank" rel="noopener" data-english="/figures/distillation-en.svg"><img src="/figures/distillation.svg" alt="三个教师网络的训练分支和学生网络推理路径" data-en="Three teachers, their training branches and the student inference path"></a>
+        <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/distillation.svg" alt="三个教师网络的训练分支和学生网络推理路径" data-en="Three teachers, their training branches and the student inference path" data-english="/figures/distillation-en.svg"></button>
         <figcaption><span data-lang="en" lang="en">The projection layer maps 960 features to three six-dimensional vectors. Export removes this layer, leaving a 4.2-million-parameter MobileNetV3-Large for inference.</span><span data-lang="zh" lang="zh">训练时，投影层把 960 维特征映射成三组 6 维向量。导出时移除投影层，推理只运行约 420 万参数的 MobileNetV3-Large。</span></figcaption>
       </figure>
-      
     </section>
     <figure id="film">
       <video controls playsinline muted preload="none" width="1280" height="720" poster="/journey/demo/distill.jpg" src="/journey/demo/distill.mp4" aria-describedby="film-caption"></video>
@@ -47,6 +46,14 @@
     </details>
   </article>
 </main>
+<dialog id="figure-view" aria-labelledby="figure-caption">
+    <div class="modalTop">
+      <button type="button" id="figure-scale" aria-pressed="false"><span data-lang="en" lang="en">Zoom in</span><span data-lang="zh" lang="zh">放大</span></button>
+      <button type="button" id="figure-close" autofocus><span data-lang="en" lang="en">Close</span><span data-lang="zh" lang="zh">关闭</span></button>
+    </div>
+    <div class="figure-scroll"><img alt=""></div>
+    <p id="figure-caption"></p>
+  </dialog>
 <footer><a href="/#distill">← <span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目列表</span></a><a href="https://github.com/zhx-997/DermTriage">GitHub ↗</a></footer>
 </body>
 </html>

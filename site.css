@@ -222,3 +222,10 @@ footer { margin-top:auto; background:var(--soft); border-top:1px solid var(--lin
   figure,table,.project,.selected article { break-inside:avoid }
   h1,h2,h3 { break-after:avoid }
 }
+
+.group .project,.group .note { min-width:0 }
+.group .inline-preview { margin:22px 0 0 }
+.inline-preview button { width:100% }
+.inline-preview img { width:100%; max-height:360px; object-fit:contain; background:#fff }
+.inline-preview figcaption { text-align:center }
+#kwt .inline-preview img { width:min(100%,360px) }

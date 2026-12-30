@@ -7,9 +7,9 @@
 <meta name="description" content="We planned where a quadruped robot should take bearings and how it should search for a radio source. Intersecting bearing regions narrowed the search area under ±1° of angular uncertainty.">
 <link rel="canonical" href="https://zhx-997.github.io/research/modeling/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/journey/profile.css?v=projects2">
-<link rel="stylesheet" href="/journey/article.css?v=projects2">
-<script src="/journey/article.js?v=projects2"></script>
+<link rel="stylesheet" href="/journey/profile.css?v=figures4">
+<link rel="stylesheet" href="/journey/article.css?v=figures4">
+<script src="/journey/article.js?v=figures4"></script>
 </head>
 <body class="paper">
 <header class="mast">
@@ -28,10 +28,9 @@
       <h2><span data-lang="en" lang="en">Choosing where to search</span><span data-lang="zh" lang="zh">测向后的搜索位置</span></h2>
       <p><span data-lang="en" lang="en">In case C, three bearing constraints enclose a triangle. A robot at the midpoint of its longest side misses one vertex with its 20 m detection radius. Moving to the center of the smallest enclosing circle puts all three vertices within reach.</span><span data-lang="zh" lang="zh">在算例 C 中，三条测向边界围成了一个三角形。机器人停在最长边中点时，最远的顶点超出了 20 米探测范围。移到最小覆盖圆圆心后，三个顶点都进入了探测范围。</span></p>
       <figure class="evidence">
-        <a href="/figures/geometry.svg" target="_blank" rel="noopener" data-english="/figures/geometry-en.svg"><img src="/figures/geometry.svg" alt="最长边中点与最小覆盖圆圆心的定位误差比较" data-en="Longest-side midpoint and smallest enclosing circle"></a>
+        <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/geometry.svg" alt="最长边中点与最小覆盖圆圆心的定位误差比较" data-en="Longest-side midpoint and smallest enclosing circle" data-english="/figures/geometry-en.svg"></button>
         <figcaption><span data-lang="en" lang="en">The distance to the farthest vertex drops from 21.52 m to 17.12 m.</span><span data-lang="zh" lang="zh">最远顶点与机器人的距离从 21.52 米降到 17.12 米。</span></figcaption>
       </figure>
-      
     </section>
     <details>
       <summary><span data-lang="en" lang="en">Technical details</span><span data-lang="zh" lang="zh">技术细节</span></summary>
@@ -42,6 +41,14 @@
     </details>
   </article>
 </main>
+<dialog id="figure-view" aria-labelledby="figure-caption">
+    <div class="modalTop">
+      <button type="button" id="figure-scale" aria-pressed="false"><span data-lang="en" lang="en">Zoom in</span><span data-lang="zh" lang="zh">放大</span></button>
+      <button type="button" id="figure-close" autofocus><span data-lang="en" lang="en">Close</span><span data-lang="zh" lang="zh">关闭</span></button>
+    </div>
+    <div class="figure-scroll"><img alt=""></div>
+    <p id="figure-caption"></p>
+  </dialog>
 <footer><a href="/#model">← <span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目列表</span></a><a href="https://github.com/zhx-997/CUMCM-2026-B">GitHub ↗</a></footer>
 </body>
 </html>

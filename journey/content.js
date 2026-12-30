@@ -5,31 +5,13 @@ let en=location.hash==='#en'||(query.get('lang')||stored||'zh')==='en';
 const tr=(a,b)=>en?b:a, pair=a=>a[en?1:0];
 const byId=Object.fromEntries(projectCatalog.map(p=>[p.id,p]));
 
-const paths=[
- {name:['电磁波','Waves'],first:['电磁场与电磁波、信号与系统','Electromagnetic Fields and Waves, Signals and Systems'],now:['微波工程与天线设计、高频电子线路','Microwave Engineering and Antenna Design, High-Frequency Electronic Circuits'],next:['射频集成电路设计、光电子学','RF IC Design, Optoelectronics'],link:'#meta',call:['光学超表面','Optical metasurfaces']},
- {name:['数字电路','Digital'],first:['数字电子技术、数据结构','Digital Electronics, Data Structures'],now:['数字电子系统的设计自动化、集成电路测试与验证方法学、人工智能理论与实践','Digital Design Automation, IC Testing and Verification, AI Theory and Practice'],next:['数字集成电路分析与设计、集成系统芯片设计原理、嵌入式系统、嵌入式系统课程设计','Digital IC Design, System-on-Chip Design, Embedded Systems and Design Lab'],link:'#cpu',call:['CPU117 与 Stream72','CPU117 and Stream72']},
- {name:['半导体器件','Devices'],first:['大学物理、电路理论','University Physics, Circuit Theory'],now:['半导体物理、集成电路工艺技术与版图设计实践','Semiconductor Physics, IC Process and Layout Lab'],next:['半导体器件原理','Semiconductor Devices'],link:'#kwt',call:['从电路看整机布线','Inspect the routed design']},
- {name:['模拟电路','Analog'],first:['电路理论、模拟电子技术','Circuit Theory, Analog Electronics'],now:['模拟集成电路分析与设计、网络综合原理','Analog IC Analysis and Design, Network Synthesis'],next:['集成电路信号完整性分析','Signal Integrity in ICs'],link:'#courses',call:['查看培养方案','Curriculum overview']}
-];
-function subjects(p){
- return '<div class="subject">'+['first','now','next'].map((k,n)=>'<div class="courseLine"><span class="meta">'+tr(['基础','2026 年秋','2027 年春计划'][n],['Foundation','Fall 2026','Planned · Spring 2027'][n])+'</span><span>'+pair(p[k])+'</span></div>').join('')+'<div class="refs">'+(p.link==='#courses'?'':'<a href="'+p.link+'">'+pair(p.call)+'</a>')+'<button data-plan>'+tr('同济培养方案','Degree structure')+'</button></div></div>'
-}
 function modal(title,html){
  $('#modalBody video')?.pause();
  
  $('#modalTitle').textContent=title;$('#modalBody').innerHTML=html;if(!$('#viewer').open)$('#viewer').showModal();$('#viewer').scrollTop=0;syncPreviews();
 }
-$('#viewer').addEventListener('click',e=>{if(e.target.closest('#close,[data-return],a')||e.target===$('#viewer'))$('#viewer').close()});
+$('#viewer').addEventListener('click',e=>{if(e.target.closest('#close,a')||e.target===$('#viewer'))$('#viewer').close()});
 $('#viewer').addEventListener('close',()=>{$('#modalBody').replaceChildren();syncPreviews()});
-function courseList(){
- const plan='<div class="refs"><button data-plan>'+tr('同济大学 · 培养方案','Tongji curriculum')+'</button></div>';
- const rows=[1,0,2,3].map(i=>{
-  const p=paths[i];
-  return '<section class="course-group"><h3>'+pair(p.name)+'</h3>'+subjects(p).replace(/<button data-plan>[^<]+<\/button>/,'')+'</section>';
- });
- modal(tr('我的课程','Coursework'),rows.join('')+plan)
-}
-function openCourse(i){let p=paths[i];modal(tr('我的课程 · ','My courses · ')+pair(p.name),subjects(p))}
 const href=(link,text)=>'<a href="'+link+'">'+text+'</a>';
 const button=(attr,id,text)=>'<button type="button" data-'+attr+'="'+id+'">'+text+'</button>';
 function watch(id){
@@ -111,6 +93,11 @@ function fillPage(){
 }
 fillPage();
 $('#print-cv').onclick=()=>window.print();
+$('#view-placement').onclick=()=>{
+ const note=tr('CPU117 七级版的标准单元布局。首页蓝框标出了反相器 _6091_ 周围的 50 × 50 µm 区域，旁边的分层图展示了这一带的金属布线。','Standard-cell placement of the seven-stage CPU117. The blue outline on the homepage marks the 50 × 50 µm region around inverter _6091_ shown in the wiring detail.');
+ modal(tr('CPU117 · 标准单元布局','CPU117 · Standard-cell placement'),'<figure class="plate-zoom"><a href="figures/seven-placement.svg" target="_blank" rel="noopener"><img src="figures/seven-placement.svg" alt="CPU117 · SKY130 HD"></a><figcaption>'+note+'</figcaption></figure><div class="refs">'+
+  href(projectLink(byId.cpu),tr('项目介绍','Project'))+href(byId.cpu.repo+'/tree/main/seven',tr('七级版本源码','Seven-stage source'))+href('figures/seven-placement.svg',tr('查看矢量图','Open vector drawing'))+'</div>')
+};
 $('#view-wiring').onclick=()=>{
  const note=tr('这张图取自 CPU117 七级处理器的布线版图，展示反相器 _6091_ 周围 50 × 50 µm 的区域。金属层从 M1 到 M5 依次展开，层间距已放大。','A 50 × 50 µm region around inverter _6091_ in the final layout of the seven-stage CPU117. The five metal layers are separated vertically for clarity.');
  modal(tr('CPU117 · 五层金属互连','CPU117 · Five metal layers'),'<figure class="plate-zoom"><a href="figures/cpu117-wiring.svg" target="_blank" rel="noopener"><img src="figures/cpu117-wiring.svg" alt="CPU117 · M1–M5"></a><figcaption>'+note+'</figcaption></figure><div class="refs">'+
@@ -122,9 +109,6 @@ document.addEventListener('click',e=>{
  if(b.tagName==='A'&&b.getAttribute('href')?.startsWith('https://zhx-997.github.io/')){const link=new URL(b.href);link.searchParams.set('lang',en?'en':'zh');b.href=link.href}
  if(b.dataset.watch)watch(b.dataset.watch);
  if(b.dataset.seek!==undefined){const v=$('#modalBody video');v.currentTime=+b.dataset.seek;v.play().catch(()=>{})}
- if(b.hasAttribute('data-plan')){modal(tr('同济大学 · 2024 级微电子培养方案','Tongji · Microelectronics curriculum'),$('#degree').innerHTML);if(en)$$('#modalBody [data-en]').forEach(n=>n.textContent=n.dataset.en)}
- if(b.dataset.field)openCourse(+b.dataset.field);
- if(b.getAttribute('href')==='#courses'){e.preventDefault();courseList()}
 });
 $('#lang').onclick=()=>{
  const at=$$('.feature,.chapter,.minor').filter(n=>n.getBoundingClientRect().top<98).pop();
@@ -141,7 +125,6 @@ $('#lang').onclick=()=>{
 const oldAnchors={journey:'experience',mechanical:'about',transfer:'about',navigation:'experience',cpu117:'cpu',modeling:'model',distillation:'distill',stream72:'kwt',antenna:'publications',optics:'meta',metal:'kwt',placement:'cpu',layout:'cpu',wiring:'cpu',gate:'cpu',waves:'meta',compute:'cpu',inverter:'about',transistor:'cpu',award:'honors'};
 function jump(){
  const key=location.hash.slice(1);
- if(key==='courses')return courseList();
  if(key)document.getElementById(Object.hasOwn(oldAnchors,key)?oldAnchors[key]:key)?.scrollIntoView();
 }
 addEventListener('hashchange',jump);

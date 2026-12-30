@@ -7,9 +7,9 @@
 <meta name="description" content="Given a wavelength and target power in 49 diffraction orders, I use a conditional diffusion model to generate optical metasurface unit cells. Each candidate consists of a 64 × 64 binary pattern and a height.">
 <link rel="canonical" href="https://zhx-997.github.io/research/metasurface/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/journey/profile.css?v=projects2">
-<link rel="stylesheet" href="/journey/article.css?v=projects2">
-<script src="/journey/article.js?v=projects2"></script>
+<link rel="stylesheet" href="/journey/profile.css?v=figures4">
+<link rel="stylesheet" href="/journey/article.css?v=figures4">
+<script src="/journey/article.js?v=figures4"></script>
 </head>
 <body class="paper">
 <header class="mast">
@@ -29,10 +29,9 @@
       <h2><span data-lang="en" lang="en">Diffraction at 800 nm</span><span data-lang="zh" lang="zh">800 nm 下的分光结果</span></h2>
       <p><span data-lang="en" lang="en">A forward model selects 13 of 64 candidates for rigorous coupled-wave analysis (RCWA). The left panel shows the target and the middle panel shows the simulation for candidate 38. Larger dots indicate more power in that direction.</span><span data-lang="zh" lang="zh">正向网络从 64 个候选中选出 13 个，我再用严格耦合波分析（RCWA）逐一仿真。图中对比了目标光斑和第 38 号结构的仿真光斑。圆点越大，该方向分到的功率越多。</span></p>
       <figure class="evidence">
-        <a href="/figures/b2-comparison.svg" target="_blank" rel="noopener" data-english="/figures/b2-comparison-en.svg"><img src="/figures/b2-comparison.svg" alt="目标透射功率、38 号结构仿真功率和偏差最大的五个级次" data-en="Target and simulated power for candidate 38, with the five largest deviations"></a>
+        <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/b2-comparison.svg" alt="目标透射功率、38 号结构仿真功率和偏差最大的五个级次" data-en="Target and simulated power for candidate 38, with the five largest deviations" data-english="/figures/b2-comparison-en.svg"></button>
         <figcaption><span data-lang="en" lang="en">The largest gap occurs in the boxed (2, −2) order. Its simulated power share was 1.04%, or 9.27 percentage points below the 10.31% target.</span><span data-lang="zh" lang="zh">方框标出了偏差最大的 (2, −2) 级。目标功率占比为 10.31%，仿真值为 1.04%，相差 9.27 个百分点。</span></figcaption>
       </figure>
-      
     </section>
     <figure id="film">
       <video controls playsinline muted preload="none" width="1280" height="720" poster="/journey/demo/meta.jpg" src="/journey/demo/meta.mp4" aria-describedby="film-caption"></video>
@@ -48,6 +47,14 @@
     </details>
   </article>
 </main>
+<dialog id="figure-view" aria-labelledby="figure-caption">
+    <div class="modalTop">
+      <button type="button" id="figure-scale" aria-pressed="false"><span data-lang="en" lang="en">Zoom in</span><span data-lang="zh" lang="zh">放大</span></button>
+      <button type="button" id="figure-close" autofocus><span data-lang="en" lang="en">Close</span><span data-lang="zh" lang="zh">关闭</span></button>
+    </div>
+    <div class="figure-scroll"><img alt=""></div>
+    <p id="figure-caption"></p>
+  </dialog>
 <footer><a href="/#meta">← <span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目列表</span></a><a href="https://github.com/zhx-997/metasurface-anchor-diffusion">GitHub ↗</a></footer>
 </body>
 </html>

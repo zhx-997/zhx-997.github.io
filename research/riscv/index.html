@@ -7,9 +7,9 @@
 <meta name="description" content="I led the six-stage RISC-V processor project and worked on RTL, synthesis and physical design. After the contest I split instruction fetch into request and response stages. The seven-stage processor passed the same 23 programs in RTL, post-synthesis and post-route simulations.">
 <link rel="canonical" href="https://zhx-997.github.io/research/riscv/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/journey/profile.css?v=projects2">
-<link rel="stylesheet" href="/journey/article.css?v=projects2">
-<script src="/journey/article.js?v=projects2"></script>
+<link rel="stylesheet" href="/journey/profile.css?v=figures4">
+<link rel="stylesheet" href="/journey/article.css?v=figures4">
+<script src="/journey/article.js?v=figures4"></script>
 </head>
 <body class="paper">
 <header class="mast">
@@ -29,10 +29,22 @@
       <h2><span data-lang="en" lang="en">A branch that depends on a load</span><span data-lang="zh" lang="zh">加载指令后的分支判断</span></h2>
       <p><span data-lang="en" lang="en">A branch immediately after a load needs the value being read from memory. The pipeline stalls for one cycle, then forwards the result to the branch comparator one cycle before writeback.</span><span data-lang="zh" lang="zh">分支指令紧跟在加载指令后面，需要用到刚从内存读出的数。流水线停顿一拍，随后把访存结果直接送到分支比较器，提前一拍完成比较。</span></p>
       <figure class="evidence">
-        <a href="/figures/seven-load-branch.svg" target="_blank" rel="noopener"><img src="/figures/seven-load-branch.svg" alt="七级流水线的加载与分支仿真波形" data-en="Load and branch waveform from the seven-stage pipeline"></a>
+        <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/seven-load-branch.svg" alt="七级流水线的加载与分支仿真波形" data-en="Load and branch waveform from the seven-stage pipeline"></button>
         <figcaption><span data-lang="en" lang="en">A bubble enters at cycle 579. At cycle 580 the comparator sees the loaded value, 171. The load retires at cycle 581.</span><span data-lang="zh" lang="zh">第 579 拍插入气泡。第 580 拍，访存返回的 171 已出现在比较器输入端。第 581 拍，加载指令提交。</span></figcaption>
       </figure>
-      <div class="refs"><a href="/figures/cpu117-wiring.svg"><span data-lang="en" lang="en">Metal layers</span><span data-lang="zh" lang="zh">五层金属互连</span></a><a href="/figures/seven-placement.svg"><span data-lang="en" lang="en">Cell placement</span><span data-lang="zh" lang="zh">单元布局</span></a></div>
+    </section>
+    <section class="layout-figures cpu">
+      <h2><span data-lang="en" lang="en">Placement and routing of the seven-stage core</span><span data-lang="zh" lang="zh">七级版的布局与布线</span></h2>
+      <div class="sheets">
+      <figure class="evidence">
+        <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/seven-placement.svg" alt="七级版采用 SKY130 HD 标准单元库，核心区利用率为 45.75%。" data-en="The seven-stage core uses SKY130 HD standard cells with 45.75% core utilization." width="1320" height="605" loading="lazy" decoding="async"></button>
+        <figcaption><span data-lang="en" lang="en">The seven-stage core uses SKY130 HD standard cells with 45.75% core utilization.</span><span data-lang="zh" lang="zh">七级版采用 SKY130 HD 标准单元库，核心区利用率为 45.75%。</span></figcaption>
+      </figure>
+      <figure class="evidence">
+        <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/cpu117-wiring.svg" alt="反相器 _6091_ 周围 50 × 50 µm 区域的五层金属互连。图中拉开了层间距，便于查看各层走线。" data-en="Metal layers M1 through M5 in a 50 × 50 µm window around inverter _6091_. Vertical spacing is exaggerated to show the routing." width="1240" height="1040" loading="lazy" decoding="async"></button>
+        <figcaption><span data-lang="en" lang="en">Metal layers M1 through M5 in a 50 × 50 µm window around inverter _6091_. Vertical spacing is exaggerated to show the routing.</span><span data-lang="zh" lang="zh">反相器 _6091_ 周围 50 × 50 µm 区域的五层金属互连。图中拉开了层间距，便于查看各层走线。</span></figcaption>
+      </figure>
+      </div>
     </section>
     <figure id="film">
       <video controls playsinline muted preload="none" width="1280" height="720" poster="/journey/demo/cpu.jpg" src="/journey/demo/cpu.mp4" aria-describedby="film-caption"></video>
@@ -49,6 +61,14 @@
     </details>
   </article>
 </main>
+<dialog id="figure-view" aria-labelledby="figure-caption">
+    <div class="modalTop">
+      <button type="button" id="figure-scale" aria-pressed="false"><span data-lang="en" lang="en">Zoom in</span><span data-lang="zh" lang="zh">放大</span></button>
+      <button type="button" id="figure-close" autofocus><span data-lang="en" lang="en">Close</span><span data-lang="zh" lang="zh">关闭</span></button>
+    </div>
+    <div class="figure-scroll"><img alt=""></div>
+    <p id="figure-caption"></p>
+  </dialog>
 <footer><a href="/#cpu">← <span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目列表</span></a><a href="https://github.com/zhx-997/a-6-stage-pipeline-65nm-process-implementation-CPU">GitHub ↗</a></footer>
 </body>
 </html>

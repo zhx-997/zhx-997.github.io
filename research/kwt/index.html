@@ -7,9 +7,9 @@
 <meta name="description" content="A custom instruction on the Hummingbird E203 starts the first linear layer of the KWT-1 feed-forward network. I worked on the multiply–accumulate unit, ran logic synthesis and analyzed timing across process corners.">
 <link rel="canonical" href="https://zhx-997.github.io/research/kwt/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/journey/profile.css?v=projects2">
-<link rel="stylesheet" href="/journey/article.css?v=projects2">
-<script src="/journey/article.js?v=projects2"></script>
+<link rel="stylesheet" href="/journey/profile.css?v=figures4">
+<link rel="stylesheet" href="/journey/article.css?v=figures4">
+<script src="/journey/article.js?v=figures4"></script>
 </head>
 <body class="paper">
 <header class="mast">
@@ -29,10 +29,22 @@
       <h2><span data-lang="en" lang="en">Overlapping data transfer and computation</span><span data-lang="zh" lang="zh">分组预取</span></h2>
       <p><span data-lang="en" lang="en">In my post-contest redesign, Stream72 starts computing as soon as the first group of data is ready. It fetches the next group in parallel. On the same 4 × 16 array, simulated throughput across 24 tasks rose by 48.19% over loading all data up front.</span><span data-lang="zh" lang="zh">赛后重构的 Stream72 可以在第一组数据到齐后开始计算，同时装载下一组。在相同的 4 × 16 阵列上，24 项任务的仿真吞吐量比全部装载后再计算提高了 48.19%。</span></p>
       <figure class="evidence">
-        <a href="/figures/schedule.svg" target="_blank" rel="noopener"><img src="/figures/schedule.svg" alt="Stream72 两种装载策略的周期对照" data-en="Stream72 load and compute schedule under two loading policies"></a>
+        <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/schedule.svg" alt="Stream72 两种装载策略的周期对照" data-en="Stream72 load and compute schedule under two loading policies"></button>
         <figcaption><span data-lang="en" lang="en">Layer 0 of the worst test set. The first read moved from cycle 30,392 to cycle 6,241, saving 21,455 cycles for this layer.</span><span data-lang="zh" lang="zh">以 worst 测试集第 0 层为例，首次读取从第 30,392 拍提前到第 6,241 拍，整层节省了 21,455 个周期。</span></figcaption>
       </figure>
-      <div class="refs"><a href="/figures/routing.png"><span data-lang="en" lang="en">System layout</span><span data-lang="zh" lang="zh">整机布线图</span></a><a href="/figures/interconnect.png"><span data-lang="en" lang="en">Pin detail</span><span data-lang="zh" lang="zh">引脚局部</span></a></div>
+    </section>
+    <section class="layout-figures kwt">
+      <h2><span data-lang="en" lang="en">Routing and pin detail after the redesign</span><span data-lang="zh" lang="zh">赛后版的整机布线与引脚局部</span></h2>
+      <div class="sheets">
+      <figure class="evidence">
+        <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/routing.png" alt="蜂鸟 E203 与 Stream72 的整机布线，显示 M2、M3 和 M5 三层金属。" data-en="Routing of the E203 and Stream72 after the redesign. The view shows metal layers M2, M3 and M5." width="1568" height="1568" loading="lazy" decoding="async"></button>
+        <figcaption><span data-lang="en" lang="en">Routing of the E203 and Stream72 after the redesign. The view shows metal layers M2, M3 and M5.</span><span data-lang="zh" lang="zh">蜂鸟 E203 与 Stream72 的整机布线，显示 M2、M3 和 M5 三层金属。</span></figcaption>
+      </figure>
+      <figure class="evidence">
+        <button type="button" class="enlarge" aria-haspopup="dialog"><img src="/figures/interconnect.png" alt="加速器西侧 g_rdata[0] 引脚附近的 14 × 8 µm 区域。深蓝色方块是连接 M4 和 M5 的过孔。" data-en="A 14 × 8 µm area around g_rdata[0] on the west side of the accelerator. Dark blue squares mark vias between M4 and M5." width="1568" height="896" loading="lazy" decoding="async"></button>
+        <figcaption><span data-lang="en" lang="en">A 14 × 8 µm area around g_rdata[0] on the west side of the accelerator. Dark blue squares mark vias between M4 and M5.</span><span data-lang="zh" lang="zh">加速器西侧 g_rdata[0] 引脚附近的 14 × 8 µm 区域。深蓝色方块是连接 M4 和 M5 的过孔。</span></figcaption>
+      </figure>
+      </div>
     </section>
     <figure id="film">
       <video controls playsinline muted preload="none" width="1280" height="720" poster="/journey/demo/kwt.jpg" src="/journey/demo/kwt.mp4" aria-describedby="film-caption"></video>
@@ -49,6 +61,14 @@
     </details>
   </article>
 </main>
+<dialog id="figure-view" aria-labelledby="figure-caption">
+    <div class="modalTop">
+      <button type="button" id="figure-scale" aria-pressed="false"><span data-lang="en" lang="en">Zoom in</span><span data-lang="zh" lang="zh">放大</span></button>
+      <button type="button" id="figure-close" autofocus><span data-lang="en" lang="en">Close</span><span data-lang="zh" lang="zh">关闭</span></button>
+    </div>
+    <div class="figure-scroll"><img alt=""></div>
+    <p id="figure-caption"></p>
+  </dialog>
 <footer><a href="/#kwt">← <span data-lang="en" lang="en">Back to projects</span><span data-lang="zh" lang="zh">返回项目列表</span></a><a href="https://github.com/zhx-997/server5-10user">GitHub ↗</a></footer>
 </body>
 </html>
