@@ -14,12 +14,13 @@ const cases={
  kwt:{
   label:'KWT-1   /   E203   ·   STREAM72',
   name:['蜂鸟 E203 · KWT‑1<br>关键词识别加速器','A KWT-1 accelerator for the Hummingbird E203'],
-  summary:['我带队设计了蜂鸟 E203 的定点矩阵加速电路。赛后重构时，我把数据按组装入 SRAM，让阵列在下一组数据传输时计算当前这一组。','I led the design of a fixed-point matrix accelerator for the E203. In Stream72, I grouped the transfers so the array can work on one group while the next moves into SRAM.'],
-  scope:['上表汇总 7,200 项语音任务的整机仿真，按 150 MHz 折算。误差以浮点输出为参考。下方的架构对照采用另一组 24 项固定任务。','These results cover 7,200 speech tasks simulated at 150 MHz, with error relative to floating point. The design explorer uses a separate suite of 24 fixed tasks.'],
-  metrics:[['4 × 16','行列并行的乘加阵列','Rows and columns of the MAC array'],['7,200','600 条输入，每条计算 12 层','Layer tasks across 600 inputs and 12 layers'],['3,368.48','每秒完成的单层任务，含传输与写回','Layer tasks/s including transfer and writeback'],['0.112%','各层归一化均方根误差的最大值','Highest normalized RMSE across layers']],
-  caption:['Stream72 整机布线。按 Nangate45 版图的金属密度重绘。','Stream72 system routing rendered from metal density in the Nangate45 layout.'],
-  lab:'kwt',primary:['试算一个点积','Play with it'],
-  items:[['explorer','设计空间探索','Design explorer'],['play','乘加阵列','MAC array'],['layers','三维版图','3D layout'],['workings','分组预取','Prefetching'],['routing','模块分布','Floorplan']]
+  summary:['蜂鸟 E203 通过控制寄存器启动 Stream72，计算 KWT-1 前馈网络的第一个线性层（FC1）。乘加阵列计算当前组时，DMA 先写回上一组结果，再预取下一组权重。','Stream72 computes the first linear layer (FC1) of each KWT-1 feed-forward block. The E203 starts a matrix operation by writing to the control registers. While the array computes one group, the DMA engine writes back the previous results, then fetches the next weights.'],
+  scope:['整机仿真按 150 MHz 折算，计时从任务参数传输开始，至末笔写回应答结束。','System simulation at 150 MHz. Timing starts with the task parameters and ends with the final write acknowledgement.'],
+  metrics:[['4 × 16','乘加阵列规模','MAC array'],['7,200','单层任务数，600 条语音 × 12 层','Layer tasks across 600 inputs and 12 layers'],['3,368.48','吞吐量（项/秒），含传输与写回','Layer tasks/s including transfer and writeback'],['0.112%','各层相对浮点参考的最大 NRMSE','Maximum per-layer NRMSE vs. floating point']],
+  caption:['加速器布线图','Accelerator routing'],
+  how:['一次 FC1 运算将 99 × 64 的输入矩阵与 64 × 256 的权重矩阵相乘，再按输出通道加上偏置。输入矩阵只装载一次，256 个输出通道分为 16 组，每组共用一块 64 × 16 的权重矩阵。阵列每批处理 4 行，最后一批写回 3 行。','FC1 multiplies a 99 × 64 input matrix by a 64 × 256 weight matrix and adds a bias per output channel. The input matrix is loaded once. Each of the 16 groups of output channels uses a 64 × 16 weight tile. The array processes four rows per batch and writes three rows in the last batch.'],
+  lab:'kwt',primary:['乘加阵列','MAC array'],
+  items:[['explorer','设计空间探索','Design explorer'],['play','乘加阵列','MAC array'],['layers','三维版图','3D layout'],['workings','分组预取','Prefetching'],['routing','布线与引脚','Routing and pins']]
  },
  distill:{
   label:'DERMTRIAGE   /   ORTHKD   ·   MOBILENETV3',
@@ -71,7 +72,8 @@ module.exports=function prepare(p,text,resources){
  const local=([target,zh,en])=>link('#'+target,zh,en);
  const chip=id==='cpu'||id==='kwt',sensor=id==='sensor';
  const next={kwt:'riscv',cpu:'distillation',distill:'metasurface',meta:'pressure',sensor:'pet',pet:'modeling',model:'kwt'}[id];
- const scripts=[lab&&(sensor?'sensor':lab+'-lab'),chip&&'chip-stack',sensor&&'readout','case'].filter(Boolean).map(name=>'<script defer src="/journey/'+name+'.js?v=silicon9"></script>').join('\n');
+ const revision=name=>id==='kwt'&&['kwt-lab','chip-stack'].includes(name)?'kwt15':'silicon9';
+ const scripts=[lab&&(sensor?'sensor':lab+'-lab'),chip&&'chip-stack',sensor&&'readout','case'].filter(Boolean).map(name=>'<script defer src="/journey/'+name+'.js?v='+revision(name)+'"></script>').join('\n');
  const mast=`<header class="site-bar"><div class="case-wrap">
     <a class="brand" href="/">Haoxuan Zeng<span>${text('Microelectronics · Tongji University','微电子 · 同济大学')}</span></a>
     <nav>${link('/#projects','项目','Projects')}${link('/#experience','科研经历','Experience')}${link('/#publications','科研成果','Research')}${link('/#honors','荣誉','Honors')}</nav>
@@ -97,19 +99,19 @@ module.exports=function prepare(p,text,resources){
     </div>
    </div></div>`;
  const table=[...info.items];
- if(!sensor)table.unshift(['how','项目概述','Overview']);
+ if(!sensor)table.unshift(info.how?['how','工作原理','How it works']:['how','项目概述','Overview']);
  if(movie)table.push(['film','动图','Animation']);
  if(!sensor)table.push(['facts','参数与验证','Facts and checks']);
  const toc='<div class="contents"><nav class="case-wrap" aria-label="Contents / 目录">'+table.map(local).join('')+'</nav></div>';
  const overview=`<section id="how" class="case-block">
-    <h2>${sensor?text('How it works','工作原理'):text('Project overview','项目概述')}</h2>
-    <p>${both(abstract)}</p>
+    <h2>${sensor||info.how?text('How it works','工作原理'):text('Project overview','项目概述')}</h2>
+    <p>${both(info.how||abstract)}</p>
     ${resources.length?'<div class="refs">'+resources.join('')+'</div>':''}
    </section>`;
  const play=lab?'<section id="play" data-lab="'+lab+'"></section>':'';
  const layers=chip?'<section id="layers" data-chip="'+id+'"></section>':'';
  const footer=`<footer class="case-wrap"><a href="/#${id}">← ${text('Back to projects','返回项目列表')}</a>${repo?'<a href="'+repo+'">GitHub ↗</a>':''}<a href="/research/${next}/">${text('Next project','下一个项目')} →</a></footer>`;
  const extra={kwt:'kwt14',meta:'meta14',distill:'derm14'}[id];
- const assets=extra?'<link rel="stylesheet" href="/journey/'+extra+'.css?v=lab14">\n'+(id==='meta'?'':'<script defer src="/journey/'+extra+'.js?v=lab14"></script>\n'):'';
+ const assets=extra?'<link rel="stylesheet" href="/journey/'+extra+'.css?v=lab14">\n'+(id==='meta'?'':'<script defer src="/journey/'+extra+'.js?v='+(id==='kwt'?'kwt15':'lab14')+'"></script>\n'):'';
  return {scripts:assets+scripts,mast,hero,toc,overview,play,layers,footer}
 };

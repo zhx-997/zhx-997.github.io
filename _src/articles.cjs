@@ -5,19 +5,19 @@ const notes = {
   kwt: {
     image: 'schedule.svg',
     alt: ['Stream72 两种装载策略的周期对照','Stream72 load and compute schedule under two loading policies'],
-    section:['赛后重构 · 分组预取','Stream72 · Overlapping transfer and computation'],
+    section:['分组预取与双缓冲','Prefetching and double buffering'],
     note:[
-      '原方案先把数据全部写入共享 SRAM，再启动乘加阵列。Stream72 按组记录哪些数据已经写完。只要当前计算所需的数据已经就绪，阵列就可以发起读取，其余数据继续写入。在同一 4 × 16 阵列的 24 项固定任务上，分组预取使吞吐量提高了 48.19%。',
-      'The original schedule delayed the first read until the last input arrived in shared SRAM. Stream72 tracks readiness for each group. The array can read a complete group while the loader writes the remaining inputs. This raised throughput by 48.19% across 24 fixed tasks on the same 4 × 16 array.'
+      '输入和第一组权重写入共享 SRAM 后，阵列即可开始取数。权重和结果各用两页局部存储器。阵列计算第 1 组时，DMA 通过同一条 32 位总线写回第 0 组结果，再预取第 2 组权重。计算和两次传输都完成后，控制器切换存储页。',
+      'The first read can start as soon as the inputs and the first weight group reach shared SRAM. Weights and results each use two local buffers. While the array processes group 1, the DMA engine writes back group 0 and fetches the weights for group 2 over the same 32-bit bus. The controller swaps buffers once computation and both transfers finish.'
     ],
     caption:[
       '以 worst 测试集第 0 层为例，首次读取从第 30,392 拍提前到第 6,241 拍，整层节省了 21,455 个周期。',
       'Layer 0 of the worst test set. The first read moved from cycle 30,392 to cycle 6,241, saving 21,455 cycles for this layer.'
     ],
     demo:['语音输入、数据装载与关键词识别','From speech input to keyword prediction'],
-    gallery:['赛后版的整机布线与引脚局部','Routing and pin detail after the redesign'],
+    gallery:['布线与引脚','Routing and pins'],
     extras:[
-      ['routing.png',1568,1568,'蜂鸟 E203 与 Stream72 的整机布线，显示 M2、M3 和 M5 三层金属。','Routing of the E203 and Stream72 after the redesign. The view shows metal layers M2, M3 and M5.'],
+      ['routing.png',1568,1568,'蜂鸟 E203 与 Stream72 布线图 · M2、M3、M5','E203 and Stream72 routing · M2, M3 and M5'],
       ['interconnect.png',1568,896,'加速器西侧 g_rdata[0] 引脚附近的 14 × 8 µm 区域。深蓝色方块是连接 M4 和 M5 的过孔。','A 14 × 8 µm area around g_rdata[0] on the west side of the accelerator. Dark blue squares mark vias between M4 and M5.']
     ]
   },
@@ -127,7 +127,7 @@ module.exports = function article(p, {domain, text, esc}) {
     </figure>`;
   }
   const examples={
-    kwt:['乘加阵列','Multiply–accumulate array','kwt-array.gif',
+    kwt:['部分和累加过程','Partial sums','kwt-array.gif',
       '4 行输入与 16 列权重并行相乘。曲线显示第一个点积的累加过程，最终结果为 2,637,310。',
       'Four inputs and sixteen weights produce 64 products in parallel. The curve traces the first dot product as it accumulates to 2,637,310.'],
     cpu:['同一条加载指令的两条路径','A load through two pipelines','cpu-system.gif',

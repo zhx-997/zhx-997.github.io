@@ -57,7 +57,7 @@ motionPreference.addEventListener?.('change',()=>{motion=allowMotion();syncPrevi
 function visuals(id,url){
  if(id==='sensor')return '<div class="sensor-preview"><a href="'+url+'#play" aria-label="'+tr('三维结构','3D model')+'"><div data-sensor-cover></div></a><a href="'+url+'#readout"><img src="/figures/pressure-dips'+tr('','-en')+'.svg" loading="lazy" width="660" height="430" alt="'+tr('双模差分读出示意','Differential readout diagram')+'"></a></div>';
  const choices={
-   kwt:[[tr('kwt-map.svg','kwt-map-en.svg'),'Stream72 · 整机布线与模块分布','Stream72 · SoC floorplan',1,'#routing'],['kwt-array.gif','4 × 16 乘加阵列','4 × 16 MAC array',1]],
+   kwt:[[tr('kwt-map.svg','kwt-map-en.svg'),'加速器布线图','Accelerator routing',1,'#routing'],['kwt-array.gif','4 × 16 乘加阵列','4 × 16 MAC array',1,'#play']],
    cpu:[[tr('cpu-flow.svg','cpu-flow-en.svg'),'六级参赛版 · 从 RTL 到时序检查','Six-stage competition core · RTL to timing checks',1,'#eda'],['cpu-system.gif','同一条加载指令的两条路径','A load through both pipelines',1,'#instruction']],
    distill:[['motion/distill-thumb.webp','皮肤镜工作站仿真','Simulated dermoscopy workstation',1,'#film'],['derm-system.svg','学生网络与三教师蒸馏','Student and three teachers',1,'#architecture']],
    meta:[
@@ -84,7 +84,7 @@ function renderProject(p){
  const [date,...more]=pair(meta).split(' · ');
  const url=projectLink(p),number=String(projectCatalog.indexOf(p)+1).padStart(2,'0');
  const links=[href(url,tr('看它如何工作 →','See how it works →'))];
- const lab={kwt:['explorer','设计空间探索','Design explorer','试算点积','Try a dot product'],distill:['derm-ablation','消融实验','Ablations','教师对照','Compare teachers'],meta:['meta-frozen','八步推理','Eight-step inference','编辑单元','Edit a unit cell']}[id];
+ const lab={kwt:['explorer','设计空间探索','Design explorer','乘加阵列','MAC array'],distill:['derm-ablation','消融实验','Ablations','教师对照','Compare teachers'],meta:['meta-frozen','八步推理','Eight-step inference','编辑单元','Edit a unit cell']}[id];
  if(lab)links.push(href(url+'#'+lab[0],tr(lab[1],lab[2])),href(url+'#play',tr(lab[3],lab[4])));
  if(['cpu','sensor'].includes(id))links.push(href(url+'#play',id==='sensor'?tr('三维模型','3D model'):tr('交互演示','Play with it')));
  if(movie)links.push(href(url+'#film',tr('演示动图','Animation')));

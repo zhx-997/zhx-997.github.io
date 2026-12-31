@@ -80,8 +80,8 @@
  function build(){
   if(timer)pause();
   host.innerHTML=`
-    <h2>${tr('亲手算一次点积','Try a dot product')}</h2>
-    <p>${tr('每一步，4 个输入沿行广播，16 个权重沿列广播，64 个乘加单元同时更新。点选一个格子，再拖动滑块，看看这 64 项乘积如何累加。','At each step, four inputs travel across rows and sixteen weights down columns. All 64 units update together. Pick a cell and drag the slider to see its 64 products accumulate.')}</p>
+    <h2>${tr('4 × 16 乘加阵列','4 × 16 MAC array')}</h2>
+    <p>${tr('每个周期，4 个输入沿行广播，16 个权重沿列广播。每个单元以本列偏置为初值，累加 64 个乘积得到一个输出。','Each cycle broadcasts four inputs across the rows and sixteen weights down the columns. Each MAC starts with its column bias and accumulates 64 products to produce one output.')}</p>
     <div class="mac-board">
      <div class="mac-map">
       <div class="mac-meta"><strong>Stream72 · 4 × 16</strong><small class="mac-state"></small></div>
@@ -112,10 +112,10 @@
       <span class="mac-weight"></span>
       <button type="button" class="mac-reset">${tr('恢复原值','Reset inputs')}</button>
     </div>
-    <small>${tr('修改输入会影响同一行的 16 个单元。输入采用 16 位有符号偶数。','Changing an input affects all 16 cells in that row. Enter an even signed 16-bit integer.')}</small>
+    <small>${tr('每行的 16 个单元共用一个输入值。输入为 16 位有符号偶数。','The 16 MACs in each row share one input, an even signed 16-bit integer.')}</small>
     <div class="mac-equation"></div>
     <small class="mac-rule"></small>
-    <small class="mac-note">${tr('原始数据取自语音 “yes”（验证样本 2、编码器第 2 层）的首个 FC1 分块。浏览器按乘加项重算定点结果，播放速度与硬件时钟无关。','Data from the first FC1 tile for “yes” (validation sample 2, encoder layer 2). The browser recomputes fixed-point sums by term. Playback speed is independent of the hardware clock.')} <a href="https://github.com/zhx-997/server5-10user/tree/main/docs/stream72/animation">${tr('仿真记录','Simulation trace')} ↗</a></small>`;
+    <small class="mac-note">${tr('语音样本 “yes” · 验证集第 2 条 · 编码器第 2 层 · FC1 首个分块。横轴为累加项数。','“yes” · Validation sample 2 · Encoder layer 2 · First FC1 tile. The horizontal axis counts accumulated products.')} <a href="https://github.com/zhx-997/server5-10user/tree/main/docs/stream72/animation">${tr('仿真记录','Simulation trace')} ↗</a></small>`;
   const board=get('.mac-matrix');
   for(let n=0;n<64;n++){
    const cell=document.createElement('button');cell.type='button';
@@ -185,7 +185,7 @@
   if(!editing)get('.mac-input').value=x[idx];
   get('.mac-weight').textContent='W['+k+', '+col+'] = '+f(w);
   get('.mac-equation').innerHTML='<span>'+f(a[k])+'</span> + <span>'+value(x[idx])+' × '+value(w)+'</span> <strong>= '+f(a[n])+'</strong>';
-  get('.mac-rule').textContent=k===63?tr('最终累加值除以 65,536，舍入到最近整数，正好居中时取偶数，最后限制在 INT16 范围内。','Divide the final sum by 65,536, round to nearest with ties to even, then clamp to INT16.'):k===0?tr('从这一列的偏置开始，加上第一个乘积。','Start with the column bias and add the first product.'):tr('上一项的部分和，加上当前输入与权重的乘积。','Add the current input times its weight to the previous sum.');
+  get('.mac-rule').textContent=k===63?tr('累加结果除以 65,536 后就近舍入，等距取偶，超出 INT16 范围时饱和。','The sum is divided by 65,536, rounded to nearest with ties to even, then saturated to INT16.'):k===0?tr('首项部分和 = 列偏置 + 首项乘积','First sum = column bias + first product'):tr('当前部分和 = 上一项部分和 + 输入 × 权重','Running sum = previous sum + input × weight');
  }
  build();
  new MutationObserver(build).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

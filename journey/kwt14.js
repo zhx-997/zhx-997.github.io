@@ -32,11 +32,11 @@
      tag.dataset.trend=Math.abs(diff)<.005?'flat':(i===0?diff>0:diff<0)?'up':'down';
    });
    $('.kx-insight').textContent=[
-     t('将阵列缩到两行后，面积最小。每组数据需要分更多批计算。','Two rows use the least area, but each group takes more batches to process.'),
+     t('2 × 16 阵列占用面积最小。每组 99 行输入分 50 批计算，4 × 16 阵列需要 25 批。','The 2 × 16 array has the smallest footprint. It processes 99 rows in 50 batches per group, compared with 25 on the 4 × 16 array.'),
      t('阵列规模不变。预取让取数与装载重叠，吞吐量提高 48.19%，单任务估算能耗降低 31.45%。','With the same array, prefetching overlaps reads with loading. Throughput rises 48.19% and estimated energy per task falls 31.45%.'),
      t('乘加单元从 64 个增至 128 个，吞吐量再提高 4.81%，新增电路面积增加 39.84%。','Doubling the MAC count from 64 to 128 adds 4.81% throughput at the cost of 39.84% more accelerator area.'),
-     t('全部数据装载完毕后才开始读取。下方两段时间没有重叠。','The first read waits until the full input has arrived. The two intervals below do not overlap.'),
-     t('写回应答推迟一拍后，完成 24 项任务所需的总周期数增加。','Acknowledging writes one cycle later increases the total cycle count for the 24 tasks.')
+     t('顺序装载时，阵列在全部输入和权重写入 SRAM 后才开始取数。','With load-first scheduling, the first read waits for all inputs and weights to reach SRAM.'),
+     t('写回应答推迟一拍，24 项任务合计增加 376,123 个周期。','Delaying write acknowledgements by one cycle adds 376,123 cycles across 24 tasks.')
    ][current];
    log.href=src+a.file+'.csv';
    $('#kx-array').textContent=a.rows+' × 16';

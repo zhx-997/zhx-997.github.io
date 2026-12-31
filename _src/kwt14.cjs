@@ -6,14 +6,14 @@ module.exports = text => {
  const t=(cn,en)=>text(en,cn);
  return `<section id="explorer">
   <h2>${t('设计空间探索','Design space explorer')}</h2>
-  <p>${t('乘加单元翻倍，吞吐量也会翻倍吗？我在相同的 24 项 FC1 任务上比较了 5 种设计，分别改变阵列行数、数据装载顺序和写回应答时刻。','Does doubling the number of MACs double throughput? I compared five designs on the same 24 FC1 tasks, varying the array height, loading schedule and write acknowledgement.')}</p>
+  <p>${t('5 种配置运行同一组 24 项 FC1 任务，分别比较阵列规模、数据装载顺序和写回应答时序。','Five configurations run the same 24 FC1 tasks to isolate the effects of array size, loading order and write acknowledgement timing.')}</p>
   <div class="kx-panel">
     <div class="kx-controls">
      <div class="kx-label">STREAM72 &nbsp; / &nbsp; 150 MHz</div>
      ${group('rows',t('乘加阵列','MAC array'),[2,4,8].map(n=>[n,n+' × 16',n===4]))}
      ${group('mode',t('数据装载','Loading schedule'),[[2,t('全部装载后取数','Load first')],[3,t('分组预取','Prefetch'),true]])}
      ${group('ack',t('写回应答','Write acknowledgement'),[['commit',t('同一周期','Same cycle'),true],['registered',t('下一周期','Next cycle')]])}
-     <div class="kx-note">${t('全部装载后取数、下一周期应答各有一组 4 × 16 的对照实验。选中任一项，其余设置会随实验记录切换。','Load-first and next-cycle writes were tested separately on 4 × 16. Each selection recalls a recorded configuration.')}</div>
+     <div class="kx-note">${t('顺序装载和次拍应答分别采用 4 × 16 阵列做对照。每组设置对应一份仿真记录。','Load-first and next-cycle acknowledgement use separate 4 × 16 runs. Each setting corresponds to a recorded simulation.')}</div>
     </div>
     <div class="kx-results" aria-live="polite" aria-atomic="true">
      <div class="kx-context"><span></span><span></span></div>
@@ -41,7 +41,7 @@ module.exports = text => {
      </div>
      <div class="kx-transport"><button type="button"></button><input type="range" min="0" max="1" value="0" step="1"><output></output></div>
      <div class="kx-events"></div>
-     <div class="kx-note">${t('时间轴取自所选任务的门级仿真。绿色标出装载过程，橙色标出从首次读取到末笔写回应答的整个区间，计算与写回共用这段时间标记。上方四项指标汇总全部 24 项任务。','Gate simulation records loading in green and the full interval from first read to final acknowledgement in orange. Computation and writeback share this interval. The four metrics above cover all 24 tasks.')}</div>
+     <div class="kx-note">${t('绿色为装载区间，橙色为首次读取至末笔写回应答。时间轴对应单项门级仿真，四项指标汇总全部 24 项任务。','Green marks loading. Orange spans the first read through the last write acknowledgement. The timeline covers one gate-level run. The metrics cover all 24 tasks.')}</div>
     </div>
   </div>
   <div class="kx-sources"><span>${t('Nangate45 典型角 · 能耗按综合后门级活动估算','Nangate45 TT · Energy estimated from gate activity after synthesis')}</span>
