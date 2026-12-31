@@ -43,3 +43,9 @@
 @media print{#sensor .hf-sweep{display:none}.hf-sweep button{display:none!important}}
 .hf-axis{position:absolute;bottom:2px;left:3px;width:17%;height:auto;pointer-events:none;font:500 19px Arial,sans-serif}
 @media(max-width:940px){.hf-space{grid-column:1/-1}}
+
+.hf-sweep .hf-object .hf-views{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-start;padding-top:0;gap:0 clamp(10px,1.1vw,20px)}
+.hf-sweep .hf-views button{min-height:36px;border-top:2px solid transparent;margin-top:-1px;white-space:nowrap;color:#44595a}
+.hf-sweep .hf-views button[aria-pressed=true]{color:#11595b;border-top-color:currentColor;font-weight:600}
+.hf-sweep .hf-views .hf-reset{margin-left:auto;color:#11595b}
+@media(pointer:coarse){.hf-sweep .hf-views button{min-height:44px}}

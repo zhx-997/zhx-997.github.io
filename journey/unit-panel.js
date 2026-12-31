@@ -1,4 +1,4 @@
-import './unit18.js';
+import './unit18.js?v=paired21';
 
 let release;
 function mount(){
@@ -11,7 +11,7 @@ function mount(){
   const t=(zh,eng)=>en?eng:zh;
   const move=t('拖动旋转 · 滚轮或双指缩放','Drag to rotate · Scroll or pinch to zoom');
   const reset=t('复位','Reset'),expand=t('放大','Enlarge'),close=t('收起','Close');
-  const title=t('HFSS 三维单元','HFSS 3D cell');
+  const title=t('双环与微金字塔','Split rings & micro-pyramids');
   const ctl=new AbortController(),{signal}=ctl;
   const listen=(el,name,fn)=>el.addEventListener(name,fn,{signal});
   const box=document.createElement('template');
@@ -23,12 +23,24 @@ function mount(){
      <svg class="hf-axis" aria-hidden="true" viewBox="-48 -48 96 96">${['#b55737','#218255','#2b61ae'].map((color,i)=>`<g fill="${color}"><line stroke="${color}" stroke-width="2.4"/><text text-anchor="middle">${'xyz'[i]}</text></g>`).join('')}</svg>
      <button type="button" class="hf-large" title="${expand}" aria-label="${expand}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></button>
     </div>
-    <figcaption>${move} <button type="button" class="hf-reset">${reset}</button></figcaption>
+    <figcaption class="hf-views">
+     <button type="button" data-view="cell" aria-pressed="true">${t('完整单元','Full cell')}</button>
+     <button type="button" data-view="split" aria-pressed="false">${t('分层','Explode')}</button>
+     <button type="button" data-view="pair" aria-pressed="false">${t('微塔特写','One pair')}</button>
+     <button type="button" class="hf-reset">${reset}</button>
+    </figcaption>
    </figure>`;
   const fig=box.content.firstElementChild;
   const $=s=>fig.querySelector(s);
   const canvas=$('.hf-unit'),big=$('.hf-large');
   const model=window.makePressureUnit(canvas,signal);
+  canvas.title=move;
+  const views=fig.querySelectorAll('[data-view]');
+  for(const option of views)listen(option,'click',()=>{
+    for(const v of views)v.setAttribute('aria-pressed',String(v===option));
+    model.select(option.dataset.view);
+    canvas.setAttribute('aria-label',title+' · '+option.textContent+' · '+move)
+  });
   const label=$('[data-p]');
   // Follow the existing pressure readout. No second clock or separate data series.
   function update(){
@@ -37,7 +49,7 @@ function mount(){
     if(!(n>=0&&n<=20))return;
     label.textContent=value;
     model.load(n);
-    model.camera(n/20);
+
   }
   update();
   const observe=new MutationObserver(update);
