@@ -11,11 +11,12 @@
 <meta property="og:title" content="Haoxuan Zeng · 曾浩轩">
 <meta property="og:image" content="https://zhx-997.github.io/haoxuan-zeng.webp">
 <link rel="stylesheet" href="journey/profile.css?v=dive4">
-<link rel="stylesheet" href="/journey/intro.css?v=ic17">
+<link rel="stylesheet" href="/journey/intro.css?v=param18">
+<link rel="stylesheet" href="/journey/sweep18.css?v=param18">
 <script src="/journey/forge.js" defer></script>
 <script src="/journey/die-geometry.js?v=silicon9" defer></script>
 <script src="/journey/die-light.js?v=ic17" defer></script>
-<script src="/journey/dive.js?v=ic17" defer></script>
+<script src="/journey/dive.js?v=param18" defer></script>
 </head>
 <body id="top">
 <a href="#main" class="sr" data-en="Skip to content">跳至正文</a>
@@ -82,10 +83,10 @@
       </div>
     </div>
     <div class="ruler" hidden><span></span><i></i></div>
-    <div class="scrub">
-      <span class="drag-label" data-en="Scroll or drag">滚动或拖动</span>
-      <input type="range" min="0" max="1700" step="1" value="0" aria-label="CPU117 · 版图层次 / Layout depth">
-      <span class="end-label" data-en="Gate">栅极</span>
+    <div class="scene-nav" role="group" aria-label="CPU117 · 镜头 / Scenes">
+      <button type="button" class="scene-prev" data-en="← Previous scene" aria-disabled="true">← 上一镜</button>
+      <span class="scene-current sr" role="status" aria-atomic="true"></span>
+      <button type="button" class="scene-next" data-en="Next scene →">下一镜 →</button>
     </div>
   </div>
 </section>
@@ -108,24 +109,16 @@
       </div>
       <div class="research-media">
         <figure data-lab="board">
-          <img class="research-still" lang="zh" src="/figures/research-board.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="HFSS 工程 · 双面结构">
-          <img class="research-still" lang="en" src="/figures/research-board-en.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="HFSS model · Front and back">
+          <img class="research-still" lang="zh" src="/figures/research-board.webp?v=param18" width="960" height="640" decoding="async" fetchpriority="low" alt="开口环沿 y 轴移动">
+          <img class="research-still" lang="en" src="/figures/research-board-en.webp?v=param18" width="960" height="640" decoding="async" fetchpriority="low" alt="Split-ring displacement along y">
           <canvas role="img" width="1200" height="800"></canvas>
-          <div class="research-tools">
-            <button type="button"></button>
-            <input type="range" min="0" max="100" step="1" value="0">
-          </div>
-          <figcaption><strong data-en="HFSS model · Front and back">HFSS 工程 · 双面结构</strong><span data-en="Separate the two metal patterns to inspect the split ring, the substrate and the feed loop on the back.">开口环和馈电环分布在基板两面。拖动滑块可将两层分别展开。</span></figcaption>
+          <figcaption><strong data-en="Split-ring displacement along y">开口环沿 y 轴移动</strong></figcaption>
         </figure>
         <figure data-lab="displacement">
-          <img class="research-still" lang="zh" src="/figures/research-displacement.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="论文数据 · 位移与谐振频率">
-          <img class="research-still" lang="en" src="/figures/research-displacement-en.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="Paper data · Displacement and resonance">
+          <img class="research-still" lang="zh" src="/figures/research-displacement.webp?v=param18" width="960" height="640" decoding="async" fetchpriority="low" alt="位移与谐振频率">
+          <img class="research-still" lang="en" src="/figures/research-displacement-en.webp?v=param18" width="960" height="640" decoding="async" fetchpriority="low" alt="Displacement and resonant frequency">
           <canvas role="img" width="1200" height="800"></canvas>
-          <div class="research-tools">
-            <button type="button"></button>
-            <input type="range" min="0" max="7" step="1" value="0">
-          </div>
-          <figcaption><strong data-en="Paper data · Displacement and resonance">论文数据 · 位移与谐振频率</strong><span data-en="The upper ring slides along the y-axis. The eight resonance values are from simulations reported by Zeng et al.">上层开口环沿 y 轴滑动，谐振频率随位移增大而降低。图中 8 个频点取自曾心凌等人的仿真结果。</span> <a href="https://doi.org/10.1109/AP-S/USNC-URSI60190.2026.11675639" data-en="Paper ↗">原文 ↗</a></figcaption>
+          <figcaption><strong data-en="Displacement and resonant frequency">位移与谐振频率</strong><span data-en="Zeng et al., AP-S 2026">曾心凌等，AP-S 2026</span> <a href="https://doi.org/10.1109/AP-S/USNC-URSI60190.2026.11675639" data-en="Paper ↗">原文 ↗</a></figcaption>
         </figure>
       </div>
     </article>
@@ -139,24 +132,16 @@
       </div>
       <div class="research-media">
         <figure data-lab="compare">
-          <img class="research-still" lang="zh" src="/figures/research-compare.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="路径规划 · 固定权重与自适应权重">
-          <img class="research-still" lang="en" src="/figures/research-compare-en.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="Path planning · Fixed and adaptive weights">
+          <img class="research-still" lang="zh" src="/figures/research-compare.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="窄通道轨迹对比 · 固定权重与自适应权重">
+          <img class="research-still" lang="en" src="/figures/research-compare-en.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="Narrow passage · Fixed and adaptive weights">
           <canvas role="img" width="1200" height="800"></canvas>
-          <div class="research-tools">
-            <button type="button"></button>
-            <input type="range" min="0" max="100" step="1" value="0">
-          </div>
-          <figcaption><strong data-en="Path planning · Fixed and adaptive weights">路径规划 · 固定权重与自适应权重</strong><span data-en="The traces follow the paths in the comparison plot, aligned by distance along each route. The inset shows the turn into the passage.">两条仿真轨迹按各自行程的比例回放，右侧放大窄通道入口。</span></figcaption>
+          <figcaption><strong data-en="Narrow passage · Fixed and adaptive weights">窄通道轨迹对比 · 固定权重与自适应权重</strong></figcaption>
         </figure>
         <figure data-lab="replay">
           <img class="research-still" lang="zh" src="/figures/research-replay.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="动态避障 · 自适应 TEB">
-          <img class="research-still" lang="en" src="/figures/research-replay-en.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="Obstacle avoidance · Adaptive TEB">
+          <img class="research-still" lang="en" src="/figures/research-replay-en.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="Moving obstacle · Adaptive TEB">
           <canvas role="img" width="1200" height="800"></canvas>
-          <div class="research-tools">
-            <button type="button"></button>
-            <input type="range" min="0" max="22" step="1" value="0">
-          </div>
-          <figcaption><strong data-en="Obstacle avoidance · Adaptive TEB">动态避障 · 自适应 TEB</strong><span data-en="Positions were extracted from 23 simulation frames. Drag the slider to inspect the relative positions as the robot passes the moving obstacle.">从仿真动图中提取了 23 帧位置。拖动滑块，逐帧查看机器人与移动障碍物的相对位置。</span></figcaption>
+          <figcaption><strong data-en="Moving obstacle · Adaptive TEB">动态避障 · 自适应 TEB</strong></figcaption>
         </figure>
       </div>
     </article>
@@ -181,10 +166,9 @@
 </main>
 <footer><div class="wrap"><span>© 2026 Haoxuan Zeng</span><a href="https://github.com/zhx-997">GitHub</a><a href="https://zhx-997.github.io/likes/">Likes</a><a href="#top" data-en="Back to top">回到顶部</a></div></footer>
 <script src="journey/projects.js?v=kwt15"></script>
-<script src="journey/resonator.js?v=research12"></script>
+<script src="journey/resonator.js?v=param18"></script>
 <script src="journey/robot.js?v=research12b"></script>
-<script src="journey/research-motion.js?v=frames16"></script>
-<script src="journey/content.js?v=ic17"></script>
-<script src="/journey/sensor.js?v=ic17"></script>
-<script src="/journey/pressure-view.js?v=ic17"></script>
+<script src="journey/research-motion.js?v=param18"></script>
+<script src="journey/content.js?v=sweep18"></script>
+<script src="/journey/pressure-view.js?v=sweep18"></script>
 </body></html>

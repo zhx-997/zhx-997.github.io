@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-en="A Passive Dual-Mode Differential Pressure Sensor · Haoxuan Zeng">无源双模差分压力传感器 · 曾浩轩</title>
-<meta name="description" content="Temperature drift and material aging can shift a single resonance much like pressure does. I designed a passive microwave sensor with a micro-pyramid PDMS spacer and two nested split rings. One linearly polarized wave excites both modes. Compression reduces the spacer thickness and increases its effective permittivity. The higher resonance shifts down while the lower one stays relatively stable. The separation between the two reflection dips rejects a shift shared by both modes.">
+<meta name="description" content="Two nested copper split rings resonate at different frequencies under the same linearly polarized microwave field. Pressure changes the spacing between the two dips in the reflection spectrum. Across 21 HFSS simulations from 0 to 55 kPa, the higher-frequency dip shifted toward the lower one, which remained relatively stable.">
 <link rel="canonical" href="https://zhx-997.github.io/research/pressure/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/journey/profile.css?v=figures4">
 <link rel="stylesheet" href="/journey/article.css?v=motion5">
 <script src="/journey/article.js?v=motion5"></script>
 <link rel="stylesheet" href="/journey/case.css?v=silicon9">
-<script defer src="/journey/sensor.js?v=silicon9"></script>
-<script defer src="/journey/readout.js?v=silicon9"></script>
+<link rel="stylesheet" href="/journey/sweep18.css?v=param18">
+<script defer src="/journey/pressure-view.js?v=sweep18"></script>
 <script defer src="/journey/case.js?v=silicon9"></script>
 </head>
 <body class="paper case" data-project="sensor">
@@ -30,13 +30,18 @@
     <div class="spread-title"><div class="eyebrow">MICROWAVE SENSING   /   PDMS   ·   PIERS 2027</div>
      <h1><span data-lang="en" lang="en">A passive dual-mode differential pressure sensor</span><span data-lang="zh" lang="zh">无源双模差分压力传感器</span></h1><p class="credit"><span data-lang="en" lang="en">PIERS 2027 · Daejeon, South Korea · Abstract accepted</span><span data-lang="zh" lang="zh">PIERS 2027 · 韩国大田 · 摘要已接收</span></p>
     </div>
-    <figure class="cover"><a href="#play" aria-label="MICROWAVE SENSING   /   PDMS   ·   PIERS 2027"><div data-sensor-cover></div></a><figcaption><span data-lang="en" lang="en">Nested split rings and micro-pyramid spacer. Schematic with expanded layer spacing.</span><span data-lang="zh" lang="zh">嵌套开口环与微金字塔间隔层。结构示意，层间距放大。</span></figcaption></figure>
-    <div class="prologue"><p class="summary"><span data-lang="en" lang="en">I designed two nested copper split rings to turn deformation into a change in the spacing of two resonances. A single linearly polarized microwave field excites both modes, so both dips appear in the same reflection spectrum.</span><span data-lang="zh" lang="zh">我用两枚嵌套的铜开口环，把压力引起的形变转换成两个谐振频率之间的距离。用同一束线极化微波照射传感器，就能在反射谱中同时读出两个谐振。</span></p>
-     <p class="scope"><span data-lang="en" lang="en">Compressing the micro-pyramid PDMS spacer shifts the upper resonance down while the lower one remains relatively stable. The frequency gap narrows with increasing pressure.</span><span data-lang="zh" lang="zh">微金字塔 PDMS 间隔层受压后，高频谐振向低频移动，低频谐振相对稳定。两者的频率差随压力增大而减小。</span></p>
-     <div class="actions"><a href="#play"><span data-lang="en" lang="en">3D model</span><span data-lang="zh" lang="zh">操作三维模型</span></a><a href="#readout"><span data-lang="en" lang="en">Readout</span><span data-lang="zh" lang="zh">差分读出</span></a><a href="#publication"><span data-lang="en" lang="en">Research</span><span data-lang="zh" lang="zh">科研成果</span></a></div>
+    <figure class="cover">
+     <button class="enlarge" type="button" aria-haspopup="dialog" aria-labelledby="unit-label">
+      <img src="/figures/hfss-cell.webp" width="1200" height="900" fetchpriority="high" alt="HFSS · 传感器单元 / Sensor unit cell">
+     </button>
+     <figcaption><span class="motion-label" id="unit-label"><span data-lang="en" lang="en">HFSS unit cell with explicit PDMS micro-pyramids</span><span data-lang="zh" lang="zh">HFSS 单元模型 · 微金字塔结构</span></span>　<a href="/figures/hfss-array.webp" target="_blank" rel="noopener"><span data-lang="en" lang="en">Array view ↗</span><span data-lang="zh" lang="zh">阵列视图 ↗</span></a></figcaption>
+    </figure>
+    <div class="prologue"><p class="summary"><span data-lang="en" lang="en">Two nested copper split rings resonate at different frequencies under the same linearly polarized microwave field. Pressure changes the spacing between the two dips in the reflection spectrum.</span><span data-lang="zh" lang="zh">两枚嵌套的铜开口环在同一束线极化微波照射下产生两个谐振。压力改变了这两个谐振在反射谱上的间距。</span></p>
+     <p class="scope"><span data-lang="en" lang="en">Across 21 HFSS simulations from 0 to 55 kPa, the higher-frequency dip shifted toward the lower one, which remained relatively stable.</span><span data-lang="zh" lang="zh">在 0 至 55 kPa 的 21 组 HFSS 仿真中，高频反射谷向低频移动，低频反射谷相对稳定。</span></p>
+     <div class="actions"><a href="#play"><span data-lang="en" lang="en">Pressure sweep</span><span data-lang="zh" lang="zh">压力扫描</span></a><a href="#readout"><span data-lang="en" lang="en">Readout</span><span data-lang="zh" lang="zh">差分读出</span></a><a href="#publication"><span data-lang="en" lang="en">Research</span><span data-lang="zh" lang="zh">科研成果</span></a></div>
     </div>
    </div></div>
-  <div class="contents"><nav class="case-wrap" aria-label="Contents / 目录"><a href="#publication"><span data-lang="en" lang="en">Publication</span><span data-lang="zh" lang="zh">科研成果</span></a><a href="#how"><span data-lang="en" lang="en">How it works</span><span data-lang="zh" lang="zh">工作原理</span></a><a href="#play"><span data-lang="en" lang="en">Interactive model</span><span data-lang="zh" lang="zh">交互模型</span></a><a href="#readout"><span data-lang="en" lang="en">Differential readout</span><span data-lang="zh" lang="zh">差分读出</span></a><a href="#design"><span data-lang="en" lang="en">Design</span><span data-lang="zh" lang="zh">结构设计</span></a></nav></div>
+  <div class="contents"><nav class="case-wrap" aria-label="Contents / 目录"><a href="#publication"><span data-lang="en" lang="en">Publication</span><span data-lang="zh" lang="zh">科研成果</span></a><a href="#how"><span data-lang="en" lang="en">How it works</span><span data-lang="zh" lang="zh">工作原理</span></a><a href="#play"><span data-lang="en" lang="en">Pressure sweep</span><span data-lang="zh" lang="zh">压力扫描</span></a><a href="#readout"><span data-lang="en" lang="en">Differential readout</span><span data-lang="zh" lang="zh">差分读出</span></a><a href="#design"><span data-lang="en" lang="en">Design</span><span data-lang="zh" lang="zh">结构设计</span></a></nav></div>
   <div class="case-wrap chapters"><section id="publication">
   <h2><span data-lang="en" lang="en">Publication</span><span data-lang="zh" lang="zh">科研成果</span></h2>
   <h3 lang="en" class="paper-title">A Passive Dual-Mode Differential Pressure Sensor Based on a Micro-Pyramid PDMS Spacer</h3>
@@ -44,42 +49,16 @@
  </section>
  <section id="how" class="case-block">
     <h2><span data-lang="en" lang="en">How it works</span><span data-lang="zh" lang="zh">工作原理</span></h2>
-    <p><span data-lang="en" lang="en">Temperature drift and material aging can shift a single resonance much like pressure does. I designed a passive microwave sensor with a micro-pyramid PDMS spacer and two nested split rings. One linearly polarized wave excites both modes. Compression reduces the spacer thickness and increases its effective permittivity. The higher resonance shifts down while the lower one stays relatively stable. The separation between the two reflection dips rejects a shift shared by both modes.</span><span data-lang="zh" lang="zh">单个谐振峰会随压力、温度和介质老化一起漂移。为了分辨压力引起的变化，我设计了一种带微金字塔 PDMS 间隔层的无源微波传感器。顶层两枚错位的铜开口环在同一线极化波照射下产生两个谐振。受压时，间隔层变薄，有效介电常数升高，高频谐振向低频移动，低频谐振相对稳定。取两个反射谷的频率差作为读数，可以抵消两者共同的频移。</span></p>
-    
-   </section>
- <section id="play" data-lab="sensor"></section>
+    <p><span data-lang="en" lang="en">The PDMS micro-pyramids flatten under pressure, thinning the spacer and increasing its effective permittivity. The two resonances respond differently to these changes. The lower resonance serves as a reference for the more pressure-sensitive upper resonance.</span><span data-lang="zh" lang="zh">压力使 PDMS 微金字塔发生形变，间隔层变薄，有效介电常数升高。两个谐振模式对这些变化的响应不同，低频模式作为参考，高频模式用于感知压力。</span></p>
+ </section>
+ <section id="play">
+   <h2><span data-lang="en" lang="en">Sensor model and HFSS simulations</span><span data-lang="zh" lang="zh">传感器模型与 HFSS 仿真</span></h2>
+   <p><span data-lang="en" lang="en">The HFSS pressure sweep uses an equivalent PDMS layer in place of the individual micro-pyramids. As pressure increases, the spacer becomes thinner. The reflection spectrum follows the same 21 load points. The surface current cycles through both modes at zero load.</span><span data-lang="zh" lang="zh">HFSS 压力扫描模型将微金字塔阵列等效为一层 PDMS。压力 P 升高时，间隔层变薄。右图同步显示各压力下的反射谱，中图展示零载荷下两种谐振模式的表面电流。</span></p>
+   <div data-pressure-sweep></div>
+ </section>
  <section id="readout">
-   <h2><span data-lang="en" lang="en">Reading pressure from two reflection dips</span><span data-lang="zh" lang="zh">用两个反射谷读出压力</span></h2>
-   <div class="readout">
-    <figure>
-     <svg viewBox="0 0 606 338" role="img" aria-label="反射谱趋势示意 / Qualitative reflection response">
-      <defs><marker id="tip" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L8 4 0 8Z" fill="#343b3a"/></marker></defs>
-      <path d="M49 53V278H568" fill="none" stroke="#7b878e" stroke-width="1.5"/>
-      <g font-family="InterTight, sans-serif" font-size="18" fill="#425052">
-       <text x="48" y="35" data-lang="zh">反射幅度</text><text x="48" y="35" data-lang="en">Reflection amplitude</text>
-       <text x="565" y="315" data-lang="zh" text-anchor="end">频率 →</text><text x="565" y="315" data-lang="en" text-anchor="end">Frequency →</text>
-       <text id="low" x="162" y="251" text-anchor="middle" fill="#166a70">f<tspan baseline-shift="sub" font-size="13">L</tspan></text>
-       <text id="high" x="454" y="251" text-anchor="middle" fill="#98472d">f<tspan baseline-shift="sub" font-size="13">H</tspan></text>
-       <text id="delta" x="308" y="152" text-anchor="middle" fill="#303736">Δf</text>
-      </g>
-      <path id="original" stroke="#acb4b5" fill="none" stroke-width="2.5" stroke-dasharray="5 7"/>
-      <path id="dips" stroke="#223d48" fill="none" stroke-width="3.6"/>
-      <path id="span-f" d="M179 164H437" stroke="#343b3a" stroke-width="1.5" marker-start="url(#tip)" marker-end="url(#tip)"/>
-      <circle cx="162" cy="216" r="6.6" fill="#166a70"/>
-      <circle id="marker-f" cx="454" cy="216" r="6.6" fill="#aa532e"/>
-     </svg>
-     <figcaption><span data-lang="en" lang="en">Qualitative illustration. The dashed curve marks the initial state. The solid curve follows compression.</span><span data-lang="zh" lang="zh">定性示意。虚线为初始位置，实线随受压程度变化。</span></figcaption>
-    </figure>
-    <div>
-     <div class="notation">Δf = f<sub>H</sub> − f<sub>L</sub></div>
-     <p><span data-lang="en" lang="en">Move the slider and watch the distance between the dips. As the spacer compresses, the right dip moves left and the gap narrows. Image-current compensation keeps the lower mode relatively stable.</span><span data-lang="zh" lang="zh">拖动滑杆，观察两个谷底之间的距离。随着间隔层压缩，右侧谷底向左移，频差减小。左侧的低频模式受镜像电流补偿，频率变化较小。</span></p>
-     <label for="load-f"><span data-lang="en" lang="en">Spacer compression</span><span data-lang="zh" lang="zh">间隔层压缩程度</span></label>
-     <input id="load-f" type="range" min="0" max="100" step="1" value="0">
-     <div class="axis"><span><span data-lang="en" lang="en">At rest</span><span data-lang="zh" lang="zh">初始状态</span></span><span><span data-lang="en" lang="en">Compressed</span><span data-lang="zh" lang="zh">受压</span></span></div>
-     <div class="sweep"><button id="compare-f" type="button" aria-pressed="false"><span data-lang="en" lang="en">Shift both dips equally</span><span data-lang="zh" lang="zh">让两个谷同时平移</span></button><button id="reset-f" type="button"><span data-lang="en" lang="en">Reset</span><span data-lang="zh" lang="zh">复位</span></button></div>
-     <p id="common-note" hidden><span data-lang="en" lang="en">Adding the same shift to both frequencies leaves their difference unchanged.</span><span data-lang="zh" lang="zh">两个频率同时增加相同的量，做差后这部分位移抵消。</span></p>
-    </div>
-   </div>
+   <h2><span data-lang="en" lang="en">Differential readout</span><span data-lang="zh" lang="zh">差分读出</span></h2>
+   <p><span data-lang="en" lang="en">The frequency difference Δf = f₂ − f₁ is the sensor output. With increasing pressure, the two dips move closer together overall. An equal shift in both resonances cancels in the difference.</span><span data-lang="zh" lang="zh">取高频谷与低频谷的频率差 Δf = f₂ − f₁ 作为读数。随着压力增大，两谷间距总体缩小。当两个谐振频率发生相同的漂移时，这部分变化在相减后抵消。</span></p>
  </section>
  <section id="design" class="technical">
    <h2><span data-lang="en" lang="en">From split rings to the spacer</span><span data-lang="zh" lang="zh">从开口环到间隔层</span></h2>

@@ -1,11 +1,14 @@
-/* The two frequency and navigation data sources remain independent.
-   Manual scrubbing freezes just the selected player. */
+/* Default motion follows the page preference. Each illustration also supports
+   tap to pause and frame selection from the keyboard. */
 (() => {
   'use strict';
-  const figures = document.querySelectorAll('#history [data-lab]');
-  const duration={board:10600,displacement:15120,compare:11200,replay:8400};
-  const start={board:.39,displacement:1/14,compare:.45,replay:.53};
-  const freeze={board:1,displacement:1/7,compare:1,replay:14/22};
+  const figures=document.querySelectorAll('#history [data-lab]');
+  // Each view of the resonator advances on one clock. The robot views
+  // retain independent playback and reduced-motion positions.
+  const clock=(period,steps,phase,still)=>({period,steps,phase,still,paused:true,views:[]});
+  const sweep=clock(15120,7,2/7,4/7);
+  const clocks={board:sweep,displacement:sweep,compare:clock(11200,50,.45,1),replay:clock(8400,22,.53,14/22)};
+  const timelines=[...new Set(Object.values(clocks))];
   const labs=[];
   let frame=0,last=0,english=false,enabled=false,visible=true;
   const watch='IntersectionObserver' in window?new IntersectionObserver(entries=>{
@@ -15,14 +18,13 @@
     }
     schedule();
   }):null;
-  const moving=l=>!l.failed&&!l.paused&&l.inView&&visible&&!document.hidden;
+  const moving=state=>!state.paused&&visible&&!document.hidden&&state.views.some(l=>!l.failed&&l.inView);
   function schedule(){
-    if(!frame&&labs.some(moving))frame=requestAnimationFrame(tick);
+    if(!frame&&timelines.some(moving))frame=requestAnimationFrame(tick);
   }
-  function valueAt(l){
-    const t=l.phase;
-    if(l.mode==='board')return (1-Math.cos(t*Math.PI*2))/2;
-    if(l.mode==='displacement'){
+  function valueAt(state){
+    const t=state.phase;
+    if(state===sweep){
       const swept=(1-Math.abs(1-2*t))*7;
       const u=Math.max(0,Math.min(1,(swept%1-.25)*2));
       return (Math.floor(swept)+u*u*(3-2*u))/7;
@@ -33,32 +35,22 @@
     frame=0;
     if(now-last>=1000/30-1){
       const elapsed=last?Math.min(80,now-last):0;last=now;
-      for(const l of labs)if(moving(l)){
-        l.phase=(l.phase+elapsed/duration[l.mode])%1;
-        const u=valueAt(l);
-        if(Math.abs(l.value-u)>.00001)paint(l,u);
+      for(const state of timelines)if(moving(state)){
+        state.phase=(state.phase+elapsed/state.period)%1;
+        const u=valueAt(state);
+        for(const l of state.views)if(Math.abs(l.value-u)>.00001)paint(l,u);
       }
     }
     schedule();
   }
   function labels(l){
-    const {el,slider,button,mode}=l;
-    const name=el.querySelector('figcaption strong').textContent;
-    const verb=english?(l.paused?'Play':'Pause'):(l.paused?'播放':'暂停');
-    button.dataset.playing=String(!l.paused);
-    button.title=verb+' · '+name;
-    button.setAttribute('aria-label',button.title);
-    slider.setAttribute('aria-label',name+' · '+({
-      board:english?'Layer separation':'分层距离',
-      displacement:english?'Displacement in millimetres':'位移（毫米）',
-      compare:english?'Path progress':'路径进度',
-      replay:english?'Frame':'帧序号'
-    })[mode]);
-    l.canvas.setAttribute('aria-label',el.querySelector('figcaption').textContent.trim());
+    const name=(l.el.querySelector('figcaption strong')||l.el.querySelector('figcaption')).textContent.trim();
+    const verb=english?(l.state.paused?'Play':'Pause'):(l.state.paused?'播放':'暂停');
+    l.canvas.setAttribute('aria-label',verb+' · '+name);
+    l.canvas.setAttribute('aria-description',english?'Use the arrow keys to inspect individual frames.':'方向键逐帧查看。');
   }
   function paint(l,t){
-    // A failed renderer must never remove another figure or its controls.
-    if(l.failed)return;
+    if(l.failed){l.value=t;return}
     try{l.draw(t,english)}
     catch(error){
       l.failed=true;
@@ -68,10 +60,6 @@
     }
     l.value=t;
     if(!l.el.hasAttribute('data-drawn'))l.el.setAttribute('data-drawn','');
-    l.slider.value=Math.round(t*l.slider.max);
-    const val=+l.slider.value;
-    const unit=l.mode==='displacement'?(val-1)+' mm':l.mode==='replay'?(val+1)+' / 23':Math.round(t*100)+'%';
-    l.slider.setAttribute('aria-valuetext',unit);
   }
   function sync({detail}){
     const changed=enabled!==detail.motion;
@@ -79,15 +67,44 @@
     visible=detail.visible;
     english=detail.en;
     for(const l of labs){
-      if(changed||!l.ready)l.paused=!enabled;
+      if(changed||!l.ready)l.state.paused=!enabled;
       if(!l.ready||l.en!==english||changed){
         labels(l);
-        if(!l.ready&&!enabled)l.phase=l.mode==='board' ? .5:l.mode==='displacement'?1/14:.84*l.value;
-        paint(l,l.ready?l.value:valueAt(l));
+        if(!l.ready&&!enabled)l.state.phase=l.state===sweep?l.value/2:.84*l.value;
+        paint(l,l.ready?l.value:valueAt(l.state));
       }
       l.ready=true;l.en=english;
     }
     schedule();
+  }
+  function bind(l){
+    const {canvas,state,mode}=l;
+    const {steps,views}=state;
+    const seek=value=>{
+      const t=Math.max(0,Math.min(1,value));
+      state.phase=state===sweep?t/2:t*.84;
+      for(const view of views)paint(view,t);
+    };
+    function toggle(){
+      state.paused=!state.paused;views.forEach(labels);schedule();
+    }
+    canvas.tabIndex=0;
+    canvas.setAttribute('role','button');
+    canvas.setAttribute('aria-keyshortcuts','Space Enter ArrowLeft ArrowRight Home End');
+    canvas.addEventListener('keydown',e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey)return;
+      if(e.key===' '||e.key==='Enter'){
+        e.preventDefault();
+        if(!e.repeat)toggle();
+        return;
+      }
+      const target={Home:0,End:steps,ArrowRight:Math.round(l.value*steps)+1,ArrowLeft:Math.round(l.value*steps)-1}[e.key];
+      if(typeof target!=='number')return;
+      e.preventDefault();state.paused=true;views.forEach(labels);seek(target/steps);
+    });
+    canvas.addEventListener('click',toggle);
+    canvas.addEventListener('contextlost',()=>{l.failed=true;l.el.removeAttribute('data-drawn')});
+    canvas.addEventListener('contextrestored',()=>{l.failed=false;paint(l,l.value);schedule()});
   }
   for(const el of figures){
     const canvas=el.querySelector('canvas'),mode=el.dataset.lab;
@@ -102,22 +119,14 @@
       console.warn('Research figure unavailable',mode,error);
       continue;
     }
-    const slider=el.querySelector('input'),button=el.querySelector('button');
-    const l={el,mode,canvas,slider,button,draw,failed:false,inView:!watch,paused:true,phase:start[mode],value:freeze[mode]};
+    const state=clocks[mode];
+    if(!state)continue;
+    const l={el,mode,canvas,draw,failed:false,inView:!watch,state,value:state.still};
+    state.views.push(l);
     labs.push(l);
     watch?.observe(el);
-    button.addEventListener('click',()=>{
-      l.paused=!l.paused;
-      labels(l);schedule();
-    });
-    slider.addEventListener('input',()=>{
-      const t=slider.value/slider.max;
-      l.paused=true;
-      l.phase=mode==='board'?Math.acos(1-2*t)/(2*Math.PI):mode==='displacement'?t/2:t*.84;
-      labels(l);paint(l,t);
-    });
-    canvas.addEventListener('contextlost',()=>{l.failed=true;el.removeAttribute('data-drawn')});
-    canvas.addEventListener('contextrestored',()=>{l.failed=false;paint(l,l.value);schedule()});
+    bind(l);
   }
   document.addEventListener('research-motion',sync);
 })();
+

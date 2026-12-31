@@ -1,14 +1,15 @@
-/* Geometry of the two patterned faces in the HFSS model. The separate
-   three-layer view follows Zeng et al., AP-S 2026, Fig. 2 and Section III-B. */
+/* Y-displacement sweep after Zeng et al., AP-S 2026, Fig. 2 and Section III-B.
+   The eight samples are reported simulations. The view uses drawing units
+   and expanded layer spacing to show the motion of the upper ring. */
 (() => {
   'use strict';
   const resonances = [5.2263,5.1300,5.0613,4.9650,4.8550,4.7862,4.7450,4.6212];
-  const ink='#20313b', mute='#566874', copper='#a45122', sea='#126979', port='#b63d52';
+  const ink='#20313b', mute='#566874', copper='#a45122', sea='#126979';
   const gold=['#823d1b','#f1b672','#c77431','#ffe1a4','#b6632d'];
   const teal=['#13415c','#67bfc4','#227d8a','#8fd2d1','#155568'];
   const steel=['#384759','#92a7bb','#61738a','#b8cada','#46596f'];
   // Single closed outlines preserve the open ends of both strip pairs.
-  const split = (side=30, tail=23.5, gap=.37) => {
+  const split = (side, tail, gap) => {
     const a=side/2,b=a-1,g=gap/2;
     return [[g,b-tail],[g,a],[a,a],[a,-a],[-a,-a],[-a,a],[-g,a],[-g,b-tail],
       [-g-1,b-tail],[-g-1,b],[-b,b],[-b,-b],[b,-b],[b,b],[g+1,b],[g+1,b-tail]];
@@ -16,7 +17,6 @@
   const loop = [[.75,-15.8],[1.75,-15.8],[1.75,-5.3],[6.3,-5.3],[6.3,7.3],
     [-6.3,7.3],[-6.3,-5.3],[-1.75,-5.3],[-1.75,-15.8],[-.75,-15.8],
     [-.75,-4.3],[-5.3,-4.3],[-5.3,6.3],[5.3,6.3],[5.3,-4.3],[.75,-4.3]];
-  const feed=[[-.75,-15.8],[.75,-15.8],[.75,-15.2],[-.75,-15.2]];
   const rect = a => [[-a,a],[a,a],[a,-a],[-a,-a]];
   function view(canvas){
     const c=canvas.getContext('2d');
@@ -74,60 +74,59 @@
     function reset(){
       c.fillStyle='#fff';c.fillRect(0,0,1200,800);c.lineJoin='round';c.lineCap='round';
     }
+    const label=i=>i===0?'−1':String(i-1);
     function board(t,en){
       reset();
-      const {p,trace,substrate,guides,plane}=camera(390,385,13.4,.43+.32*t,.69-.16*t);
-      const z=.5+13.5*t;
-      guides(rect(15),.5,z);
-      trace(loop,-z,teal);
-      path(plane(feed,-z+.1),'#ee5061',port,2.3);
-      substrate(.5,1);
-      trace(split(),z,gold);
-      const callout=(target,y,title,spec,tone)=>{
+      const offset=7*t-1,ix=Math.round(7*t);
+      const {p,trace,substrate,guides,plane}=camera(395,405,13.2,.77,.52);
+      const top=split(19,14,.5).map(([x,y])=>[-x,-y]);
+      const moving=top.map(([x,y])=>[x,y+offset]);
+      const z=16;
+      // The feed and lower resonator stay in place throughout the sweep.
+      guides(rect(9.5),-z,0);
+      substrate(-z-.2,.6,.74);trace(split(30,23.5,.5),-z,steel);
+      substrate(-.2,.6,.65);trace(loop,0,teal);
+      c.setLineDash([7,7]);path(plane([...top,top[0]],z),null,'#9c795481',2.7);c.setLineDash([]);
+      trace(moving,z,gold);
+      const a=p(13,-12,z),b=p(13,22,z),marker=p(13,offset,z);
+      line(a,b,copper,3);
+      path([b,[b[0]-26,b[1]+1],[b[0]-13,b[1]+21]],copper);
+      dot(marker,14,'white');dot(marker,10,copper);text('y',b[0]+16,b[1]-13,40,copper,600);
+      const callout=(target,y,title,tone)=>{
         const [x0,y0]=target;
-        path([target,[x0+20,y0],[790,y],[823,y]],null,'#fff',6);
-        path([target,[x0+20,y0],[790,y],[823,y]],null,tone,2.1);
-        dot(target,9,'#fff');dot(target,6,tone);
-        text(title,843,y-6,38,tone,620);text(spec,843,y+42,33,mute);
+        const leader=[target,[x0+28,y0],[788,y],[826,y]];
+        path(leader,null,'#fff',7);path(leader,null,tone,2.5);
+        dot(target,10,'#fff');dot(target,6.5,tone);
+        text(title,849,y,42,tone,610);
       };
-      callout(p(15,9,z),119,en?'Split ring':'开口谐振环',en?'0.37 mm gap':'间隙 0.37 mm',copper);
-      callout(p(20,12,.5),319,en?'Substrate':'介质基板','F4BM220 · 1 mm',ink);
-      callout(p(6.3,-3.6,-z),517,en?'Feed loop':'馈电环',en?'Back face':'位于基板背面',sea);
-      callout(p(0,-15.5,-z),694,en?'Lumped port':'集总端口','50 Ω',port);
+      callout(p(9,8+offset,z),96,en?'Sliding ring':'滑动开口环',copper);
+      text('y = '+label(ix)+' mm',849,160,45,copper,540);
+      callout(p(5.85,5.85,0),382,en?'Feed loop':'馈电环',sea);
+      callout(p(14.5,13,-z),626,en?'Fixed ring':'固定开口环','#435367');
     }
     function displacement(t,en){
       reset();
-      const ix=Math.round(t*7),d=ix-1;
-      const {p,trace,substrate,guides}=camera(321,417,11.2,.67,.52);
-      // Spatial separation is expanded for visibility. Only the upper SRR slides.
-      const upper=split(19,14,.5).map(([x,y])=>[-x,-y+t*7-1]);
-      guides(rect(9.5),-13,0);
-      substrate(-13.2,.6,.68);trace(split(),-13,steel);
-      substrate(-.2,.6,.65);trace(loop,0,teal);
-      trace(upper,13,gold);
-      const a=p(13,-11,13),b=p(13,18,13),marker=p(13,t*7-1,13);
-      line(a,b,copper,3);
-      path([b,[b[0]-24,b[1]+2],[b[0]-12,b[1]+21]],copper);
-      dot(marker,13,'white');dot(marker,9,copper);text('y',b[0]+15,b[1]-17,35,copper,600);
-      text(en?'Sliding ring':'滑动开口环',30,65,37,copper,630);
-      text(en?'Fixed ring':'固定开口环',30,746,36,'#435367',600);
-      text(en?'Displacement':'沿 y 轴位移',691,79,35,mute);
-      text((d<0?'−1':d)+' mm',1151,76,52,copper,600,'right');
-      line([691,131],[1151,131],'#d0dbdf');
-      text(en?'Resonance':'谐振频率',691,188,35,mute);
-      text(resonances[ix].toFixed(4)+' GHz',1151,250,65,ink,580,'right');
-      const X=i=>762+i*54, Y=f=>350+(5.3-f)*415;
-      for(const val of [5.3,5.1,4.9,4.7]){
-        const y=Y(val);text(val.toFixed(1),739,y,31,mute,450,'right');
-        line([762,y],[1140,y],'#dce4e4',2);
+      const ix=Math.round(7*t);
+      text(en?'Displacement along y':'沿 y 轴位移',92,68,39,mute);
+      text(label(ix)+' mm',92,152,70,copper,620);
+      text(en?'Resonant frequency':'谐振频率',1110,68,39,mute,500,'right');
+      text(resonances[ix].toFixed(4)+' GHz',1110,152,70,ink,610,'right');
+      const X=i=>153+i*134,Y=f=>243+(5.3-f)*554,base=Y(4.6);
+      for(let n=53;n>=46;n--){
+        const y=Y(n/10);
+        text((n/10).toFixed(1),130,y,33,mute,450,'right');
+        line([153,y],[1091,y],n===46?mute:'#dce4e4',2);
       }
       const pts=resonances.map((v,i)=>[X(i),Y(v)]);
-      line([762,658],[1140,658],mute);
-      const [x,y]=pts[ix];c.setLineDash([6,6]);line([x,658],[x,y],copper,2);c.setLineDash([]);
-      path(pts,null,'#567180',3);
-      pts.forEach((pt,i)=>{dot(pt,8,sea);text(i===0?'−1':i-1,pt[0],695,30,mute,500,'center')});
-      dot([x,y],24,'#c9712930');dot([x,y],15,'#fff');dot([x,y],11,copper);
-      text(en?'Displacement (mm)':'位移 (mm)',955,758,32,mute,450,'center');
+      const [x,y]=pts[ix];
+      c.setLineDash([8,8]);path([[153,y],[x,y],[x,base]],null,copper,3);c.setLineDash([]);
+      path(pts,null,'#47737e',4.5);
+      pts.forEach((pt,i)=>{
+        dot(pt,11,sea);
+        text(label(i),pt[0],678,36,i===ix?copper:mute,i===ix?650:460,'center');
+      });
+      dot([x,y],29,'#c9712930');dot([x,y],18,'#fff');dot([x,y],14,copper);
+      text(en?'Displacement (mm)':'位移 (mm)',622,753,36,mute,480,'center');
     }
     return {board,displacement};
   }

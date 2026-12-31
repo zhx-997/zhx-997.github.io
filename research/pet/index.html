@@ -34,7 +34,7 @@
      <div class="actions"><a href="https://github.com/zhx-997/dsh-himari-pet"><span data-lang="en" lang="en">Source on GitHub</span><span data-lang="zh" lang="zh">查看源码</span></a><a href="#momotalk"><span data-lang="en" lang="en">See MomoTalk</span><span data-lang="zh" lang="zh">打开桃信示例</span></a><a href="#facts"><span data-lang="en" lang="en">Facts and checks</span><span data-lang="zh" lang="zh">参数与验证</span></a></div>
     </div>
    </div></div>
-  <div class="contents"><nav class="case-wrap" aria-label="Contents / 目录"><a href="#how"><span data-lang="en" lang="en">Overview</span><span data-lang="zh" lang="zh">项目概述</span></a><a href="#momotalk"><span data-lang="en" lang="en">MomoTalk</span><span data-lang="zh" lang="zh">桃信</span></a><a href="#desktop"><span data-lang="en" lang="en">Roaming</span><span data-lang="zh" lang="zh">桌面漫游</span></a><a href="#live"><span data-lang="en" lang="en">Streaming</span><span data-lang="zh" lang="zh">直播工作台</span></a><a href="#workings"><span data-lang="en" lang="en">Motion control</span><span data-lang="zh" lang="zh">动作控制</span></a><a href="#facts"><span data-lang="en" lang="en">Facts and checks</span><span data-lang="zh" lang="zh">参数与验证</span></a></nav></div>
+  <div class="contents"><nav class="case-wrap" aria-label="Contents / 目录"><a href="#how"><span data-lang="en" lang="en">Overview</span><span data-lang="zh" lang="zh">项目概述</span></a><a href="#momotalk"><span data-lang="en" lang="en">MomoTalk</span><span data-lang="zh" lang="zh">桃信</span></a><a href="#desktop"><span data-lang="en" lang="en">Roaming</span><span data-lang="zh" lang="zh">桌面漫游</span></a><a href="#advice"><span data-lang="en" lang="en">PIERS reminder</span><span data-lang="zh" lang="zh">投稿提醒</span></a><a href="#live"><span data-lang="en" lang="en">Streaming</span><span data-lang="zh" lang="zh">直播工作台</span></a><a href="#workings"><span data-lang="en" lang="en">Motion control</span><span data-lang="zh" lang="zh">动作控制</span></a><a href="#facts"><span data-lang="en" lang="en">Facts and checks</span><span data-lang="zh" lang="zh">参数与验证</span></a></nav></div>
   <div class="case-wrap chapters"><section id="how" class="case-block">
     <h2><span data-lang="en" lang="en">Project overview</span><span data-lang="zh" lang="zh">项目概述</span></h2>
     <p><span data-lang="en" lang="en">I extended BApet into a Windows desktop companion with a chat app called MomoTalk. The character roams the desktop and occasionally stops to talk. With Codex enabled, she can draw on recent tasks and conversations to offer a reminder or suggestion. Clicking a bubble or double-clicking the character opens MomoTalk so the conversation can continue. Qwen and Codex keep separate histories and drafts. The companion also shares its 3D model with a streaming workspace that tracks keyboard, mouse and facial movements for transparent OBS output.</span><span data-lang="zh" lang="zh">我基于 BApet 开发了 Windows 3D 桌宠和聊天应用「桃信」。小人会在桌面上四处走动，偶尔停下来，用气泡聊两句。接入 Codex 后，她还能根据最近的工作和对话主动提醒我，给出建议。点击气泡或双击桌宠就能打开桃信，接着刚才的话题聊。切换千问和 Codex 时，两边各自保留会话和草稿。配套的直播工作台支持键鼠联动、摄像头面捕和 OBS 透明输出。</span></p>
@@ -42,13 +42,13 @@
    </section>
 
     <section id="momotalk">
-      <h2><span data-lang="en" lang="en">From a desktop bubble to a conversation</span><span data-lang="zh" lang="zh">从桌面气泡到桃信对话</span></h2>
+      <h2><span data-lang="en" lang="en">MomoTalk · Today’s fortune</span><span data-lang="zh" lang="zh">桃信 · 今日运势</span></h2>
       <p><span data-lang="en" lang="en">The character moves on her own. Drag to move her, click to hear a line if a local voice pack is installed, or double-click to continue in MomoTalk. With proactive messages enabled, Codex can suggest a follow-up to a recent task. Unread suggestions shrink into an envelope after 45 seconds.</span><span data-lang="zh" lang="zh">小人会在桌面上自动移动，也可以用鼠标拖到别处。单击会弹出台词，装上本地语音包后还会播放配音。开启 Codex 主动消息后，她会根据近期任务给出建议。气泡停留 45 秒后收成信封，点开就能继续聊。</span></p>
       <figure class="motion">
       <button type="button" class="enlarge" aria-haspopup="dialog">
-        <img src="/figures/momotalk-chat.svg" loading="lazy" width="480" height="384" alt="桃信对话示例。输入「你好」并发送，随后收到回复。" data-en="A sample conversation in MomoTalk. The user types and sends a greeting and receives a reply.">
+        <img src="/figures/momotalk-chat.svg?v=param18" loading="lazy" width="480" height="384" alt="桃信里逐字输入「帮我算一下运势」并发送。日鞠回复「老师，今天是大吉哦！」「幸运物是 Ctrl + S，多按几次，逢凶化吉。」" data-en="The user types “Tell me my fortune” in MomoTalk. Himari replies, “It’s your lucky day, Sensei! Your lucky charm is Ctrl + S. Press it often to ward off trouble.”">
       </button>
-      <figcaption><span class="motion-label"><span data-lang="en" lang="en">A sample conversation in MomoTalk. The user types and sends a greeting and receives a reply.</span><span data-lang="zh" lang="zh">桃信对话示例。输入「你好」并发送，随后收到回复。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
+      <figcaption><span class="motion-label"><span data-lang="en" lang="en">“Tell me my fortune.” Himari picks Ctrl + S as today’s lucky charm.</span><span data-lang="zh" lang="zh">发出「帮我算一下运势」，日鞠给出了今天的幸运物「Ctrl + S」。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
     </figure>
     </section>
 
@@ -62,12 +62,12 @@
     </figure>
     </section>
     <section id="advice">
-      <h2><span data-lang="en" lang="en">Debugging with Himari</span><span data-lang="zh" lang="zh">日鞠的调试建议</span></h2>
+      <h2><span data-lang="en" lang="en">PIERS 2027 submission reminder</span><span data-lang="zh" lang="zh">PIERS 2027 投稿提醒</span></h2>
       <figure class="motion">
         <button type="button" class="enlarge" aria-haspopup="dialog">
-          <img loading="lazy" src="/figures/himari-advice.svg" width="640" height="512" alt="日鞠裹着毯子，提醒记录出错周期的程序计数器，再回看前一拍的分支。" data-en="Himari, wrapped in a blanket, suggests noting the program counter and checking the branch one cycle earlier.">
+          <img loading="lazy" src="/figures/himari-advice.svg?v=param18" width="640" height="512" alt="日鞠裹着小毯子，气泡里显示日历和提醒「老师，PIERS 全文投稿 1 月 30 日截止，别忘了哦！」" data-en="Wrapped in a blanket, Himari points out a calendar reminder in her speech bubble. “Sensei, don’t forget! PIERS full papers are due January 30, 2027.”">
         </button>
-        <figcaption><span class="motion-label"><span data-lang="en" lang="en">A sample reminder during waveform debugging. The cursor steps back one clock cycle.</span><span data-lang="zh" lang="zh">波形调试时的提醒示例。日鞠裹着毯子，提醒我回看出错前一个周期的分支。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
+        <figcaption><span class="motion-label"><span data-lang="en" lang="en">Himari’s desktop reminder for the PIERS full paper deadline on January 30, 2027.</span><span data-lang="zh" lang="zh">日鞠裹着小毯子提醒老师，PIERS 全文投稿将于 2027 年 1 月 30 日截止。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
       </figure>
     </section>
     <section id="live">
