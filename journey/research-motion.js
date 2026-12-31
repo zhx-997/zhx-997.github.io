@@ -130,3 +130,57 @@
   document.addEventListener('research-motion',sync);
 })();
 
+/* The lab photograph and the two independent navigation simulations. */
+(() => {
+  const row=document.querySelector('#robot .research-media');
+  if(!row||row.querySelector('.lab-photo'))return;
+  row.insertAdjacentHTML('afterbegin',`<figure class="lab-photo">
+          <a href="/figures/robot-lab.webp" aria-haspopup="dialog" aria-labelledby="robot-photo-label">
+            <img src="/figures/robot-lab.webp" width="766" height="928" loading="lazy" decoding="async" alt="同济大学中德学院实习现场，移动机器人底盘、车轮和控制电路" data-alt-en="Wheeled robot chassis and control electronics at Tongji University’s Sino-German College">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg>
+          </a>
+          <figcaption><strong id="robot-photo-label" data-en="Robot test platform">实验平台实拍</strong></figcaption>
+        </figure>`);
+  const link=row.querySelector('.lab-photo a'),img=link.querySelector('img'),zh=img.alt;
+  const labels={
+    compare:['窄通道仿真 · 固定权重与自适应权重','Simulation · Fixed vs. adaptive weights'],
+    replay:['动态避障仿真 · 自适应 TEB','Simulation · Adaptive TEB with a moving obstacle']
+  };
+  for(const [key,[zh,en]] of Object.entries(labels)){
+    const frame=row.querySelector('[data-lab="'+key+'"]');
+    if(!frame)continue;
+    const caption=frame.querySelector('figcaption strong');
+    Object.assign(caption.dataset,{zh,en});
+    caption.textContent=zh;
+    for(const still of frame.querySelectorAll('img[lang]'))still.alt=still.lang==='en'?en:zh;
+  }
+  const english=()=>document.documentElement.lang.startsWith('en');
+  function localize(){img.alt=english()?img.dataset.altEn:zh}
+  document.addEventListener('dive-language',localize);
+  localize();
+  const popup=document.createElement('dialog'),close=document.createElement('button');
+  if(!popup.showModal)return;
+  popup.className='lab-lightbox';
+  popup.setAttribute('aria-labelledby','robot-photo-label');
+  const full=new Image();
+  close.type='button';close.textContent='×';
+  popup.append(full,close);document.body.append(popup);
+  const sync=()=>{if(typeof window.syncPreviews==='function')window.syncPreviews()};
+  link.addEventListener('click',e=>{
+    if(e.ctrlKey||e.shiftKey||e.altKey||e.metaKey)return;
+    e.preventDefault();
+    full.src=img.src;full.alt=img.alt;
+    close.setAttribute('aria-label',english()?'Close photo':'关闭照片');
+    popup.showModal();sync()
+  });
+  popup.onclick=e=>{if(e.target===popup||e.target===close)popup.close()};
+  popup.addEventListener('close',sync);
+})();
+
+document.addEventListener('DOMContentLoaded',()=>{
+  /* Enhance the existing sweep if present. The original HFSS exports remain
+     usable if dynamic imports or interactive graphics are unavailable. */
+  if (document.querySelector('[data-pressure-sweep]')) {
+    import('/journey/unit-panel.js').catch(error=>console.warn('3D view unavailable',error));
+  }
+},{once:true});

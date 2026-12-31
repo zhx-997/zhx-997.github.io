@@ -22,3 +22,9 @@
  addEventListener('resize',mark);
  addEventListener('load',mark);
 })();
+
+/* Enhance the existing sweep if present. The original HFSS exports remain
+   usable if dynamic imports or interactive graphics are unavailable. */
+if (document.querySelector('[data-pressure-sweep]')) {
+  import('/journey/unit-panel.js').catch(error=>console.warn('3D view unavailable',error));
+}
