@@ -15,7 +15,7 @@
     }
     schedule();
   }):null;
-  const moving=l=>!l.paused&&l.inView&&visible&&!document.hidden;
+  const moving=l=>!l.failed&&!l.paused&&l.inView&&visible&&!document.hidden;
   function schedule(){
     if(!frame&&labs.some(moving))frame=requestAnimationFrame(tick);
   }
@@ -57,8 +57,17 @@
     l.canvas.setAttribute('aria-label',el.querySelector('figcaption').textContent.trim());
   }
   function paint(l,t){
+    // A failed renderer must never remove another figure or its controls.
+    if(l.failed)return;
+    try{l.draw(t,english)}
+    catch(error){
+      l.failed=true;
+      l.el.removeAttribute('data-drawn');
+      console.warn('Research figure unavailable',l.mode,error);
+      return;
+    }
     l.value=t;
-    l.draw(t,english);
+    if(!l.el.hasAttribute('data-drawn'))l.el.setAttribute('data-drawn','');
     l.slider.value=Math.round(t*l.slider.max);
     const val=+l.slider.value;
     const unit=l.mode==='displacement'?(val-1)+' mm':l.mode==='replay'?(val+1)+' / 23':Math.round(t*100)+'%';
@@ -83,9 +92,18 @@
   for(const el of figures){
     const canvas=el.querySelector('canvas'),mode=el.dataset.lab;
     const make=mode==='board'||mode==='displacement'?window.makeResonator:window.makeRobot;
-    if(!make||!canvas.getContext('2d'))continue;
+    if(!make||!canvas)continue;
+    let draw;
+    try{
+      if(!canvas.getContext('2d'))continue;
+      draw=make(canvas,mode);
+      if(typeof draw!=='function')continue;
+    }catch(error){
+      console.warn('Research figure unavailable',mode,error);
+      continue;
+    }
     const slider=el.querySelector('input'),button=el.querySelector('button');
-    const l={el,mode,canvas,slider,button,draw:make(canvas,mode),inView:!watch,paused:true,phase:start[mode],value:freeze[mode]};
+    const l={el,mode,canvas,slider,button,draw,failed:false,inView:!watch,paused:true,phase:start[mode],value:freeze[mode]};
     labs.push(l);
     watch?.observe(el);
     button.addEventListener('click',()=>{
@@ -98,7 +116,8 @@
       l.phase=mode==='board'?Math.acos(1-2*t)/(2*Math.PI):mode==='displacement'?t/2:t*.84;
       labels(l);paint(l,t);
     });
-    el.hidden=false;
+    canvas.addEventListener('contextlost',()=>{l.failed=true;el.removeAttribute('data-drawn')});
+    canvas.addEventListener('contextrestored',()=>{l.failed=false;paint(l,l.value);schedule()});
   }
   document.addEventListener('research-motion',sync);
 })();

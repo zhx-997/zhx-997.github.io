@@ -12,6 +12,26 @@
  style.textContent=`
  [data-sensor-cover]{width:100%;background:#fff;aspect-ratio:656/556}
  [data-sensor-cover] canvas,#play[data-lab=sensor] canvas{display:block;width:100%;height:auto;background:#fff}
+ [data-sensor-model]{container:pdmini/inline-size;min-width:0;width:100%;color:#334344;background:#fff}
+ [data-sensor-model] canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;cursor:grab;touch-action:none;user-select:none;-webkit-touch-callout:none}
+ [data-sensor-model] canvas:active{cursor:grabbing}
+ [data-sensor-model] :is(canvas,input,button):focus-visible{outline:2px solid #226c70;outline-offset:-2px}
+ [data-sensor-model] .pd-toolbar,[data-sensor-model] .pd-sliders{display:flex;align-items:center;gap:4px;font:500 13px/1.35 var(--sans,sans-serif)}
+ [data-sensor-model] .pd-toolbar{border-top:1px solid #e0e5e3;padding-top:3px}
+ [data-sensor-model] .pd-toolbar span{flex:1;color:#5f6563;font-weight:400}
+ [data-sensor-model] .pd-toolbar button{display:grid;place-items:center;border:0;background:transparent;color:#263d3d;padding:0 5px;min-height:34px;min-width:32px;cursor:pointer;border-radius:4px;touch-action:manipulation;font:inherit}
+ [data-sensor-model] .pd-toolbar button:first-child{color:#146963}
+ [data-sensor-model] .pd-toolbar button:is(:hover,:focus-visible){background:#eff4f2;text-decoration:none}
+ [data-sensor-model] .pd-toolbar button:disabled{color:#bac4c2;background:transparent;cursor:default}
+ [data-sensor-model] .pd-sliders{gap:5%;padding:0 6px 2px}
+ [data-sensor-model] .pd-sliders label{display:flex;min-width:0;align-items:center;gap:8px;flex:1;white-space:nowrap}
+ [data-sensor-model] .pd-sliders input{flex:1;min-width:0;width:100%;height:32px;padding:0;margin:0;cursor:ew-resize;accent-color:#206e6c}
+ [data-sensor-model] .pd-sliders label+label input{accent-color:#687b81}
+ @container pdmini (max-width:300px){
+  [data-sensor-model] .pd-toolbar,[data-sensor-model] .pd-sliders{font-size:12px;gap:1px}
+  [data-sensor-model] .pd-sliders label{gap:4px}
+  [data-sensor-model] .pd-sliders label+label{margin-left:9px}
+ }
  #play[data-lab=sensor]{color:#1b1b19;container-type:inline-size}
  #play[data-lab=sensor] h2{font:410 clamp(2rem,3.4vw,3rem)/1.14 var(--serif);letter-spacing:-.025em;margin:0 0 15px}
  html[lang=zh-CN] #play[data-lab=sensor] h2{font:500 clamp(1.55rem,2.5vw,2.2rem)/1.36 var(--serif);letter-spacing:0}
@@ -46,25 +66,29 @@
  const coverView={az:-.535,el:.441,spread:1,load:0};
  const initial={az:-.52,el:.385,spread:.52,load:0};
  const state={...initial};
- function prepare(canvas,w,h){
-   if(canvas.width!==w*2||canvas.height!==h*2){canvas.width=2*w;canvas.height=2*h}
+ function prepare(canvas,w,h,density=2){
+   if(canvas.width!==w*density||canvas.height!==h*density){canvas.width=density*w;canvas.height=density*h}
    const g=canvas.getContext('2d');
-   g.setTransform(2,0,0,2,0,0);g.fillStyle='#fff';g.fillRect(0,0,w,h);
+   g.setTransform(density,0,0,density,0,0);g.fillStyle='#fff';g.fillRect(0,0,w,h);
    return g;
  }
+ // Normalized spacer heights at the 21 loads used in the frequency sweep.
+ const heights=[1,0.9701,0.9424,0.9166,0.8928,0.8705,0.853,0.8366,0.8209,0.806,0.7916,0.7777,0.7641,0.752,0.7415,0.7315,0.722,0.7133,0.705,0.6969,0.6897];
  function render(canvas,view,isCover=false){
-   const W=isCover?656:740,H=isCover?556:576;
-   const g=prepare(canvas,W,H);
+   const W=isCover?656:740,H=isCover?556:view.zoom?555:576;
+   const g=prepare(canvas,W,H,view.density);
    const {az,el,spread,load}=view;
    const ca=cos(az),sa=sin(az),se=sin(el),ce=cos(el),width=abs(ca)+abs(sa);
-   const thick=.048,base=.022,skin=.031,pyr=.086*(1-.50*load),gap=.212*spread,cu=.015;
+   const k=load*(heights.length-1),lo=Math.floor(k),hi=Math.ceil(k);
+   const ratio=heights[lo]+(k-lo)*(heights[hi]-heights[lo]);
+   const thick=.048,base=.022,skin=.031,pyr=(.203*ratio-skin)/2,gap=.212*spread,cu=.015;
    const zLower=base+gap,zBot=zLower+thick+gap+pyr,zTop=zBot+skin,zUpper=zTop+pyr+gap,zRing=zUpper+thick+1.14*gap;
    const total=zRing+cu;
    const half=width*.5*se;
    const top=max(total*ce+.426*se,(zUpper+thick)*ce+half);
    // Hold magnification fixed as the spacer compresses.
-   const q=isCover?309:min(468,(H-74)/(top+half+.086*load*ce));
-   const cx=isCover?417:W/2,cy=H/2+(top-half)*q/2-5;
+   const q=isCover?309:min(468,(H-74)/(top+half+.086*load*ce))*(view.zoom||1);
+   const cx=isCover?417:W/2+(view.x||0),cy=H/2+(top-half)*q/2-5+(view.y||0);
    const depth=(x,y)=>sa*x+ca*y;
    const P=(x,y,z)=>[cx+q*(ca*x-sa*y),cy+q*(depth(x,y)*se-z*ce)];
    const poly=(pts,fill,stroke,sw=.65,closed=true)=>{
@@ -203,6 +227,168 @@
  });
  document.addEventListener('sensor-refresh',covers);
  covers();
+ // The homepage shares the geometry and pressure events with the detailed view.
+ // Layer separation is a viewing control, independent of the applied load.
+ function mountPreview(el){
+   const line=(path)=>'<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="'+path+'"/></svg>';
+   const btn=(label,content)=>'<button type="button" aria-label="'+label+'" title="'+label+'">'+content+'</button>';
+   const slider=(name,label)=>'<label>'+name+'<input aria-label="'+label+'" type="range" min="0" max="100" step="1"></label>';
+   const reset=t('复位','Reset');
+   el.innerHTML='<canvas tabindex="0" aria-label="'+t('微棱锥 PDMS 压力传感器。拖动或按方向键旋转，双指缩放，长按加压。','PDMS pressure sensor. Drag or use arrow keys to rotate, pinch to zoom, hold to press.')+'"></canvas>'+
+    '<div class="pd-toolbar">'+btn('','')+'<span>'+t('拖动旋转 · 长按加压','Drag to rotate · Hold to press')+'</span>'+
+    btn(t('缩小','Zoom out'),line('M3 10H17'))+btn(t('放大','Zoom in'),line('M3 10H17M10 3V17'))+btn(reset,reset)+'</div>'+
+    '<div class="pd-sliders">'+slider(t('压力','Pressure'),t('相对压力','Relative pressure'))+slider(t('分层','Layers'),t('图层间距','Layer spacing'))+'</div>';
+   const canvas=el.querySelector('canvas');
+   const [play,outward,inward,restore]=el.querySelectorAll('button');
+   const [pressure,layers]=el.querySelectorAll('input');
+   const start={az:-.55,el:.40,spread:.64,load:0,x:0,y:0,zoom:1};
+   const view={...start};
+   const controller=new AbortController(),options={signal:controller.signal};
+   const points=new Map();
+   let frame=0,last=0,phase=0,hold=0,pressing=false;
+   let visible=!document.hidden,onscreen=!('IntersectionObserver' in window);
+   let enabled=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData;
+   try{if(sessionStorage.getItem('previewsPaused')==='yes')enabled=false}catch{}
+   let auto=enabled;
+   const observer=onscreen?null:new IntersectionObserver(([entry])=>{
+     onscreen=entry.isIntersecting;updateClock()
+   });
+   observer?.observe(el.closest('.pd-preview')||el);
+   function paint(){
+     view.density=canvas.clientWidth*min(devicePixelRatio,2)>740?2:1;
+     render(canvas,view);
+     outward.disabled=view.zoom<=.65;
+     inward.disabled=view.zoom>=2.4;
+   }
+   function setLoad(value,force=false){
+     const next=clamp(value);
+     if(view.load===next&&!force)return;
+     view.load=next;
+     pressure.value=Math.round(next*100);
+     paint();
+     document.dispatchEvent(new CustomEvent('pdms-load',{detail:next}));
+   }
+   function updateClock(){
+     if(onscreen && visible && (pressing||auto)){
+       if(!frame)frame=requestAnimationFrame(tick);
+     }else{
+       cancelAnimationFrame(frame);frame=last=0;
+     }
+   }
+   function tick(now){
+     frame=0;
+     if(!last||now-last>=32){
+       const dt=last?min(now-last,80):0;
+       last=now;
+       if(pressing)setLoad(view.load+dt/880);
+       else{
+         phase=(phase+2*PI*dt/6200)%(2*PI);
+         setLoad((1-cos(phase))/2);
+       }
+     }
+     if(!pressing||view.load<1)updateClock();
+   }
+   function autoplay(value){
+     if(value&&!auto)phase=Math.acos(1-2*view.load);
+     auto=value;
+     play.title=auto?t('暂停自动加压','Pause pressure cycle'):t('自动加压','Play pressure cycle');
+     play.setAttribute('aria-label',play.title);
+     play.innerHTML=auto?line('M7 3V17M13 3V17'):'<svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4 2L18 10L4 18Z"/></svg>';
+     updateClock();
+   }
+   function manual(value){
+     if(!Number.isFinite(value))return;
+     autoplay(false);setLoad(value)
+   }
+   function resetView(){
+     autoplay(false);
+     Object.assign(view,start);
+     layers.value=Math.round(view.spread*100);
+     setLoad(0,true);
+   }
+   function zoom(value,dx=0,dy=0){
+     const ratio=clamp(value,.65,2.4)/view.zoom;
+     view.zoom=clamp(value,.65,2.4);
+     view.x=clamp(view.x*ratio+dx,-280,280);
+     view.y=clamp(view.y*ratio+dy,-202,202);
+     paint();
+   }
+   function rotate(dx,dy){
+     view.az+=dx;view.el=clamp(view.el+dy,0,PI/2);paint();
+   }
+   play.onclick=()=>autoplay(!auto);
+   outward.onclick=()=>zoom(view.zoom/1.21);
+   inward.onclick=()=>zoom(view.zoom*1.21);
+   restore.onclick=resetView;
+   pressure.oninput=()=>manual(pressure.valueAsNumber/100);
+   layers.oninput=()=>{view.spread=layers.valueAsNumber/100;paint()};
+   canvas.onkeydown=e=>{
+     const keys={ArrowLeft:()=>rotate(-.12,0),ArrowRight:()=>rotate(.12,0),
+       ArrowUp:()=>rotate(0,.10),ArrowDown:()=>rotate(0,-.10),
+       '+':inward.onclick,'=':inward.onclick,'-':outward.onclick,'0':resetView};
+     if(!Object.hasOwn(keys,e.key))return;
+     e.preventDefault();keys[e.key]();
+   };
+   canvas.addEventListener('wheel',e=>{
+     if(e.ctrlKey||e.metaKey)return;
+     const next=clamp(view.zoom*Math.exp(-clamp(e.deltaY*(e.deltaMode?16:1),-200,200)*.0018),.65,2.4);
+     if(next===view.zoom)return;
+     e.preventDefault();zoom(next)
+   },{passive:false});
+   function release(){
+     clearTimeout(hold);
+     if(pressing){pressing=false;setLoad(0);updateClock()}
+   }
+   canvas.onpointerdown=e=>{
+     if(e.button!==0||points.size>=2)return;
+     canvas.setPointerCapture(e.pointerId);
+     const {clientX:x,clientY:y}=e;
+     points.set(e.pointerId,{x,y,sx:x,sy:y});
+     if(points.size>1){release();return}
+     hold=setTimeout(()=>{autoplay(false);pressing=true;updateClock()},230);
+   };
+   canvas.onpointermove=e=>{
+     const p=points.get(e.pointerId);
+     if(!p)return;
+     const x=e.clientX,y=e.clientY,dx=x-p.x,dy=y-p.y,k=740/canvas.clientWidth;
+     if(points.size===2){
+       const other=[...points.values()].find(v=>v!==p);
+       const a=Math.hypot(p.x-other.x,p.y-other.y),b=Math.hypot(x-other.x,y-other.y);
+       if(a>3)zoom(view.zoom*b/a,dx*k*.5,dy*k*.5);
+     }else if(!pressing){
+       if(Math.hypot(x-p.sx,y-p.sy)<4)return;
+       clearTimeout(hold);
+       if(e.shiftKey)zoom(view.zoom,dx*k,dy*k);
+       else rotate(dx*k*.006,-dy*k*.004);
+     }
+     p.x=x;p.y=y;
+   };
+   canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+     if(points.delete(e.pointerId))release()
+   };
+   document.addEventListener('pdms-set',e=>manual(e.detail),options);
+   document.addEventListener('research-motion',({detail})=>{
+     visible=detail.visible&&!document.hidden;
+     if(enabled!==detail.motion){enabled=detail.motion;autoplay(enabled)}
+     else updateClock()
+   },options);
+   const resize='ResizeObserver' in window?new ResizeObserver(paint):null;
+   resize?.observe(el);
+   layers.value=Math.round(view.spread*100);
+   setLoad(0,true);autoplay(enabled);
+   return ()=>{
+     clearTimeout(hold);cancelAnimationFrame(frame);
+     observer?.disconnect();resize?.disconnect();controller.abort();
+   };
+ }
+ let unmount;
+ function mount(){
+   unmount?.();
+   const preview=document.querySelector('[data-sensor-model]');
+   unmount=preview?mountPreview(preview):null;
+ }
+ document.addEventListener('sensor-refresh',mount);
+ mount();
  if(!root){
    new MutationObserver(covers).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});return
  }

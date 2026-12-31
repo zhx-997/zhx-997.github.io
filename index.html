@@ -11,11 +11,11 @@
 <meta property="og:title" content="Haoxuan Zeng · 曾浩轩">
 <meta property="og:image" content="https://zhx-997.github.io/haoxuan-zeng.webp">
 <link rel="stylesheet" href="journey/profile.css?v=dive4">
-<link rel="stylesheet" href="/journey/intro.css?v=research12">
+<link rel="stylesheet" href="/journey/intro.css?v=ic17">
 <script src="/journey/forge.js" defer></script>
 <script src="/journey/die-geometry.js?v=silicon9" defer></script>
-<script src="/journey/die-light.js?v=silicon9" defer></script>
-<script src="/journey/dive.js?v=silicon9" defer></script>
+<script src="/journey/die-light.js?v=ic17" defer></script>
+<script src="/journey/dive.js?v=ic17" defer></script>
 </head>
 <body id="top">
 <a href="#main" class="sr" data-en="Skip to content">跳至正文</a>
@@ -54,7 +54,7 @@
 <section class="dive" id="silicon" aria-label="CPU117 · 版图 / Layout">
   <div class="stage" data-scene="0">
     <div class="field">
-      <img class="die-still" alt="" width="960" height="540" src="/figures/cpu117/die-shot-0.webp">
+      <img class="die-still" alt="" width="960" height="540" src="/figures/cpu117/die-shot-0.webp?v=ic17">
       <canvas aria-hidden="true"></canvas>
     </div>
     <a class="skip" href="#projects" data-en="Skip">跳过</a>
@@ -68,8 +68,8 @@
         <p data-en="Each highlighted flip-flop records whether the last branch in its entry was taken.">每一项用一个触发器记录上次是否跳转。图中亮起的就是这 8 个触发器。</p>
       </div>
       <div class="legend" hidden>
-        <h2 data-en="My name">我的名字</h2>
-        <p data-en="I signed the lower-left corner of the model.">我在模型的左下角签了名。</p>
+        <h2 aria-label="第十届集创赛 · 华东赛区 2026.07.22–24 / 10th IC Design Competition, July 22–24, 2026" data-en="10th IC Design Competition">第十届集创赛</h2>
+        <p data-en="This was my first experience with digital design.">这是我第一次接触数字设计。</p>
       </div>
       <div class="legend" hidden>
         <h2 data-en="Five metal layers">五层金属互连</h2>
@@ -107,7 +107,9 @@
         <p class="study study-screen" data-en="Under the guidance of Dr. Lu Yi Liu, I studied antenna design and electromagnetic simulation in HFSS. I examined how a feed loop couples to a split-ring resonator and studied how Zeng et al. used shifts in resonance to measure displacement.">在刘路易博士的指导下，我学习了天线设计和 HFSS 电磁仿真。我以开口环谐振器为例，分析了馈电环与谐振环的耦合，并结合曾心凌等人的研究，学习如何通过谐振频率的变化测量位移。</p>
       </div>
       <div class="research-media">
-        <figure data-lab="board" hidden>
+        <figure data-lab="board">
+          <img class="research-still" lang="zh" src="/figures/research-board.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="HFSS 工程 · 双面结构">
+          <img class="research-still" lang="en" src="/figures/research-board-en.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="HFSS model · Front and back">
           <canvas role="img" width="1200" height="800"></canvas>
           <div class="research-tools">
             <button type="button"></button>
@@ -115,7 +117,9 @@
           </div>
           <figcaption><strong data-en="HFSS model · Front and back">HFSS 工程 · 双面结构</strong><span data-en="Separate the two metal patterns to inspect the split ring, the substrate and the feed loop on the back.">开口环和馈电环分布在基板两面。拖动滑块可将两层分别展开。</span></figcaption>
         </figure>
-        <figure data-lab="displacement" hidden>
+        <figure data-lab="displacement">
+          <img class="research-still" lang="zh" src="/figures/research-displacement.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="论文数据 · 位移与谐振频率">
+          <img class="research-still" lang="en" src="/figures/research-displacement-en.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="Paper data · Displacement and resonance">
           <canvas role="img" width="1200" height="800"></canvas>
           <div class="research-tools">
             <button type="button"></button>
@@ -134,7 +138,9 @@
         <p class="study study-screen" data-en="Under Wenrui Jin’s supervision, I studied diffusion models for trajectory generation and reinforcement learning for navigation. In a separate simulation I planned a global route with A* and compared two timed elastic band (TEB) planners in a narrow passage. One kept its weights fixed, while the other tuned five cost weights online using Bayesian optimization.">在靳文瑞老师的指导下，我学习了用扩散模型生成运动轨迹、用强化学习训练导航策略。在移动机器人避障仿真中，我用 A* 规划全局路径，再用贝叶斯优化在线调整局部规划器 TEB 的五项代价权重，对比两种权重设置下机器人穿过窄通道的轨迹。</p>
       </div>
       <div class="research-media">
-        <figure data-lab="compare" hidden>
+        <figure data-lab="compare">
+          <img class="research-still" lang="zh" src="/figures/research-compare.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="路径规划 · 固定权重与自适应权重">
+          <img class="research-still" lang="en" src="/figures/research-compare-en.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="Path planning · Fixed and adaptive weights">
           <canvas role="img" width="1200" height="800"></canvas>
           <div class="research-tools">
             <button type="button"></button>
@@ -142,7 +148,9 @@
           </div>
           <figcaption><strong data-en="Path planning · Fixed and adaptive weights">路径规划 · 固定权重与自适应权重</strong><span data-en="The traces follow the paths in the comparison plot, aligned by distance along each route. The inset shows the turn into the passage.">两条仿真轨迹按各自行程的比例回放，右侧放大窄通道入口。</span></figcaption>
         </figure>
-        <figure data-lab="replay" hidden>
+        <figure data-lab="replay">
+          <img class="research-still" lang="zh" src="/figures/research-replay.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="动态避障 · 自适应 TEB">
+          <img class="research-still" lang="en" src="/figures/research-replay-en.webp" width="960" height="640" decoding="async" fetchpriority="low" alt="Obstacle avoidance · Adaptive TEB">
           <canvas role="img" width="1200" height="800"></canvas>
           <div class="research-tools">
             <button type="button"></button>
@@ -175,7 +183,8 @@
 <script src="journey/projects.js?v=kwt15"></script>
 <script src="journey/resonator.js?v=research12"></script>
 <script src="journey/robot.js?v=research12b"></script>
-<script src="journey/research-motion.js?v=research12"></script>
-<script src="journey/content.js?v=kwt15"></script>
-<script src="/journey/sensor.js?v=silicon9"></script>
+<script src="journey/research-motion.js?v=frames16"></script>
+<script src="journey/content.js?v=ic17"></script>
+<script src="/journey/sensor.js?v=ic17"></script>
+<script src="/journey/pressure-view.js?v=ic17"></script>
 </body></html>

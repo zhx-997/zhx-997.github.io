@@ -61,6 +61,15 @@
       <figcaption><span class="motion-label"><span data-lang="en" lang="en">The companion moves across the desktop and stops to show a reminder.</span><span data-lang="zh" lang="zh">小人移动到桌面另一侧，停下后弹出提醒。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
     </figure>
     </section>
+    <section id="advice">
+      <h2><span data-lang="en" lang="en">Debugging with Himari</span><span data-lang="zh" lang="zh">日鞠的调试建议</span></h2>
+      <figure class="motion">
+        <button type="button" class="enlarge" aria-haspopup="dialog">
+          <img loading="lazy" src="/figures/himari-advice.svg" width="640" height="512" alt="日鞠裹着毯子，提醒记录出错周期的程序计数器，再回看前一拍的分支。" data-en="Himari, wrapped in a blanket, suggests noting the program counter and checking the branch one cycle earlier.">
+        </button>
+        <figcaption><span class="motion-label"><span data-lang="en" lang="en">A sample reminder during waveform debugging. The cursor steps back one clock cycle.</span><span data-lang="zh" lang="zh">波形调试时的提醒示例。日鞠裹着毯子，提醒我回看出错前一个周期的分支。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
+      </figure>
+    </section>
     <section id="live">
       <h2><span data-lang="en" lang="en">Keyboard, mouse and facial animation</span><span data-lang="zh" lang="zh">直播工作台 · 键鼠联动与面捕</span></h2>
       <p><span data-lang="en" lang="en">The desktop app sends keyboard and mouse events to the avatar. The camera tracker converts 478 facial landmarks into head pose, gaze and expression parameters for an OBS overlay. The example below uses the built-in test sequence and a sample editor scene.</span><span data-lang="zh" lang="zh">直播工作台根据键鼠输入驱动手部动作，从摄像头画面的 478 个面部关键点估计头部姿态、视线和表情，再把角色叠加到 OBS 画面里。下图用工作台的预设动作演示这两种联动，背景为代码编辑示例。</span></p>

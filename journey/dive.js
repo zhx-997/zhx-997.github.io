@@ -55,7 +55,7 @@
    if(next!==index){
      index=next;stage.dataset.scene=index;
      legends.forEach((node,i)=>{node.hidden=i!==index});
-     if(!camera)still.src='/figures/cpu117/die-shot-'+index+'.webp';
+     if(!camera)still.src='/figures/cpu117/die-shot-'+index+'.webp?v=ic17';
    }
    range.value=Math.round(at*100);
    range.style.setProperty('--pct',(at*100/17)+'%');

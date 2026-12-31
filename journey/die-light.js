@@ -343,13 +343,22 @@ function makeLens(canvas){
   g.texImage2D(flat,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,cn);
   g.generateMipmap(flat)
  }
- // A rendering-only nameplate outside the active GDS region.
+ // Competition dates and model ID on the rendered rim, outside the GDS.
  const type=document.createElement('canvas');type.width=1024;type.height=192;
  const ink=type.getContext('2d');ink.fillStyle='#fff';
- const glyphs={H:[17,17,17,31,17,17,17],A:[14,17,17,31,17,17,17],O:[14,17,17,17,17,17,14],X:[17,17,10,4,10,17,17],U:[17,17,17,17,17,17,14],N:[17,25,25,21,19,19,17],Z:[31,1,2,4,8,16,31],E:[31,16,16,30,16,16,31],G:[14,17,16,23,17,17,14],C:[14,17,16,16,16,17,14],P:[30,17,17,30,16,16,16],1:[4,12,4,4,4,4,14],7:[31,1,2,4,8,8,8]};
- for(const [n,title] of ['HAOXUAN ZENG','CPU117'].entries())Array.from(title).forEach((c,i)=>{
-   (glyphs[c]||[]).forEach((v,j)=>{for(let a=0;a<5;a++)if(v&(16>>a))ink.fillRect((i*6+a)*14,n*96+j*13,14,13)})
- });
+ const glyphs={
+   C:[14,17,16,16,16,17,14],P:[30,17,17,30,16,16,16],U:[17,17,17,17,17,17,14],
+   0:[14,17,19,21,25,17,14],1:[4,12,4,4,4,4,14],2:[14,17,1,2,4,8,31],
+   4:[2,6,10,18,31,2,2],6:[14,16,16,30,17,17,14],7:[31,1,2,4,8,8,8],
+   '.':[0,0,0,0,0,24,24],'–':[0,0,0,31,0,0,0]
+ };
+ for(const [n,title] of ['2026.07.22–24','CPU117'].entries()){
+   let x=0;
+   for(const c of title){
+     glyphs[c].forEach((v,j)=>{for(let a=0;a<5;a++)if(v&(16>>a))ink.fillRect((x+a)*14,n*96+j*13,14,13)});
+     x+=c==='.'?3:6;
+   }
+ }
  create(flat,7,g.LINEAR_MIPMAP_LINEAR);
  g.texImage2D(flat,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,type);g.generateMipmap(flat);
  const fb=g.FRAMEBUFFER;
