@@ -4,19 +4,19 @@ const cases={
  cpu:{
   label:'CPU117   /   RV32I   ·   SKY130 HD',
   name:['CPU117<br>七级流水线 RISC-V 处理器','CPU117, a seven-stage RISC-V processor'],
-  summary:['我把取指拆成请求和返回两级。发出地址后，处理器用一张小表预测分支方向，提前选择下一条指令的地址。','I split instruction fetch into a request and a return stage. While waiting for the instruction, the CPU uses a small table to predict which address to fetch next.'],
-  scope:['这里展示赛后完成的七级版。参赛六级版采用台积电 65 nm LP 工艺。','This is my seven-stage redesign. The six-stage competition entry used TSMC 65 nm LP.'],
-  metrics:[['20','支持的 RV32I 指令种类','RV32I instructions supported'],['8','动态分支预测表项','Dynamic branch predictor entries'],['23 / 23','三个仿真阶段各自通过的测试','Tests passed in each of three simulation stages'],['5,057','RTL 仿真核对的指令提交次数','Instruction commits checked in RTL simulation']],
-  image:'cpu117/die-shot-0.webp',caption:['CPU117 七级版的布线渲染。点击查看金属层。','A rendering of the routed seven-stage core. Select the image to explore its metal layers.'],
-  lab:'cpu',primary:['预测下一次跳转','Play with it'],
-  items:[['play','分支预测','Branch prediction'],['layers','三维版图','3D layout'],['instruction','加载指令','A load instruction'],['workings','七级流水线','Pipeline'],['eda','参赛版流程','Design flow']]
+  summary:['在相同的 8 组混合程序上，七级核执行 4,285 条指令所需的周期从 4,905 降到 4,529。短分支预测出错时，处理器可以保留取指级中已有的目标指令。','The new seven-stage core ran 4,285 instructions across eight mixed programs in 4,529 cycles, down from 4,905. On a short branch it can keep the target instruction already in the fetch stage.'],
+  scope:['六级参赛版采用台积电 65 nm LP 工艺。赛后重构的七级核采用 SKY130 HD，布线后通过 80 MHz 时序检查。','The six-stage contest entry used TSMC 65 nm LP. I implemented the seven-stage core in SKY130 HD and verified timing at 80 MHz after routing.'],
+  metrics:[['40','RV32I 基础指令','RV32I base instructions'],['7.67%','相较初版七级核的周期降幅','Fewer cycles vs. the original seven-stage core'],['51 / 51','各仿真阶段通过的测试','Tests passed at each of three stages'],['9,631','每个阶段核对的指令提交次数','Instruction commits checked per stage']],
+  image:'cpu117/die-shot-0.webp',caption:['初版七级核的布线渲染。点击查看五层金属互连。','Routing on the first seven-stage core. Select the image to explore its five metal layers.'],
+  lab:'cpu',primary:['预测下一次跳转','Predict a branch'],
+  items:[['rv32i','指令跟踪','Instruction traces'],['play','分支预测','Branch prediction'],['layers','三维版图','3D layout'],['instruction','加载指令','A load instruction'],['workings','七级流水线','Pipeline'],['eda','参赛版流程','Design flow'],['placement','布局与布线','Physical design']]
  },
  kwt:{
   label:'KWT-1   /   E203   ·   STREAM72',
   name:['蜂鸟 E203 · KWT‑1<br>关键词识别加速器','A KWT-1 accelerator for the Hummingbird E203'],
   summary:['蜂鸟 E203 通过控制寄存器启动 Stream72，计算 KWT-1 前馈网络的第一个线性层（FC1）。乘加阵列计算当前组时，DMA 先写回上一组结果，再预取下一组权重。','Stream72 computes the first linear layer (FC1) of each KWT-1 feed-forward block. The E203 starts a matrix operation by writing to the control registers. While the array computes one group, the DMA engine writes back the previous results, then fetches the next weights.'],
   scope:['整机仿真按 150 MHz 折算，计时从任务参数传输开始，至末笔写回应答结束。','System simulation at 150 MHz. Timing starts with the task parameters and ends with the final write acknowledgement.'],
-  metrics:[['4 × 16','乘加阵列规模','MAC array'],['7,200','单层任务数，600 条语音 × 12 层','Layer tasks across 600 inputs and 12 layers'],['3,368.48','吞吐量（项/秒），含传输与写回','Layer tasks/s including transfer and writeback'],['0.112%','各层相对浮点参考的最大 NRMSE','Maximum per-layer NRMSE vs. floating point']],
+  metrics:[['4 × 16','乘加阵列规模','MAC array'],['7,200','单层任务数，600 条输入 × 12 层','Layer tasks across 600 inputs and 12 layers'],['3,368.48','吞吐量（项/秒），含传输与写回','Layer tasks/s including transfer and writeback'],['0.112%','各层相对浮点参考的最大 NRMSE','Maximum per-layer NRMSE vs. floating point']],
   caption:['加速器布线图','Accelerator routing'],
   how:['一次 FC1 运算将 99 × 64 的输入矩阵与 64 × 256 的权重矩阵相乘，再按输出通道加上偏置。输入矩阵只装载一次，256 个输出通道分为 16 组，每组共用一块 64 × 16 的权重矩阵。阵列每批处理 4 行，最后一批写回 3 行。','FC1 multiplies a 99 × 64 input matrix by a 64 × 256 weight matrix and adds a bias per output channel. The input matrix is loaded once. Each of the 16 groups of output channels uses a 64 × 16 weight tile. The array processes four rows per batch and writes three rows in the last batch.'],
   lab:'kwt',primary:['乘加阵列','MAC array'],
@@ -55,7 +55,7 @@ const cases={
   label:'WINDOWS   /   MODERNGL   ·   PYSIDE6',summary:['我把 Windows 桌宠、桃信聊天窗口和直播工作台连在了一起。桌宠停下来说话时，点开气泡就能接着聊。','I connected a desktop companion, MomoTalk and a streaming workspace on Windows. When the character stops to say something, a click on the bubble continues the conversation.'],
   scope:['千问与 Codex 各自保留会话和草稿。直播工作台把键鼠输入和面部关键点转换成角色动作。','Qwen and Codex retain independent chats and drafts. The streaming workspace turns keyboard, mouse and facial input into character motion.'],
   image:'himari-roam.webp',caption:['桌面漫游与气泡提醒','Desktop roaming and bubble notifications'],
-  items:[['momotalk','桃信','MomoTalk'],['desktop','桌面漫游','Roaming'],['live','直播工作台','Streaming'],['workings','动作控制','Motion control']]
+  items:[['momotalk','桃信','MomoTalk'],['desktop','桌面漫游','Roaming'],['advice','投稿提醒','PIERS reminder'],['live','直播工作台','Streaming'],['workings','动作控制','Motion control']]
  },
  model:{
   label:'CUMCM 2026   /   PROBLEM B',
@@ -72,7 +72,7 @@ module.exports=function prepare(p,text,resources){
  const local=([target,zh,en])=>link('#'+target,zh,en);
  const chip=id==='cpu'||id==='kwt',sensor=id==='sensor';
  const next={kwt:'riscv',cpu:'distillation',distill:'metasurface',meta:'pressure',sensor:'pet',pet:'modeling',model:'kwt'}[id];
- const revision=name=>id==='kwt'&&['kwt-lab','chip-stack'].includes(name)?'kwt15':'silicon9';
+ const revision=name=>id==='cpu'&&name==='chip-stack'?'rv40a':id==='kwt'&&['kwt-lab','chip-stack'].includes(name)?'kwt15':'silicon9';
  const scripts=[lab&&(sensor?'sensor':lab+'-lab'),chip&&'chip-stack',sensor&&'readout','case'].filter(Boolean).map(name=>'<script defer src="/journey/'+name+'.js?v='+revision(name)+'"></script>').join('\n');
  const mast=`<header class="site-bar"><div class="case-wrap">
     <a class="brand" href="/">Haoxuan Zeng<span>${text('Microelectronics · Tongji University','微电子 · 同济大学')}</span></a>
@@ -83,7 +83,7 @@ module.exports=function prepare(p,text,resources){
  const stat=metrics?'<dl class="metrics">'+metrics.map(([value,z,e])=>'<div><dt>'+value+'</dt><dd>'+text(e,z)+'</dd></div>').join('')+'</dl>':'';
  const jump=chip?'layers':lab?'play':info.items[0][0];
  const graphic=id==='kwt'?'<div data-chip-cover="kwt"></div>':sensor?'<div data-sensor-cover></div>':image==='coverage-motion.svg'?'<img data-lang="zh" src="/figures/coverage-motion.svg" alt=""><img data-lang="en" src="/figures/coverage-motion-en.svg" alt="">':'<img src="/figures/'+image+'" alt="" fetchpriority="high">';
- const feature={kwt:'explorer',meta:'meta-frozen',distill:'derm-ablation'}[id];
+ const feature={cpu:'rv32i',kwt:'explorer',meta:'meta-frozen',distill:'derm-ablation'}[id];
  const primary=feature?local(info.items.find(x=>x[0]===feature)):lab?local(['play',...info.primary]):id==='model'?link(p.demo,'交互演示','Open demo'):link(repo,'查看源码','Source on GitHub');
  const cta=[primary,...(feature?[local(['play',...info.primary])]:[]),chip?local(['layers','三维版图','3D layout']):sensor?local(['readout','差分读出','Readout']):id==='pet'?local(['momotalk','打开桃信示例','See MomoTalk']):local([id==='distill'||id==='meta'?'architecture':'how','工作原理','How it works']),sensor?local(['publication','科研成果','Research']):local(['facts','参数与验证','Facts and checks'])];
  const hero=`<div class="case-wrap">
@@ -111,7 +111,7 @@ module.exports=function prepare(p,text,resources){
  const play=lab?'<section id="play" data-lab="'+lab+'"></section>':'';
  const layers=chip?'<section id="layers" data-chip="'+id+'"></section>':'';
  const footer=`<footer class="case-wrap"><a href="/#${id}">← ${text('Back to projects','返回项目列表')}</a>${repo?'<a href="'+repo+'">GitHub ↗</a>':''}<a href="/research/${next}/">${text('Next project','下一个项目')} →</a></footer>`;
- const extra={kwt:'kwt14',meta:'meta14',distill:'derm14'}[id];
- const assets=extra?'<link rel="stylesheet" href="/journey/'+extra+'.css?v=lab14">\n'+(id==='meta'?'':'<script defer src="/journey/'+extra+'.js?v='+(id==='kwt'?'kwt15':'lab14')+'"></script>\n'):'';
+ const extra={cpu:'rv32i',kwt:'kwt14',meta:'meta14',distill:'derm14'}[id];
+ const assets=extra?'<link rel="stylesheet" href="/journey/'+extra+'.css?v='+(id==='cpu'?'rv40a':'lab14')+'">\n'+(id==='meta'?'':'<script defer src="/journey/'+extra+'.js?v='+(id==='cpu'?'rv40a':id==='kwt'?'kwt15':'lab14')+'"></script>\n'):'';
  return {scripts:assets+scripts,mast,hero,toc,overview,play,layers,footer}
 };

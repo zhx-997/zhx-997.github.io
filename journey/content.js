@@ -91,11 +91,12 @@ function renderProject(p){
  const links=[href(url,tr('看它如何工作 →','See how it works →'))];
  const lab={kwt:['explorer','设计空间探索','Design explorer','乘加阵列','MAC array'],distill:['derm-ablation','消融实验','Ablations','教师对照','Compare teachers'],meta:['meta-frozen','八步推理','Eight-step inference','编辑单元','Edit a unit cell']}[id];
  if(lab)links.push(href(url+'#'+lab[0],tr(lab[1],lab[2])),href(url+'#play',tr(lab[3],lab[4])));
- if(['cpu','sensor'].includes(id))links.push(href(url+'#play',id==='sensor'?tr('压力扫描','Pressure sweep'):tr('交互演示','Play with it')));
+ if(id==='cpu')links.push(href(url+'#rv32i',tr('逐拍跟踪 40 条指令','Explore all 40 instructions')),href(url+'#play',tr('分支预测','Branch prediction')));
+ if(id==='sensor')links.push(href(url+'#play',tr('压力扫描','Pressure sweep')));
  if(movie)links.push(href(url+'#film',tr('演示动图','Animation')));
  if(demo)links.push(href(demo+'?lang='+tr('zh','en'),tr('交互演示','Demo')));
  if(repo)links.push(href(repo,tr('源码 ↗','Code ↗')));
- const emphasis={kwt:tr('48.19%','48.19%'),cpu:tr('20 条 RV32I 指令','20 RV32I instructions'),distill:tr('420 万参数','4.2-million-parameter'),meta:tr('5.39 倍','5.39×'),model:tr('17.12 米','17.12 m')};
+ const emphasis={kwt:tr('48.19%','48.19%'),cpu:tr('40 条 RV32I 指令','40 RV32I instructions'),distill:tr('420 万参数','4.2-million-parameter'),meta:tr('5.39 倍','5.39×'),model:tr('17.12 米','17.12 m')};
  const summary=pair(description)+(result?tr('',' ')+pair(result):'');
  const copy=pair(p.abstract),text=emphasis[id]?copy.replace(emphasis[id],value=>'<strong>'+value+'</strong>'):copy;
  const credit=more.map(s=>/优胜奖|二等奖|Merit award|second prize/.test(s)?'<strong class="prize">'+s+'</strong>':'<span>'+s+'</span>').join(' · ');

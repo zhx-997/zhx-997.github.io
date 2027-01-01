@@ -42,6 +42,7 @@ const page = (url,titles,html,desc) => {
   const name = ['Haoxuan Zeng','曾浩轩'];
   const names = url==='/' ? ['Haoxuan Zeng (曾浩轩) | Tongji University','曾浩轩 | 同济大学'] : titles.map((s,i)=>s+' · '+name[i]);
   const head = nav.map(([href,en,zh])=>`<a href="${href}"${href===url?' aria-current="page"':''}>${text(en,zh)}</a>`).join('\n      ');
+  const assets = url==='/research/'?'inline4':'28e3';
   const body = `<!doctype html>
 <html lang="en">
 <head>
@@ -55,8 +56,8 @@ const page = (url,titles,html,desc) => {
   <meta property="og:url" content="${domain}${url}">
   <meta property="og:type" content="website">
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
-  <script src="/site.js?v=inline4"></script>
-  <link rel="stylesheet" href="/site.css?v=inline4">
+  <script src="/site.js?v=${assets}"></script>
+  <link rel="stylesheet" href="/site.css?v=${assets}">
 </head>
 <body id="top">
   <a class="skip" href="#main">${text('Skip to content','跳到正文')}</a>
@@ -76,7 +77,7 @@ const page = (url,titles,html,desc) => {
 ${html}
     </main>
   </div>
-  <footer><div class="wrap bottom"><span>© 2026 ${text(...name)}</span><a href="#top">${text('Back to top','返回顶部')}${icon('up')}</a></div></footer>
+  <footer><div class="wrap bottom"><span>© 2026–2027 ${text(...name)}</span><a href="#top">${text('Back to top','返回顶部')}${icon('up')}</a></div></footer>
   ${html.includes('class="expand')?`<dialog id="viewer" aria-labelledby="view-caption">
     <div class="view-top">
       <button type="button" id="view-scale" aria-pressed="false">${text('Actual size','原始尺寸')}</button>
@@ -181,6 +182,8 @@ function redirect(slug, target, label) {
 const article = require('./articles.cjs');
 for (const p of projects) {
   const folder = path.join(out,'research',p.slug);
+  // The HFSS pressure sweep and its 3D viewer are maintained directly in HTML.
+  if(p.id==='sensor' && fs.existsSync(path.join(folder,'index.html'))) continue;
   fs.mkdirSync(folder,{recursive:true});
   fs.writeFileSync(path.join(folder,'index.html'),article(p,{domain,text,esc}));
 }

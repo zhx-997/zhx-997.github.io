@@ -11,8 +11,8 @@
       ],
       "body": [
         [
-          "CPU117 is a 32-bit, single-issue, in-order processor that implements 20 RV32I instructions. I separated instruction fetch into a request and a return stage. Both instruction and data memory sample requests on a rising clock edge and have one full cycle to respond.",
-          "CPU117 是一颗 32 位、单发射、顺序执行的 RISC-V 处理器，支持 20 条 RV32I 指令。我把取指拆成请求和返回两级。指令存储器和数据存储器都在时钟上升沿采样请求，各有完整一拍返回数据。"
+          "CPU117 is a 32-bit, single-issue, in-order processor that implements 40 RV32I instructions. I separated instruction fetch into a request and a return stage. Both instruction and data memory sample requests on a rising clock edge and have one full cycle to respond.",
+          "CPU117 是一颗 32 位、单发射、顺序执行的 RISC-V 处理器，支持 40 条 RV32I 指令。我把取指拆成请求和返回两级。指令存储器和数据存储器都在时钟上升沿采样请求，各有完整一拍返回数据。"
         ],
         [
           "IF1 sends the address and looks up the predicted next PC. IF2 pairs the returning instruction with the PC and prediction saved at request time. Decode and execute follow. M1 issues the data request, M2 receives the result, and WB commits the instruction.",
@@ -109,8 +109,8 @@
           "分支目标缓存有 8 项，每项保存目标地址和一位方向历史。取指时，若标签匹配且方向位指向跳转，处理器就选用表中的地址。执行级随后用实际的下一条地址核对预测。"
         ],
         [
-          "The loop at <code>0x2060</code> branches back 179 times and exits once. The predictor misses on entry and exit. At cycle 567, x3 and x5 both equal 192, so execution continues at <code>0x2064</code>. The three younger instructions are flushed. The correct path reaches EX at cycle 571.",
-          "地址 <code>0x2060</code> 处的循环分支向回跳转 179 次，最后一次顺序退出。预测器在初次跳转和最后退出时各错一次。第 567 拍，x3 与 x5 同为 192，正确的下一条地址是 <code>0x2064</code>。处理器冲刷后面三条指令，第 571 拍正确路径进入执行级。"
+          "The loop at <code>0x2060</code> branches back 179 times and exits once. The predictor misses on entry and exit. At cycle 567, x3 and x5 both equal 192, so execution continues at <code>0x2064</code>. The correct target is absent from both fetch stages, so the pipeline discards the three younger instructions. The correct path reaches EX at cycle 571.",
+          "地址 <code>0x2060</code> 处的循环分支向回跳转 179 次，最后一次顺序退出。预测器在初次跳转和最后退出时各错一次。第 567 拍，x3 与 x5 同为 192，正确的下一条地址是 <code>0x2064</code>。两个取指级都没有命中正确目标，处理器冲刷后面三条指令，第 571 拍正确路径进入执行级。"
         ]
       ],
       "links": [
@@ -137,31 +137,31 @@
       ],
       "body": [
         [
-          "I checked the same 23 programs in RTL, after synthesis and after routing. Each run covered <strong>5,057 instruction commits and 1,053 data accesses</strong>. In the loop test, all 382 register writes matched the Unicorn reference. The last write occurred in cycle 581 and the last instruction committed in cycle 583.",
-          "我在 RTL、综合后网表和布线后网表上分别运行同一组 23 个程序。每个阶段核对了 <strong>5,057 次指令提交和 1,053 次数据访存</strong>。在上述循环测试中，382 次寄存器写回逐项匹配 Unicorn 参考结果。最后一次写回在第 581 拍，最后一条指令在第 583 拍提交。"
+          "I checked the same 51 programs in RTL, after synthesis and after routing. Each run covered <strong>9,631 instruction commits and 2,373 data accesses</strong>. In the loop test, all 382 register writes matched the Unicorn reference. The last write occurred in cycle 581 and the last instruction committed in cycle 583.",
+          "我在 RTL、综合后网表和布线后网表上分别运行同一组 51 个程序。每个阶段核对了 <strong>9,631 次指令提交和 2,373 次数据访存</strong>。在上述循环测试中，382 次寄存器写回逐项匹配 Unicorn 参考结果。最后一次写回在第 581 拍，最后一条指令在第 583 拍提交。"
         ],
         [
-          "I used the SKY130HD cell library and OpenROAD for the processor core. The layout measures 506.695 µm on each side. At 1.80 V and 25 °C, post-route timing analysis reported minimum setup and hold slacks of +1.495 ns and +0.212 ns. The instruction and data memories sit outside this core.",
-          "处理器核采用 SKY130HD 标准单元库和 OpenROAD 流程，版图边长 506.695 µm。典型工艺角下，电压为 1.80 V、温度为 25 °C，布线后最小建立和保持余量分别为 +1.495 ns 和 +0.212 ns。指令和数据存储器均位于核外。"
+          "I used the SKY130HD cell library and OpenROAD for the processor core. The layout measures 517.985 µm on each side. At 1.80 V and 25 °C, post-route timing analysis reported minimum setup and hold slacks of +0.281 ns and +0.145 ns. The instruction and data memories sit outside this core.",
+          "处理器核采用 SKY130HD 标准单元库和 OpenROAD 流程，版图边长 517.985 µm。典型工艺角下，电压为 1.80 V、温度为 25 °C，布线后最小建立和保持余量分别为 +0.281 ns 和 +0.145 ns。指令和数据存储器均位于核外。"
         ]
       ],
       "links": [
         {
-          "path": "seven/results/rtl.txt",
+          "path": "seven/results/rv32i/rtl.txt",
           "label": [
             "RTL test log",
             "RTL 测试记录"
           ]
         },
         {
-          "path": "seven/results/route.txt",
+          "path": "seven/results/rv32i/route.txt",
           "label": [
             "Post-route tests",
             "布线后验证"
           ]
         },
         {
-          "path": "seven/results/metrics.json",
+          "path": "seven/results/rv32i/metrics.json",
           "label": [
             "Physical design metrics",
             "物理实现指标"

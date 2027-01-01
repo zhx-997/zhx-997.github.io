@@ -49,7 +49,7 @@
  ['M4 · M3','M4 · M3','纵向供电线与跨区信号线','Vertical power straps and longer nets'],
  ['M2 · M1','M2 · M1','连接相邻的逻辑单元','Short connections between cells']
  ];
- const note=kwt?tx('Nangate45 · SRAM 宏仅显示接口。','Nangate45 · SRAM interfaces only.'):tx('取自七级版 CPU117 的 SKY130 HD 版图，按 M1 至 M5 分组。','Layers M1–M5 of the seven-stage CPU117 layout in SKY130 HD.');
+ const note=kwt?tx('Nangate45 · SRAM 宏仅显示接口。','Nangate45 · SRAM interfaces only.'):tx('初版七级核的 SKY130 HD 版图，按 M1 至 M5 分组。','Layers M1–M5 of the original seven-stage core in SKY130 HD.');
  host.innerHTML='<div class="cs-note"><h2>'+(kwt?tx('金属互连层','Metal interconnect') : tx('芯片内部','Inside the chip'))+'</h2><small>'+(kwt?'M1 – M9':tx('选择图层查看布线','Select a layer to inspect its routing'))+'</small></div><div class="cs-board"><div class="cs-image"><canvas aria-hidden="true"></canvas></div><div class="cs-legend">'+rows.map(([a,b,c,d],i)=>'<button type="button" class="cs-select" aria-pressed="'+(i===0)+'"><strong>'+tx(a,b)+'</strong><small>'+tx(c,d)+'</small></button>').join('')+'</div></div><div class="cs-foot">'+note+' '+tx('颜色表示走线密度，层间距作了放大。','Colors show routing density. Vertical spacing is exaggerated.')+'</div>';
  const canvas=host.querySelector('canvas'), buttons=[...host.querySelectorAll('button')];
  const make=(w,h=w)=>{let c=document.createElement('canvas');c.width=w;c.height=h;return c};

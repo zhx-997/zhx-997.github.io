@@ -33,11 +33,11 @@ const notes = {
       '第 579 拍插入气泡。第 580 拍，访存返回的 171 已出现在比较器输入端。第 581 拍，加载指令提交。',
       'A bubble enters at cycle 579. At cycle 580 the comparator sees the loaded value, 171. The load retires at cycle 581.'
     ],
-    demo:['一条加载指令在六级和七级流水线中的执行过程','Following a load through the six- and seven-stage pipelines'],
+    demo:['同一条加载指令在六级和七级流水线中的执行过程。片中七级版图取自初版。','A load through both pipelines. The film uses the original seven-stage layout.'],
     gallery:['七级版的布局与布线','Placement and routing of the seven-stage core'],
     extras:[
-      ['seven-placement.svg',1320,605,'七级版采用 SKY130 HD 标准单元库，核心区利用率为 45.75%。','The seven-stage core uses SKY130 HD standard cells with 45.75% core utilization.'],
-      ['cpu117-wiring.svg',1240,1040,'反相器 _6091_ 周围 50 × 50 µm 区域的五层金属互连。图中拉开了层间距，便于查看各层走线。','Metal layers M1 through M5 in a 50 × 50 µm window around inverter _6091_. Vertical spacing is exaggerated to show the routing.']
+      ['seven-placement.svg?v=rv40a',1320,605,'40 条指令版的单元布局。版图边长 517.985 µm，核心区利用率 45.71%。','Cell placement for the 40-instruction core. The die measures 517.985 µm on each side, with 45.71% core utilization.'],
+      ['cpu117-wiring.svg',1240,1040,'初版七级核中，反相器 _6091_ 周围 50 × 50 µm 区域的五层金属互连。图中拉开了层间距，便于查看各层走线。','Metal layers M1 through M5 around inverter _6091_ on the original seven-stage core. The window measures 50 × 50 µm. Vertical spacing is exaggerated to show the routing.']
     ]
   },
   distill: {
@@ -95,10 +95,17 @@ module.exports = function article(p, {domain, text, esc}) {
   const intro=p.abstract||description;
   const link=(url,cn,en)=>'<a href="'+esc(url)+'">'+text(en,cn)+'</a>';
   const resources=!repo?[]:[link(id==='cpu'?repo+'/tree/main/seven':repo,id==='cpu'?'七级版源码':'源码',id==='cpu'?'Seven-stage code':'Code')];
+  if(id==='cpu'){
+    resources.push(link(repo+'/blob/main/seven/README.md#原有程序的周期对照','周期对照','Cycle comparison'));
+    resources.push(link(repo+'/blob/main/seven/results/rv32i/metrics.json','版图数据','Layout metrics'));
+  }
+  if(id==='meta')resources.push(link(repo+'/blob/main/docs/mixing.md','40 个新目标的对照实验','Study on 40 new targets'));
   if(id==='distill')resources.push(link('https://www.ijcai.org/proceedings/2026/774','OrthKD 原论文','OrthKD paper'));
   if(id==='kwt')resources.push(link(repo+'/blob/main/CONTEST.md','参赛设计','Competition design'));
   if(proof)resources.push(link(repo+proof[2],proof[0],proof[1]));
-  if(report&&report!==proof?.[2])resources.push(link(repo+report,id==='meta'?'架构':'技术文档',id==='meta'?'Architecture':'Documentation'));
+  if(id==='cpu')resources.push(link(repo+report+'?raw=true','设计报告（Word，53 页）','Design report (Word, 53 pages)'));
+  else if(id==='pet')resources.push(link(repo+report,'记忆与项目','Memory and projects'));
+  else if(report&&report!==proof?.[2])resources.push(link(repo+report,id==='meta'?'架构':'技术文档',id==='meta'?'Architecture':'Documentation'));
   if(p.demo)resources.push(link(p.demo,'交互演示','Interactive demo'));
   if(movie)resources.push(link('#film','演示动图','Animation'));
   if(id==='pet')resources.push(link(repo+'#桃信','桃信说明','MomoTalk'));
@@ -110,7 +117,7 @@ module.exports = function article(p, {domain, text, esc}) {
       </figure>`;
   }
   const gallery=note.extras?`
-    <section class="layout-figures ${id}"${id==='kwt'?' id="routing"':''}>
+    <section class="layout-figures ${id}"${id==='kwt'?' id="routing"':id==='cpu'?' id="placement"':''}>
       <h2>${both(note.gallery)}</h2>
       <div class="sheets">
       ${note.extras.map(([file,w,h,zh,en])=>illustration('/figures/'+file,[zh,en],[zh,en],null,` width="${w}" height="${h}" loading="lazy" decoding="async"`)).join('\n      ')}
@@ -147,6 +154,15 @@ module.exports = function article(p, {domain, text, esc}) {
     <section id="desktop">
       <h2>${text('Desktop roaming and reminders','桌面漫游与主动提醒')}</h2>
       ${animation('himari-roam.webp',['小人移动到桌面另一侧，停下后弹出提醒。','The companion moves across the desktop and stops to show a reminder.'],{width:480,height:384})}
+    </section>
+    <section id="advice">
+      <h2><span data-lang="en" lang="en">PIERS 2027 submission reminder</span><span data-lang="zh" lang="zh">PIERS 2027 投稿提醒</span></h2>
+      <figure class="motion">
+        <button type="button" class="enlarge" aria-haspopup="dialog">
+          <img loading="lazy" src="/figures/himari-advice.svg?v=param18" width="640" height="512" alt="日鞠裹着小毯子，气泡里显示日历和提醒「老师，PIERS 全文投稿 1 月 30 日截止，别忘了哦！」" data-en="Wrapped in a blanket, Himari points out a calendar reminder in her speech bubble. “Sensei, don’t forget! PIERS full papers are due January 30, 2027.”">
+        </button>
+        <figcaption><span class="motion-label"><span data-lang="en" lang="en">Himari’s desktop reminder for the PIERS full paper deadline on January 30, 2027.</span><span data-lang="zh" lang="zh">日鞠裹着小毯子提醒老师，PIERS 全文投稿将于 2027 年 1 月 30 日截止。</span></span><button type="button" class="toggle-motion" hidden></button></figcaption>
+      </figure>
     </section>
     <section id="live">
       <h2>${text('Keyboard, mouse and facial animation','直播工作台 · 键鼠联动与面捕')}</h2>
@@ -185,9 +201,9 @@ module.exports = function article(p, {domain, text, esc}) {
       ${animation('cpu-flow.svg',['从 Verilog 设计、仿真调试、逻辑综合到布局布线和时序检查。','The competition flow from Verilog to physical design and timing checks.'],{width:960,height:960,english:'cpu-flow-en.svg'})}
     </section>`:id==='pet'?`
     <section id="momotalk">
-      <h2>${text('From a desktop bubble to a conversation','从桌面气泡到桃信对话')}</h2>
+      <h2>${text('MomoTalk · Today’s fortune','桃信 · 今日运势')}</h2>
       <p>${text('The character moves on her own. Drag to move her, click to hear a line if a local voice pack is installed, or double-click to continue in MomoTalk. With proactive messages enabled, Codex can suggest a follow-up to a recent task. Unread suggestions shrink into an envelope after 45 seconds.','小人会在桌面上自动移动，也可以用鼠标拖到别处。单击会弹出台词，装上本地语音包后还会播放配音。开启 Codex 主动消息后，她会根据近期任务给出建议。气泡停留 45 秒后收成信封，点开就能继续聊。')}</p>
-      ${animation('momotalk-chat.svg',['桃信对话示例。输入「你好」并发送，随后收到回复。','A sample conversation in MomoTalk. The user types and sends a greeting and receives a reply.'],{width:480,height:384})}
+      ${animation('momotalk-chat.svg?v=param18',['发出「帮我算一下运势」，日鞠给出了今天的幸运物「Ctrl + S」。','“Tell me my fortune.” Himari picks Ctrl + S as today’s lucky charm.'],{width:480,height:384})}
     </section>`:'';
   const viewer=`<dialog id="figure-view" aria-labelledby="figure-caption">
     <div class="modalTop">
@@ -217,7 +233,7 @@ module.exports = function article(p, {domain, text, esc}) {
     </section>`;
    const story={
      kwt:[require('./kwt14.cjs')(text),play,layers,workings,walkthrough,gallery],
-     cpu:[play,layers,walkthrough,workings,process,gallery],
+     cpu:[id==='cpu'&&require('./rv32i.cjs')(text,repo),play,layers,walkthrough,workings,process,gallery],
      meta:[require('./meta14.cjs')(text),play,process,workings,gallery],
      distill:[require('./derm14.cjs')(text),workings,play,gallery],
      pet:[process,gestures,workings,gallery],
